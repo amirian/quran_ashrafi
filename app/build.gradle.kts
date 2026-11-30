@@ -239,6 +239,7 @@ dependencies {
   implementation(project(":feature:downloadmanager"))
   implementation(project(":feature:qarilist"))
   implementation(project(":feature:sync"))
+  implementation(project(":feature:translation"))
 
   // android auto support
   implementation(project(":feature:autoquran"))
@@ -262,6 +263,7 @@ dependencies {
 
   // compose
   implementation(libs.compose.foundation)
+  implementation(libs.androidx.lifecycle.runtime.compose)
   implementation(libs.compose.material3)
   implementation(libs.compose.ui)
   implementation(libs.compose.ui.tooling.preview)
