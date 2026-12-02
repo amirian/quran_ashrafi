@@ -114,7 +114,7 @@ class JuzListFragment : Fragment() {
         val recentPage = activity.latestPage()
         if (recentPage != Constants.NO_PAGE) {
           val juz = quranInfo.getJuzFromPage(recentPage)
-          val position = (juz - 1) * 9
+          val position = (juz - 1) * 5//Me Changed this for a display page bug fix
           recyclerView?.scrollToPosition(position)
         }
       }
