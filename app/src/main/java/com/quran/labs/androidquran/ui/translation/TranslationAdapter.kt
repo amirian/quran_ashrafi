@@ -19,6 +19,8 @@ import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.quran.data.core.AR_BASMALLAH
+import com.quran.data.core.getAyahWithoutBasmallah
 import com.quran.common.search.SearchTextUtil
 import com.quran.data.model.SuraAyah
 import com.quran.data.model.highlight.HighlightType
@@ -27,7 +29,6 @@ import com.quran.labs.androidquran.common.ui.core.CollectionNames
 import com.quran.labs.androidquran.common.ui.core.HighlightColors
 import com.quran.labs.androidquran.common.ui.core.QuranAccent
 import com.quran.labs.androidquran.common.ui.core.ReadingBookmarkSlots
-import com.quran.labs.androidquran.model.translation.ArabicDatabaseUtils
 import com.quran.labs.androidquran.ui.helpers.ExpandFootnoteSpan
 import com.quran.labs.androidquran.ui.helpers.ExpandTafseerSpan
 import com.quran.labs.androidquran.ui.helpers.HighlightTypes
@@ -77,25 +78,6 @@ internal class TranslationAdapter(
   private val defaultLongClickListener = View.OnLongClickListener { this.selectVerseRows(it) }
   private val expandClickListener = View.OnClickListener { v -> toggleExpandTafseer(v) }
   private val expandHyperlinkClickListener = View.OnClickListener { v -> toggleTafseerJump(v) }
-
-  fun getSelectedVersePopupPosition(): IntArray? {
-    return if (highlightedStartPosition > -1) {
-      val highlightedEndPosition = highlightedStartPosition + highlightedRowCount
-
-      // find the row with the verse number
-      val versePosition = data.withIndex().firstOrNull {
-        it.index in highlightedStartPosition until highlightedEndPosition &&
-            it.value.type == TranslationViewRow.Type.VERSE_NUMBER
-      }
-
-      // find out where to position the popup based on the center of the box
-      versePosition?.let {
-        positionForViewHolderIndex(versePosition.index)
-      }
-    } else {
-      null
-    }
-  }
 
   fun getSelectedVersePopupPosition(sura: Int, ayah: Int): IntArray? {
     val (startPosition, _) = adapterInfoForAyah(sura, ayah)
@@ -336,9 +318,9 @@ internal class TranslationAdapter(
         } else if (row.type == TranslationViewRow.Type.BASMALLAH || row.type == TranslationViewRow.Type.QURAN_TEXT) {
           val str = SpannableString(
             if (row.type == TranslationViewRow.Type.BASMALLAH) {
-              ArabicDatabaseUtils.AR_BASMALLAH
+              AR_BASMALLAH
             } else {
-              ArabicDatabaseUtils.getAyahWithoutBasmallah(
+              getAyahWithoutBasmallah(
                 row.ayahInfo.sura, row.ayahInfo.ayah, row.ayahInfo.arabicText!!
               )
             }
