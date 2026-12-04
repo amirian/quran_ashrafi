@@ -18,10 +18,10 @@ internal fun buildAyahLink(
   numbers: NumberFormat
 ): AyahLink {
   val endAyah = if (start.sura == end.sura) end.ayah else lastAyahInSura
-  val url = "https://quran.com/${start.sura}/${start.ayah}"
+  val url = "https://tanzil.net/#${start.sura}:${start.ayah}"//Me Changed from this: "https://quran.com/${start.sura}/${start.ayah}"
   val title = "$suraName: ${numbers.format(start.ayah)}"
   return if (endAyah == start.ayah) AyahLink(url, title)
-  else AyahLink("$url-$endAyah", "$title-${numbers.format(endAyah)}")
+  else AyahLink(url/*Me"$url-$endAyah"*/, "$title-${numbers.format(endAyah)}")
 }
 
 internal fun formatArabicVerses(

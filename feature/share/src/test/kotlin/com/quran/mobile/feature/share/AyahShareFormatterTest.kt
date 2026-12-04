@@ -17,7 +17,7 @@ class AyahShareFormatterTest {
   @Test
   fun singleAyahLinkHasNoRange() {
     val link = buildAyahLink(SuraAyah(2, 1), SuraAyah(2, 1), 286, "Surah Al-Baqarah", numbers)
-    assertThat(link).isEqualTo(AyahLink("https://quran.com/2/1", "Surah Al-Baqarah: 1"))
+    assertThat(link).isEqualTo(AyahLink("https://tanzil.net/#2:1"/*Me "https://quran.com/2/1"*/, "Surah Al-Baqarah: 1"))
   }
 
   @Test
@@ -26,19 +26,19 @@ class AyahShareFormatterTest {
       SuraAyah(2, 3), SuraAyah(2, 5), 286, "سورة البقرة",
       NumberFormat.getIntegerInstance(Locale.forLanguageTag("ar-u-nu-arab"))
     )
-    assertThat(link).isEqualTo(AyahLink("https://quran.com/2/3-5", "سورة البقرة: ٣-٥"))
+    assertThat(link).isEqualTo(AyahLink("https://tanzil.net/#2:3"/*Me "https://quran.com/2/3-5"*/, "سورة البقرة: ٣-٥"))
   }
 
   @Test
   fun crossSuraLinkEndsAtLastAyahOfFirstSura() {
     val link = buildAyahLink(SuraAyah(1, 6), SuraAyah(2, 2), 7, "Surah Al-Fatihah", numbers)
-    assertThat(link).isEqualTo(AyahLink("https://quran.com/1/6-7", "Surah Al-Fatihah: 6-7"))
+    assertThat(link).isEqualTo(AyahLink("https://tanzil.net/#1:6"/*Me "https://quran.com/1/6-7"*/, "Surah Al-Fatihah: 6-7"))
   }
 
   @Test
   fun crossSuraLinkStartingAtLastAyahHasNoRange() {
     val link = buildAyahLink(SuraAyah(1, 7), SuraAyah(2, 1), 7, "Surah Al-Fatihah", numbers)
-    assertThat(link).isEqualTo(AyahLink("https://quran.com/1/7", "Surah Al-Fatihah: 7"))
+    assertThat(link).isEqualTo(AyahLink("https://tanzil.net/#1:7"/*Me "https://quran.com/1/7"*/, "Surah Al-Fatihah: 7"))
   }
 
   @Test
