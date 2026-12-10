@@ -9,7 +9,7 @@ ksp = "2.3.15"
 composeBomVersion = "2026.12.00"
 media3ExoplayerVersion = "1.11.1"
 okhttpBomVersion = "5.5.1"
-firebaseBomVersion = "35.2.0"
+firebaseBomVersion = "35.3.0"
 
 # dependencies
 coroutinesVersion = "1.11.0"
@@ -23,7 +23,7 @@ immutableCollectionsVersion = "0.5.2"
 leakcanaryAndroidVersion = "2.14"
 moshiVersion = "1.15.2"
 okioVersion = "3.18.2"
-quranMobileSyncVersion = "0.1.62"
+quranMobileSyncVersion = "0.1.64"
 retrofitVersion = "3.0.0"
 rxandroidVersion = "3.0.2"
 rxjavaVersion = "3.1.12"
@@ -54,7 +54,7 @@ androidxWindowManager = "1.5.1"
 # ui libraries
 accompanistVersion = "0.36.0"
 balloonVersion = "1.7.6"
-coilVersion = "3.6.3"
+coilVersion = "3.7.0"
 tooltipComposeVersion = "0.2.0"
 insetterVersion = "0.6.1"
 materialComponentsVersion = "1.14.0"
@@ -154,7 +154,7 @@ sqldelight-coroutines-extensions = { module = "app.cash.sqldelight:coroutines-ex
 sqldelight-paging3-extensions = { module = "app.cash.sqldelight:androidx-paging3-extensions", version.ref = "sqldelight" }
 sqldelight-primitive-adapters = { module = "app.cash.sqldelight:primitive-adapters", version.ref = "sqldelight" }
 quran-mobile-sync = { module = "com.quran:mobile-sync", version.ref = "quranMobileSyncVersion" }
-quran-mobile-sync-v2 = { module = "com.quran:sync-v2", version.ref = "quranMobileSyncVersion" }
+quran-mobile-sync-engine = { module = "com.quran:syncengine", version.ref = "quranMobileSyncVersion" }
 
 # recitation
 grpc-okhttp = { module = "io.grpc:grpc-okhttp", version.ref = "grpcOkhttpVersion" }
