@@ -5,15 +5,16 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
+import com.quran.mobile.feature.sync.AuthSession
 import com.quran.mobile.feature.sync.QuranSyncManager
 import com.quran.mobile.feature.sync.state.AccountSettingsEvent
 import com.quran.mobile.feature.sync.state.AccountSettingsState
 import com.quran.mobile.feature.sync.state.accountProfile
+import com.quran.mobile.feature.sync.withSessions
 import com.quran.shared.auth.model.AuthState
 import dev.zacsweers.metro.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
 
@@ -34,12 +35,16 @@ internal class AccountSettingsPresenter(
     // sessions are counted by a collector, so a sign-out while frames are paused still counts
     val auth by remember { authState.withSessions() }
       .collectAsState(initial = remember { AuthSession(authState.value, 0) })
-    if (auth.state !is AuthState.Success) return AccountSettingsState.SignedOut
-    return key(auth.session) { presentSignedIn(observing) }
+    return when (auth.state) {
+      AuthState.Restoring, AuthState.Loading -> AccountSettingsState.Loading
+      AuthState.Idle, is AuthState.Error -> AccountSettingsState.SignedOut
+      is AuthState.Success -> key(auth.session) { presentSignedIn(observing) }
+    }
   }
 
+  // The caller owns the session boundary, including disposal when the account changes.
   @Composable
-  private fun presentSignedIn(observing: Flow<Boolean>): AccountSettingsState.SignedIn {
+  fun presentSignedIn(observing: Flow<Boolean>): AccountSettingsState.SignedIn {
     // a signed-in state without a user keeps the last known profile
     val profile by remember {
       authState
@@ -56,24 +61,5 @@ internal class AccountSettingsPresenter(
       }
     }
     return AccountSettingsState.SignedIn(profile, activity, eventSink)
-  }
-}
-
-private data class AuthSession(val state: AuthState, val session: Int)
-
-// a new sign-in, or another account, starts a new session
-private fun Flow<AuthState>.withSessions(): Flow<AuthSession> = flow {
-  var session = 0
-  var wasSignedIn: Boolean? = null
-  var userId: String? = null
-  collect { state ->
-    val isSignedIn = state is AuthState.Success
-    val id = (state as? AuthState.Success)?.userInfo?.id
-    if ((isSignedIn && wasSignedIn == false) || (id != null && userId != null && id != userId)) {
-      session++
-    }
-    wasSignedIn = isSignedIn
-    if (id != null) userId = id
-    emit(AuthSession(state, session))
   }
 }
