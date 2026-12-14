@@ -32,6 +32,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -96,6 +97,8 @@ class QuranSyncManager(
   val authState: StateFlow<AuthState>
     get() = graph.authService.authState
 
+  val readingSessionWrites = ReadingSessionWrites(authState.trackAccountChanges(authActionScope))
+
   internal val signedInSession = authState.trackSignedInSession(
     authActionScope,
     syncPreferences.getInt(KEY_AUTH_SESSION, 0)
@@ -124,6 +127,22 @@ class QuranSyncManager(
    */
   val canTriggerSync: Boolean
     get() = isConfigured && authState.value is AuthState.Success
+
+  /**
+   * Whether the user is signed in, or null while that's unsettled: the stored session is still being
+   * read, or a login is in progress or queued. Callers outside the sync feature can use this without
+   * depending on mobile-sync's auth model classes.
+   */
+  val isSignedInFlow: Flow<Boolean?>
+    get() = combine(authState, hasPendingLoginState) { auth, pendingLogin ->
+      signedInState(auth, configured = isConfigured, hasPendingLogin = pendingLogin)
+    }.distinctUntilChanged()
+
+  /** [isSignedInFlow] once the stored session is read; still null while a login is in progress. */
+  suspend fun isSignedIn(): Boolean? {
+    val auth = authState.first { it != AuthState.Restoring }
+    return signedInState(auth, configured = isConfigured, hasPendingLogin = hasPendingLoginState.value)
+  }
 
   /** Whether a login from this process hasn't finished, including one queued behind a logout. */
   internal val hasPendingLogin: StateFlow<Boolean> = hasPendingLoginState.asStateFlow()
@@ -249,7 +268,7 @@ class QuranSyncManager(
       }
 
       try {
-        graph.quranDataService.logout()
+        readingSessionWrites.serialized { graph.quranDataService.logout() }
       } catch (e: Exception) {
         graph.authService.clearError()
         throw e
