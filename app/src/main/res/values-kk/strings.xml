@@ -274,6 +274,16 @@
   </plurals>
   <string name="undo">@string/cancel</string>
 
+  <!-- legacy bookmark migration -->
+  <string name="bookmark_migration_title">Бетбелгілерді көрсету мүмкін болмады</string>
+  <string name="bookmark_migration_storage_title">Құрылғыда орын жеткіліксіз</string>
+  <string name="bookmark_migration_message">Осы жаңартуға дейінгі бетбелгілер, тегтер мен оқу тарихы көрсетілмеді және олар көрсетілгенше синхрондалмайды. Бастапқы деректеріңіз әлі осы құрылғыда.</string>
+  <string name="bookmark_migration_storage">Бетбелгілерді, тегтерді және оқу тарихын көрсету үшін біраз орын босатыңыз. Бастапқы деректеріңіз әлі осы құрылғыда.</string>
+  <string name="bookmark_migration_damaged">Қолданбаның алдыңғы нұсқасындағы бетбелгілер, тегтер мен оқу тарихы оқылмады. Бастапқы файл әлі осы құрылғыда.</string>
+  <string name="bookmark_migration_on_restart">Қолданба қайта іске қосылғанда қайта әрекет етеміз.</string>
+  <string name="bookmark_migration_done">Бетбелгілеріңіз қайта оралды</string>
+  <string name="bookmark_migration_still_failing">Бетбелгілерді әлі де көрсету мүмкін болмады</string>
+
   <!-- bookmarks empty state -->
   <string name="bookmarks_empty_title">Әлі бетбелгілер жоқ</string>
   <string name="bookmarks_empty_subtitle">Бетті сақтау үшін бетбелгі белгішесін түртіңіз немесе аятты бетбелгіге қосу үшін оны басып тұрыңыз.</string>
@@ -315,6 +325,10 @@
   <string name="starting_page_label">Беттің басы</string>
   <string name="recent_pages">Соңғы беттер</string>
   <string name="old_page_bookmarks">Ескі бет бетбелгілері</string>
+  <string name="old_page_bookmarks_card_title">Бет бетбелгілеріңіз осында</string>
+  <string name="old_page_bookmarks_card_text">Бетбелгі қойған әр бет енді «%1$s» ішінде сол беттің алғашқы аяты ретінде тұр. Оқу кезінде орныңызды сақтау үшін оқу бетбелгілерін пайдаланыңыз.</string>
+  <string name="old_page_bookmarks_card_open">«%1$s» ашу</string>
+  <string name="old_page_bookmarks_explanation">Бет бетбелгілеріңізден сақталды. Әр бет енді оның алғашқы аяты болды.</string>
   <string name="tag_blank_tag_error">Тег атаулары бос бола алмайды!</string>
   <string name="tag_duplicate_tag_error">Тег атауы бұрыннан бар!</string>
   <string name="audio_updated_title">Құран дыбыс файлдарын жаңарту</string>

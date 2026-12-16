@@ -34,6 +34,16 @@
   <string name="next">Prossimo</string>
   <string name="undo">Undo</string>
 
+  <!-- legacy bookmark migration -->
+  <string name="bookmark_migration_title">Impossibile caricare i tuoi segnalibri</string>
+  <string name="bookmark_migration_storage_title">Spazio di archiviazione insufficiente</string>
+  <string name="bookmark_migration_message">I segnalibri, i tag e la cronologia di lettura precedenti a questo aggiornamento non sono stati caricati e non verranno sincronizzati finché non lo saranno. I tuoi dati originali sono ancora su questo dispositivo.</string>
+  <string name="bookmark_migration_storage">Libera un po’ di spazio per caricare segnalibri, tag e cronologia di lettura. I tuoi dati originali sono ancora su questo dispositivo.</string>
+  <string name="bookmark_migration_damaged">Non è stato possibile leggere i segnalibri, i tag e la cronologia di lettura di una versione precedente dell’app. Il file originale è ancora su questo dispositivo.</string>
+  <string name="bookmark_migration_on_restart">Riproveremo al riavvio dell’app.</string>
+  <string name="bookmark_migration_done">I tuoi segnalibri sono tornati</string>
+  <string name="bookmark_migration_still_failing">Ancora impossibile caricare i tuoi segnalibri</string>
+
   <!-- bookmarks empty state -->
   <string name="bookmarks_empty_title">Nessun segnalibro ancora</string>
   <string name="bookmarks_empty_subtitle">Tocca l\'icona del segnalibro per salvare una pagina, oppure tieni premuto un ayah per aggiungerlo ai segnalibri.</string>
@@ -129,6 +139,10 @@
   </plurals>
   <string name="recent_pages">Pagine recenti</string>
   <string name="old_page_bookmarks">Vecchi segnalibri di pagina</string>
+  <string name="old_page_bookmarks_card_title">I tuoi segnalibri di pagina sono qui</string>
+  <string name="old_page_bookmarks_card_text">Ogni pagina che avevi aggiunto ai segnalibri ora corrisponde al suo primo ayah, in «%1$s». Per tenere il segno durante la lettura, usa i segnalibri di lettura.</string>
+  <string name="old_page_bookmarks_card_open">Apri «%1$s»</string>
+  <string name="old_page_bookmarks_explanation">Salvati dai tuoi segnalibri di pagina. Ogni pagina ora corrisponde al suo primo ayah.</string>
   <string name="tag_blank_tag_error">I nomi dei tag non possono essere vuoti!</string>
   <string name="tag_duplicate_tag_error">Il nome del tag esiste già!</string>
   <string name="bookmarks_list_empty">Nessun segnalibro</string>

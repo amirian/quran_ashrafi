@@ -269,6 +269,16 @@
   </plurals>
   <string name="undo">Geri alma</string>
 
+  <!-- legacy bookmark migration -->
+  <string name="bookmark_migration_title">Sayfa işaretleriniz yüklenemedi</string>
+  <string name="bookmark_migration_storage_title">Yeterli depolama alanı yok</string>
+  <string name="bookmark_migration_message">Bu güncellemeden önceki sayfa işaretleri, etiketler ve okuma geçmişi yüklenemedi ve yüklenene kadar senkronize edilmez. Orijinal verileriniz hâlâ bu cihazda.</string>
+  <string name="bookmark_migration_storage">Sayfa işaretlerinizi, etiketlerinizi ve okuma geçmişinizi yüklemek için biraz yer açın. Orijinal verileriniz hâlâ bu cihazda.</string>
+  <string name="bookmark_migration_damaged">Uygulamanın önceki bir sürümünden kalan sayfa işaretleri, etiketler ve okuma geçmişi okunamadı. Orijinal dosya hâlâ bu cihazda.</string>
+  <string name="bookmark_migration_on_restart">Uygulama yeniden başlatıldığında tekrar deneyeceğiz.</string>
+  <string name="bookmark_migration_done">Sayfa işaretleriniz geri geldi</string>
+  <string name="bookmark_migration_still_failing">Sayfa işaretleriniz hâlâ yüklenemedi</string>
+
   <!-- bookmarks empty state -->
   <string name="bookmarks_empty_title">Henüz işaret yok</string>
   <string name="bookmarks_empty_subtitle">Bir sayfayı kaydetmek için işaret simgesine dokunun, ya da bir âyete uzun basarak işaretleyin.</string>
@@ -279,6 +289,10 @@
 
   <string name="recent_pages">Son sayfalar</string>
   <string name="old_page_bookmarks">Eski sayfa işaretleri</string>
+  <string name="old_page_bookmarks_card_title">Sayfa işaretleriniz burada</string>
+  <string name="old_page_bookmarks_card_text">İşaretlediğiniz her sayfa artık “%1$s” içinde o sayfanın ilk âyeti olarak duruyor. Okurken yerinizi korumak için okuma işaretlerini kullanın.</string>
+  <string name="old_page_bookmarks_card_open">“%1$s” koleksiyonunu aç</string>
+  <string name="old_page_bookmarks_explanation">Sayfa işaretlerinizden kaydedildi. Her sayfa artık o sayfanın ilk âyeti.</string>
 
   <!-- tag dialog -->
   <string name="tag_dlg_title">Etiket</string>

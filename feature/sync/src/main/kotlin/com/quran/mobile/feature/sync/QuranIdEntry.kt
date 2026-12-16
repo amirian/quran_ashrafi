@@ -5,18 +5,16 @@ import android.os.SystemClock
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -38,14 +36,15 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.quran.labs.androidquran.common.ui.core.QuranIcons
 import com.quran.labs.androidquran.common.ui.core.QuranTheme
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -108,6 +107,39 @@ internal fun QuranIdButton(
   }
 }
 
+/** The partner kit's small button, for the inverse surface of a toast. */
+@Composable
+internal fun QuranIdCompactButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+  val isOnDark = MaterialTheme.colorScheme.inverseSurface.luminance() < 0.5f
+  val fullLabel = stringResource(R.string.quran_sync_sign_in)
+  Surface(
+    onClick = onClick,
+    shape = RoundedCornerShape(20.dp),
+    color = if (isOnDark) QuranIdGreen else QuranIdDark,
+    contentColor = if (isOnDark) QuranIdDark else QuranIdGreen,
+    modifier = modifier.semantics { role = Role.Button }
+  ) {
+    Row(
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(6.dp),
+      modifier = Modifier
+        .heightIn(min = 36.dp)
+        .padding(start = 5.dp, end = 14.dp)
+    ) {
+      Image(
+        painter = painterResource(if (isOnDark) R.drawable.quran_id_mark else R.drawable.quran_id_mark_on_dark),
+        contentDescription = null,
+        modifier = Modifier.size(26.dp)
+      )
+      Text(
+        text = stringResource(R.string.quran_sync_reminder_sign_in),
+        style = MaterialTheme.typography.labelLarge,
+        modifier = Modifier.semantics { contentDescription = fullLabel }
+      )
+    }
+  }
+}
+
 @Composable
 internal fun QuranIdEntry(
   onSignIn: () -> Unit,
@@ -154,49 +186,27 @@ internal fun QuranIdFootnote(modifier: Modifier = Modifier) {
 internal fun QuranIdEntryCard(
   onSignIn: () -> Unit,
   modifier: Modifier = Modifier,
-  signInEnabled: Boolean = true,
-  onDismiss: (() -> Unit)? = null
+  signInEnabled: Boolean = true
 ) {
-  val dismissBringIntoView = remember { BringIntoViewRequester() }
-  val scope = rememberCoroutineScope()
   Surface(
     shape = RoundedCornerShape(20.dp),
     color = MaterialTheme.colorScheme.secondaryContainer,
     modifier = modifier.fillMaxWidth()
   ) {
-    Box {
-      Column {
-        QuranIdEntry(
-          onSignIn = onSignIn,
-          signInEnabled = signInEnabled,
-          modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = if (onDismiss == null) 16.dp else 40.dp, vertical = 24.dp)
-        )
-        HorizontalDivider()
-        QuranIdFootnote(
-          modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp)
-        )
-      }
-      if (onDismiss != null) {
-        IconButton(
-          onClick = onDismiss,
-          modifier = Modifier
-            .align(Alignment.TopEnd)
-            // focus can move here from the button without the list noticing
-            .bringIntoViewRequester(dismissBringIntoView)
-            .onFocusEvent { if (it.isFocused) scope.launch { dismissBringIntoView.bringIntoView() } }
-        ) {
-          Icon(
-            imageVector = QuranIcons.Close,
-            contentDescription = stringResource(R.string.quran_sync_bookmarks_cta_dismiss),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(18.dp)
-          )
-        }
-      }
+    Column {
+      QuranIdEntry(
+        onSignIn = onSignIn,
+        signInEnabled = signInEnabled,
+        modifier = Modifier
+          .fillMaxWidth()
+          .padding(horizontal = 16.dp, vertical = 24.dp)
+      )
+      HorizontalDivider()
+      QuranIdFootnote(
+        modifier = Modifier
+          .fillMaxWidth()
+          .padding(horizontal = 16.dp, vertical = 12.dp)
+      )
     }
   }
 }
@@ -207,13 +217,7 @@ internal fun QuranIdEntryCard(
 private fun QuranIdEntryCardPreview() {
   QuranTheme {
     Surface {
-      Column(
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = Modifier.padding(16.dp)
-      ) {
-        QuranIdEntryCard(onSignIn = {})
-        QuranIdEntryCard(onSignIn = {}, onDismiss = {})
-      }
+      QuranIdEntryCard(onSignIn = {}, modifier = Modifier.padding(16.dp))
     }
   }
 }

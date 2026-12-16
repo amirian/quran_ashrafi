@@ -277,6 +277,16 @@
   </plurals>
   <string name="undo">Zhbëje</string>
 
+  <!-- legacy bookmark migration -->
+  <string name="bookmark_migration_title">Libërshënuesit nuk u ngarkuan dot</string>
+  <string name="bookmark_migration_storage_title">Nuk ka hapësirë të mjaftueshme</string>
+  <string name="bookmark_migration_message">Libërshënuesit, etiketat dhe historiku i leximit nga para këtij përditësimi nuk u ngarkuan dot dhe nuk do të sinkronizohen derisa të ngarkohen. Të dhënat tuaja origjinale janë ende në këtë pajisje.</string>
+  <string name="bookmark_migration_storage">Lironi pak hapësirë për të ngarkuar libërshënuesit, etiketat dhe historikun e leximit. Të dhënat tuaja origjinale janë ende në këtë pajisje.</string>
+  <string name="bookmark_migration_damaged">Libërshënuesit, etiketat dhe historiku i leximit nga një version i mëparshëm i aplikacionit nuk u lexuan dot. Skedari origjinal është ende në këtë pajisje.</string>
+  <string name="bookmark_migration_on_restart">Do të provojmë përsëri kur aplikacioni të riniset.</string>
+  <string name="bookmark_migration_done">Libërshënuesit u rikthyen</string>
+  <string name="bookmark_migration_still_failing">Libërshënuesit ende nuk u ngarkuan dot</string>
+
   <!-- bookmarks empty state -->
   <string name="bookmarks_empty_title">Ende nuk ka libërshënues</string>
   <string name="bookmarks_empty_subtitle">Prek ikonën e libërshënuesit për të ruajtur një faqe, ose shtyp gjatë mbi një ajet për ta shënuar.</string>
@@ -287,6 +297,10 @@
 
   <string name="recent_pages">Faqet e fundit</string>
   <string name="old_page_bookmarks">Libërshënues të vjetër faqesh</string>
+  <string name="old_page_bookmarks_card_title">Libërshënuesit e tu të faqeve janë këtu</string>
+  <string name="old_page_bookmarks_card_text">Çdo faqe që kishe shënuar tani është ajeti i saj i parë, te «%1$s». Për të ruajtur vendin gjatë leximit, përdor libërshënuesit e leximit.</string>
+  <string name="old_page_bookmarks_card_open">Hap «%1$s»</string>
+  <string name="old_page_bookmarks_explanation">Të ruajtur nga libërshënuesit e tu të faqeve. Çdo faqe tani është ajeti i saj i parë.</string>
 
   <!-- tag dialog -->
   <string name="tag_dlg_title">Etiketë</string>

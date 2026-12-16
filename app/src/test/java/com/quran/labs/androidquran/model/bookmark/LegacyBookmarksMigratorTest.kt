@@ -1,6 +1,7 @@
 package com.quran.labs.androidquran.model.bookmark
 
 import android.content.Context
+import android.database.sqlite.SQLiteDatabaseCorruptException
 import android.database.sqlite.SQLiteDatabaseLockedException
 import android.system.ErrnoException
 import android.system.OsConstants
@@ -16,6 +17,7 @@ import com.quran.mobile.bookmark.importdata.MobileSyncImportData
 import com.quran.mobile.bookmark.importdata.MobileSyncImportResult
 import com.quran.mobile.bookmark.importdata.MobileSyncImporter
 import com.quran.mobile.bookmark.migration.LegacyBookmarkMigrationState
+import com.quran.mobile.bookmark.migration.LegacyBookmarksDamagedException
 import com.quran.mobile.bookmark.migration.LegacyBookmarksDataSource
 import com.quran.mobile.bookmark.migration.LegacyBookmarksSnapshot
 import com.quran.shared.persistence.QuranDatabase
@@ -89,6 +91,32 @@ class LegacyBookmarksMigratorTest {
     assertThat(importer.importedData?.bookmarks).hasSize(1)
     assertThat(importer.deleteExisting).isFalse()
     assertThat(importer.trackHistory).isTrue()
+  }
+
+  @Test
+  fun `only migrated page bookmarks offer the old page bookmarks card`() = runTest {
+    dataSource.snapshot = snapshotWithBookmark()
+    assertThat(migrator.migrateIfNeeded()).isTrue()
+    assertThat(quranSettings.shouldShowOldPageBookmarksCard()).isFalse()
+  }
+
+  @Test
+  fun `a replayed migration does not bring back a dismissed old page bookmarks card`() = runTest {
+    dataSource.snapshot = snapshotWithPageBookmark()
+    importer.exception = IllegalStateException("interrupted")
+    assertThat(migrator.migrateIfNeeded()).isFalse()
+    assertThat(quranSettings.shouldShowOldPageBookmarksCard()).isFalse()
+
+    importer.exception = null
+    assertThat(newMigrator().migrateIfNeeded()).isTrue()
+    assertThat(quranSettings.shouldShowOldPageBookmarksCard()).isTrue()
+
+    quranSettings.dismissOldPageBookmarksCard()
+    resetMigrationFlag()
+    QuranDatabase(driver).key_value_storeQueries.removeValue("android.legacyBookmarksMigration")
+    assertThat(newMigrator().migrateIfNeeded()).isTrue()
+    assertThat(importer.importCount).isEqualTo(3)
+    assertThat(quranSettings.shouldShowOldPageBookmarksCard()).isFalse()
   }
 
   @Test
@@ -184,6 +212,59 @@ class LegacyBookmarksMigratorTest {
   }
 
   @Test
+  fun `a damaged legacy file is reported until dismissed, then never again`() = runTest {
+    dataSource.exception = RuntimeException(LegacyBookmarksDamagedException())
+    assertThat(migrator.migrateIfNeeded()).isFalse()
+    val failure = checkNotNull(migrator.failure.value)
+    assertThat(failure.damaged).isTrue()
+    assertThat(failure.canRetry).isFalse()
+    assertThat(newMigrator().migrateIfNeeded()).isFalse()
+
+    migrator.dismiss(failure)
+    assertThat(migrator.failure.value).isNull()
+    assertThat(migrator.migrateIfNeeded()).isTrue()
+    assertThat(newMigrator().migrateIfNeeded()).isTrue()
+    assertThat(quranSettings.haveMigratedLegacyBookmarksToMobileSync()).isFalse()
+  }
+
+  @Test
+  fun `a later successful import forgets the damaged notice`() = runTest {
+    quranSettings.setSawDamagedLegacyBookmarksNotice()
+    dataSource.snapshot = snapshotWithBookmark()
+    assertThat(migrator.migrateIfNeeded()).isTrue()
+    assertThat(quranSettings.sawDamagedLegacyBookmarksNotice()).isFalse()
+  }
+
+  @Test
+  fun `corruption in the destination database is not reported as a damaged legacy file`() = runTest {
+    dataSource.snapshot = snapshotWithBookmark()
+    importer.exception = SQLiteDatabaseCorruptException()
+    assertThat(migrator.migrateIfNeeded()).isFalse()
+    val failure = checkNotNull(migrator.failure.value)
+    assertThat(failure.damaged).isFalse()
+
+    migrator.dismiss(failure)
+    assertThat(quranSettings.sawDamagedLegacyBookmarksNotice()).isFalse()
+    assertThat(newMigrator().migrateIfNeeded()).isFalse()
+  }
+
+  @Test
+  fun `a retry reports progress while it runs`() = runTest {
+    dataSource.snapshot = snapshotWithBookmark()
+    importer.exception = RuntimeException("interrupted")
+    assertThat(migrator.migrateIfNeeded()).isFalse()
+    val failure = checkNotNull(migrator.failure.value)
+    assertThat(failure.damaged).isFalse()
+
+    importer.exception = null
+    var retryingDuringImport = false
+    importer.duringImport = { retryingDuringImport = migrator.isRetrying.value }
+    assertThat(migrator.migrateIfNeeded(failure)).isTrue()
+    assertThat(retryingDuringImport).isTrue()
+    assertThat(migrator.isRetrying.value).isFalse()
+  }
+
+  @Test
   fun `cancelling the caller leaves a pending transfer even if the importer returns`() = runTest {
     dataSource.snapshot = snapshotWithBookmark()
     val started = CompletableDeferred<Unit>()
@@ -254,6 +335,11 @@ class LegacyBookmarksMigratorTest {
       bookmarks = listOf(Bookmark(legacyBookmarkId(1L), 2, 255, page = 50, timestamp = 1000L)),
       recentPages = emptyList()
     )
+  }
+
+  private fun snapshotWithPageBookmark(): LegacyBookmarksSnapshot {
+    return snapshotWithBookmark()
+      .copy(bookmarks = listOf(Bookmark(legacyBookmarkId(1L), null, null, page = 50, timestamp = 1000L)))
   }
 
   private fun legacyBookmarkId(id: Long): String = id.toString()

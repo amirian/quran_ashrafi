@@ -258,6 +258,16 @@
   </plurals>
   <string name="undo">Annuler</string>
 
+  <!-- legacy bookmark migration -->
+  <string name="bookmark_migration_title">Impossible de charger vos favoris</string>
+  <string name="bookmark_migration_storage_title">Stockage insuffisant</string>
+  <string name="bookmark_migration_message">Les favoris, étiquettes et l’historique de lecture d’avant cette mise à jour n’ont pas pu être chargés et ne seront pas synchronisés tant qu’ils ne le seront pas. Vos données d’origine se trouvent toujours sur cet appareil.</string>
+  <string name="bookmark_migration_storage">Libérez de l’espace pour charger vos favoris, vos étiquettes et votre historique de lecture. Vos données d’origine se trouvent toujours sur cet appareil.</string>
+  <string name="bookmark_migration_damaged">Les favoris, étiquettes et l’historique de lecture d’une version précédente de l’application n’ont pas pu être lus. Le fichier d’origine se trouve toujours sur cet appareil.</string>
+  <string name="bookmark_migration_on_restart">Nous réessaierons au redémarrage de l’application.</string>
+  <string name="bookmark_migration_done">Vos favoris sont de retour</string>
+  <string name="bookmark_migration_still_failing">Toujours impossible de charger vos favoris</string>
+
   <!-- bookmarks empty state -->
   <string name="bookmarks_empty_title">Aucun favori pour le moment</string>
   <string name="bookmarks_empty_subtitle">Appuyez sur l\'icône de signet pour enregistrer une page, ou appuyez longuement sur une aya pour l\'ajouter aux favoris.</string>
@@ -283,6 +293,10 @@
   <string name="starting_page_label">Début de la page</string>
   <string name="recent_pages">Pages récente</string>
   <string name="old_page_bookmarks">Anciens favoris de pages</string>
+  <string name="old_page_bookmarks_card_title">Vos favoris de pages sont ici</string>
+  <string name="old_page_bookmarks_card_text">Chaque page ajoutée aux favoris correspond désormais à sa première aya, dans «&#160;%1$s&#160;». Pour garder votre place pendant la lecture, utilisez les signets de lecture.</string>
+  <string name="old_page_bookmarks_card_open">Ouvrir «&#160;%1$s&#160;»</string>
+  <string name="old_page_bookmarks_explanation">Enregistrées depuis vos favoris de pages. Chaque page correspond désormais à sa première aya.</string>
   <string name="tag_blank_tag_error">Le nom du tag ne peux pas être vide</string>
   <string name="tag_duplicate_tag_error">Le nom du tag existe déjà!</string>
   <string name="audio_updated_title">Mise à jour des fichiers audio du Coran</string>

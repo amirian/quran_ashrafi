@@ -28,6 +28,7 @@ public class QuranSettings implements PageThemeSettings {
   private static final String PREFS_FILE = "com.quran.labs.androidquran.per_installation";
 
   private static final String LEGACY_BOOKMARK_PAGE_TYPE = "legacyBookmarkPageType";
+  private static final String LEGACY_BOOKMARKS_DAMAGED_SEEN = "legacyBookmarksDamagedSeen";
 
   private static QuranSettings instance;
 
@@ -236,8 +237,7 @@ public class QuranSettings implements PageThemeSettings {
   }
 
   public void setPageType(String pageType) {
-    // If storage was full before the destination could save the original layout, remember
-    // it alongside the first page type change (including a download-on-demand fallback).
+    // the page type that legacy bookmarks were saved under
     SharedPreferences.Editor editor = prefs.edit();
     String previous = getPageType();
     if (previous != null && !previous.equals(pageType) && !haveMigratedLegacyBookmarksToMobileSync()
@@ -402,7 +402,33 @@ public class QuranSettings implements PageThemeSettings {
     prefs.edit().remove(LEGACY_BOOKMARK_PAGE_TYPE).apply();
     perInstallationPrefs.edit()
         .putBoolean(Constants.PREF_MOBILE_SYNC_LEGACY_BOOKMARKS_MIGRATED, true)
+        .remove(LEGACY_BOOKMARKS_DAMAGED_SEEN)
         .apply();
+  }
+
+  public boolean shouldShowOldPageBookmarksCard() {
+    return perInstallationPrefs.getBoolean(Constants.PREF_SHOW_OLD_PAGE_BOOKMARKS_CARD, false);
+  }
+
+  /** Does nothing once the card has been dismissed, since a migration can be replayed. */
+  public void offerOldPageBookmarksCard() {
+    if (!perInstallationPrefs.contains(Constants.PREF_SHOW_OLD_PAGE_BOOKMARKS_CARD)) {
+      perInstallationPrefs.edit()
+          .putBoolean(Constants.PREF_SHOW_OLD_PAGE_BOOKMARKS_CARD, true).apply();
+    }
+  }
+
+  public void dismissOldPageBookmarksCard() {
+    perInstallationPrefs.edit()
+        .putBoolean(Constants.PREF_SHOW_OLD_PAGE_BOOKMARKS_CARD, false).apply();
+  }
+
+  public boolean sawDamagedLegacyBookmarksNotice() {
+    return perInstallationPrefs.getBoolean(LEGACY_BOOKMARKS_DAMAGED_SEEN, false);
+  }
+
+  public void setSawDamagedLegacyBookmarksNotice() {
+    perInstallationPrefs.edit().putBoolean(LEGACY_BOOKMARKS_DAMAGED_SEEN, true).apply();
   }
 
   public boolean didPresentSdcardPermissionsDialog() {

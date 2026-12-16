@@ -269,6 +269,16 @@
   </plurals>
   <string name="undo">Geri alma</string>
 
+  <!-- legacy bookmark migration -->
+  <string name="bookmark_migration_title">Əlfəcinlərinizi yükləmək mümkün olmadı</string>
+  <string name="bookmark_migration_storage_title">Kifayət qədər yaddaş yoxdur</string>
+  <string name="bookmark_migration_message">Bu yeniləmədən əvvəlki əlfəcinlər, etiketlər və oxu tarixçəsi yüklənə bilmədi və yüklənənə qədər sinxronlaşdırılmayacaq. Orijinal məlumatlarınız hələ də bu cihazdadır.</string>
+  <string name="bookmark_migration_storage">Əlfəcinlərinizi, etiketlərinizi və oxu tarixçənizi yükləmək üçün bir az yer boşaldın. Orijinal məlumatlarınız hələ də bu cihazdadır.</string>
+  <string name="bookmark_migration_damaged">Tətbiqin əvvəlki versiyasından qalan əlfəcinlər, etiketlər və oxu tarixçəsi oxuna bilmədi. Orijinal fayl hələ də bu cihazdadır.</string>
+  <string name="bookmark_migration_on_restart">Tətbiq yenidən başladıqda yenidən cəhd edəcəyik.</string>
+  <string name="bookmark_migration_done">Əlfəcinləriniz geri qayıtdı</string>
+  <string name="bookmark_migration_still_failing">Əlfəcinlərinizi hələ də yükləmək mümkün olmadı</string>
+
   <!-- bookmarks empty state -->
   <string name="bookmarks_empty_title">Hələ əlfəcin yoxdur</string>
   <string name="bookmarks_empty_subtitle">Səhifəni yadda saxlamaq üçün əlfəcin nişanına toxunun, və ya ayəyə uzun basaraq onu əlfəcinləyin.</string>
@@ -279,6 +289,10 @@
 
   <string name="recent_pages">Son sayfalar</string>
   <string name="old_page_bookmarks">Köhnə səhifə işarələri</string>
+  <string name="old_page_bookmarks_card_title">Səhifə işarələriniz buradadır</string>
+  <string name="old_page_bookmarks_card_text">İşarələdiyiniz hər səhifə indi «%1$s» bölməsində həmin səhifənin ilk ayəsi kimi saxlanılır. Oxuyarkən yerinizi itirməmək üçün oxu əlfəcinlərindən istifadə edin.</string>
+  <string name="old_page_bookmarks_card_open">«%1$s» bölməsini aç</string>
+  <string name="old_page_bookmarks_explanation">Səhifə işarələrinizdən saxlanılıb. Hər səhifə indi onun ilk ayəsidir.</string>
 
   <!-- tag dialog -->
   <string name="tag_dlg_title">Etiket</string>

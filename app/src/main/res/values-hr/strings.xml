@@ -288,6 +288,16 @@
   </plurals>
   <string name="undo">Poništi</string>
 
+  <!-- legacy bookmark migration -->
+  <string name="bookmark_migration_title">Nije moguće učitati vaše bilješke</string>
+  <string name="bookmark_migration_storage_title">Nema dovoljno prostora za pohranu</string>
+  <string name="bookmark_migration_message">Bilješke, oznake i povijest čitanja od prije ovog ažuriranja nisu se mogli učitati i neće se sinkronizirati dok se ne učitaju. Vaši izvorni podaci i dalje su na ovom uređaju.</string>
+  <string name="bookmark_migration_storage">Oslobodite malo prostora kako biste učitali svoje bilješke, oznake i povijest čitanja. Vaši izvorni podaci i dalje su na ovom uređaju.</string>
+  <string name="bookmark_migration_damaged">Bilješke, oznake i povijest čitanja iz ranije verzije aplikacije nisu se mogli pročitati. Izvorna datoteka i dalje je na ovom uređaju.</string>
+  <string name="bookmark_migration_on_restart">Pokušat ćemo ponovno kada se aplikacija ponovno pokrene.</string>
+  <string name="bookmark_migration_done">Vaše bilješke su vraćene</string>
+  <string name="bookmark_migration_still_failing">I dalje nije moguće učitati vaše bilješke</string>
+
   <!-- bookmarks empty state -->
   <string name="bookmarks_empty_title">Još nema oznaka</string>
   <string name="bookmarks_empty_subtitle">Dodirnite ikonu oznake da spremite stranicu, ili dugo pritisnite ajet da ga označite.</string>
@@ -298,6 +308,10 @@
 
   <string name="recent_pages">Nedavno otvarane stranice</string>
   <string name="old_page_bookmarks">Stare bilješke stranica</string>
+  <string name="old_page_bookmarks_card_title">Vaše bilješke stranica su ovdje</string>
+  <string name="old_page_bookmarks_card_text">Svaka stranica koju ste zabilježili sada je njezin prvi ajet, u zbirci „%1$s“. Da sačuvate mjesto dok čitate, koristite čitateljske markere.</string>
+  <string name="old_page_bookmarks_card_open">Otvori „%1$s“</string>
+  <string name="old_page_bookmarks_explanation">Spremljeno iz vaših bilješki stranica. Svaka stranica sada je njezin prvi ajet.</string>
 
   <!-- tag dialog -->
   <string name="tag_dlg_title">Oznaka</string>

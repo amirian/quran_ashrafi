@@ -12,6 +12,10 @@
   <string name="menu_jump_last_page">آخرین صفحه</string>
   <string name="recent_pages">آخرین صفحات</string>
   <string name="old_page_bookmarks">نشانک‌های قدیمی صفحات</string>
+  <string name="old_page_bookmarks_card_title">نشانک‌های صفحات شما اینجا هستند</string>
+  <string name="old_page_bookmarks_card_text">هر صفحه‌ای که نشانک‌گذاری کرده بودید، اکنون به‌صورت نخستین آیه آن در «%1$s» است. برای حفظ جای خود هنگام مطالعه، از نشانک‌های مطالعه استفاده کنید.</string>
+  <string name="old_page_bookmarks_card_open">باز کردن «%1$s»</string>
+  <string name="old_page_bookmarks_explanation">از نشانک‌های صفحات شما ذخیره شده است. هر صفحه اکنون نخستین آیه آن است.</string>
   <string name="menu_bookmarks">نشانک‌ها</string>
   <string name="menu_bookmarks_page">نشانک‌های صفحه</string>
   <string name="menu_sort">مرتب‌سازی</string>
@@ -235,6 +239,16 @@
   <string name="quran_ayah_details">%1$s - آیه %2$s، جزء %3$s</string>
   <string name="sdcard_error">کارت حافظه یافت نشد. آن را دوباره در دستگاه قرار داده و بار دیگر امتحان نمایید.</string>
   <string name="undo">واگرد</string>
+
+  <!-- legacy bookmark migration -->
+  <string name="bookmark_migration_title">نمایش نشانک‌ها ممکن نشد</string>
+  <string name="bookmark_migration_storage_title">فضای ذخیره‌سازی کافی نیست</string>
+  <string name="bookmark_migration_message">نشانک‌ها، برچسب‌ها و تاریخچهٔ خواندنِ پیش از این به‌روزرسانی نمایش داده نشدند و تا زمانی که نمایش داده نشوند همگام‌سازی نخواهند شد. داده‌های اصلی شما همچنان روی این دستگاه است.</string>
+  <string name="bookmark_migration_storage">برای نمایش نشانک‌ها، برچسب‌ها و تاریخچهٔ خواندن، مقداری فضا آزاد کنید. داده‌های اصلی شما همچنان روی این دستگاه است.</string>
+  <string name="bookmark_migration_damaged">نشانک‌ها، برچسب‌ها و تاریخچهٔ خواندنِ نسخهٔ قبلی برنامه خوانده نشدند. فایل اصلی همچنان روی این دستگاه است.</string>
+  <string name="bookmark_migration_on_restart">پس از راه‌اندازی دوبارهٔ برنامه دوباره تلاش می‌کنیم.</string>
+  <string name="bookmark_migration_done">نشانک‌های شما برگشتند</string>
+  <string name="bookmark_migration_still_failing">نمایش نشانک‌ها همچنان ممکن نشد</string>
 
   <!-- bookmarks empty state -->
   <string name="bookmarks_empty_title">هنوز نشانکی وجود ندارد</string>
