@@ -10,6 +10,7 @@
   <string name="quran_sync_entry_subtitle">Synchronisiere deinen Leseweg in der Quran-App, auf Quran.com und in anderen verbundenen Apps.</string>
   <string name="quran_sync_footnote">Ein kostenloses Konto von der Quran Foundation, der gemeinnützigen Organisation hinter Quran.com</string>
   <string name="quran_sync_reminder_collection_created">Sammlung erstellt</string>
+  <string name="quran_sync_reminder_note_saved">Notiz gespeichert</string>
   <string name="quran_sync_reminder_subtitle">Melde dich an, um sie auf Quran.com und allen deinen Geräten zu sehen.</string>
   <string name="quran_sync_reminder_sign_in">Anmelden</string>
   <string name="quran_sync_action_error">Synchronisierung kann derzeit nicht aktualisiert werden.</string>
@@ -132,4 +133,19 @@
   <string name="quran_welcome_not_now">Nicht jetzt</string>
   <string name="quran_welcome_orbit_phone">Telefon</string>
   <string name="quran_welcome_orbit_tablet">Tablet</string>
+  <string name="quran_send_logs_title">Protokolle senden</string>
+  <string name="quran_send_logs_problem">Was ist schiefgelaufen?</string>
+  <string name="quran_send_logs_hint">Was hast du gemacht und was ist passiert?</string>
+  <string name="quran_send_logs_help">Protokolle helfen uns nur, wenn wir wissen, wonach wir suchen sollen.</string>
+  <string name="quran_send_logs_detailed">Detaillierte Synchronisierungsprotokolle</string>
+  <string name="quran_send_logs_warning">Aktiviere diese Option nur, wenn wir dich darum bitten. Auch deine Notizen, Lesezeichen, dein Name und deine E-Mail-Adresse werden aufgezeichnet. Die Aufzeichnung endet automatisch und wird nach etwa einem Tag gelöscht.</string>
+  <string name="quran_send_logs_reproduce">Wiederhole jetzt die Schritte, die zum Problem geführt haben</string>
+  <string name="quran_send_logs_return">Komm dann hierher zurück, um die Protokolle zu senden.</string>
+  <string name="quran_send_logs_ready">Bereit zum Senden. Die Aufzeichnung wird nach etwa einem Tag gelöscht.</string>
+  <string name="quran_send_logs_review">Protokolle prüfen</string>
+  <string name="quran_send_logs_include">Detaillierte Synchronisierungsprotokolle einschließen</string>
+  <string name="quran_send_logs_privacy">Deine Notizen, Lesezeichen, dein Name und deine E-Mail-Adresse können sichtbar sein.</string>
+  <string name="quran_send_logs_share">Protokolle teilen</string>
+  <string name="quran_send_logs_subject">Protokolle von Quran für Android</string>
+  <string name="quran_sync_record_delete">Aufzeichnung löschen</string>
 </resources>

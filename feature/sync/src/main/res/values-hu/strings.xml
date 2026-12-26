@@ -10,6 +10,7 @@
   <string name="quran_sync_entry_subtitle">Szinkronizáld az utadat a Korán alkalmazásban, a Quran.com-on és más csatlakoztatott alkalmazásokban.</string>
   <string name="quran_sync_footnote">Ingyenes fiók a Quran Foundationtől, a Quran.com mögött álló nonprofit szervezettől</string>
   <string name="quran_sync_reminder_collection_created">Gyűjtemény létrehozva</string>
+  <string name="quran_sync_reminder_note_saved">Jegyzet mentve</string>
   <string name="quran_sync_reminder_subtitle">Jelentkezz be, hogy a Quran.com-on és minden eszközödön lásd.</string>
   <string name="quran_sync_reminder_sign_in">Bejelentkezés</string>
   <string name="quran_sync_action_error">A szinkronizálás jelenleg nem frissíthető.</string>
@@ -132,4 +133,19 @@
   <string name="quran_welcome_not_now">Most nem</string>
   <string name="quran_welcome_orbit_phone">Telefon</string>
   <string name="quran_welcome_orbit_tablet">Tablet</string>
+  <string name="quran_send_logs_title">Naplók küldése</string>
+  <string name="quran_send_logs_problem">Mi ment félre?</string>
+  <string name="quran_send_logs_hint">Mit csináltál, és mi történt?</string>
+  <string name="quran_send_logs_help">A naplók csak akkor segítenek, ha tudjuk, mit keressünk.</string>
+  <string name="quran_send_logs_detailed">Részletes szinkronizálási naplók</string>
+  <string name="quran_send_logs_warning">Csak akkor kapcsold be, ha erre kérünk. A jegyzeteidet, a könyvjelzőidet, a nevedet és az e-mail-címedet is rögzíti. A rögzítés magától leáll, a felvétel pedig nagyjából egy nap múlva törlődik.</string>
+  <string name="quran_send_logs_reproduce">Most ismételd meg a problémát okozó lépéseket</string>
+  <string name="quran_send_logs_return">Ezután térj vissza ide a naplók elküldéséhez.</string>
+  <string name="quran_send_logs_ready">Küldésre kész. A felvétel nagyjából egy nap múlva törlődik.</string>
+  <string name="quran_send_logs_review">Naplók áttekintése</string>
+  <string name="quran_send_logs_include">Részletes szinkronizálási naplók csatolása</string>
+  <string name="quran_send_logs_privacy">A jegyzeteid, a könyvjelzőid, a neved és az e-mail-címed is látható lehet.</string>
+  <string name="quran_send_logs_share">Naplók megosztása</string>
+  <string name="quran_send_logs_subject">A Korán Android-alkalmazás naplói</string>
+  <string name="quran_sync_record_delete">Felvétel törlése</string>
 </resources>

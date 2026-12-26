@@ -10,6 +10,7 @@
   <string name="quran_sync_entry_subtitle">Qur’on ilovasi, Quran.com va boshqa ulangan ilovalardagi yo‘lingizni sinxronlang.</string>
   <string name="quran_sync_footnote">Quran.com ortidagi notijorat tashkilot Quran Foundation’dan bepul hisob</string>
   <string name="quran_sync_reminder_collection_created">To‘plam yaratildi</string>
+  <string name="quran_sync_reminder_note_saved">Eslatma saqlandi</string>
   <string name="quran_sync_reminder_subtitle">Uni Quran.com va barcha qurilmalaringizda ko‘rish uchun tizimga kiring.</string>
   <string name="quran_sync_reminder_sign_in">Kirish</string>
   <string name="quran_sync_action_error">Hozircha sinxronlashni yangilab boʻlmaydi.</string>
@@ -132,4 +133,19 @@
   <string name="quran_welcome_not_now">Hozir emas</string>
   <string name="quran_welcome_orbit_phone">Telefon</string>
   <string name="quran_welcome_orbit_tablet">Planshet</string>
+  <string name="quran_send_logs_title">Qaydlarni yuborish</string>
+  <string name="quran_send_logs_problem">Qanday muammo yuz berdi?</string>
+  <string name="quran_send_logs_hint">Nima qildingiz va nima bo‘ldi?</string>
+  <string name="quran_send_logs_help">Nimani izlashni bilsakgina qaydlar bizga yordam beradi.</string>
+  <string name="quran_send_logs_detailed">Batafsil sinxronlash qaydlari</string>
+  <string name="quran_send_logs_warning">Buni faqat biz so‘rasak yoqing. Eslatmalaringiz, xatcho‘plaringiz, ismingiz va elektron pochta manzilingiz ham yozib olinadi. Yozib olish o‘z-o‘zidan to‘xtaydi va yozuv taxminan bir kundan keyin o‘chiriladi.</string>
+  <string name="quran_send_logs_reproduce">Endi muammoga sabab bo‘lgan amallarni takrorlang</string>
+  <string name="quran_send_logs_return">So‘ng qaydlarni yuborish uchun shu yerga qayting.</string>
+  <string name="quran_send_logs_ready">Yuborishga tayyor. Yozuv taxminan bir kundan keyin o‘chiriladi.</string>
+  <string name="quran_send_logs_review">Qaydlarni ko‘rib chiqish</string>
+  <string name="quran_send_logs_include">Batafsil sinxronlash qaydlarini qo‘shish</string>
+  <string name="quran_send_logs_privacy">Eslatmalaringiz, xatcho‘plaringiz, ismingiz va elektron pochta manzilingiz ko‘rinishi mumkin.</string>
+  <string name="quran_send_logs_share">Qaydlarni ulashish</string>
+  <string name="quran_send_logs_subject">Android uchun Qur’on ilovasi qaydlari</string>
+  <string name="quran_sync_record_delete">Yozuvni o‘chirish</string>
 </resources>

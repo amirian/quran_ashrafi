@@ -33,6 +33,7 @@ import com.quran.labs.androidquran.ui.helpers.ExpandFootnoteSpan
 import com.quran.labs.androidquran.ui.helpers.ExpandTafseerSpan
 import com.quran.labs.androidquran.ui.helpers.HighlightTypes
 import com.quran.labs.androidquran.ui.helpers.UthmaniSpan
+import com.quran.labs.androidquran.ui.helpers.collectionIcon
 import com.quran.labs.androidquran.ui.util.TypefaceManager
 import com.quran.labs.androidquran.util.QuranSettings
 import com.quran.labs.androidquran.util.QuranUtils
@@ -67,6 +68,7 @@ internal class TranslationAdapter(
   private var highlightedRowCount: Int = 0
   private var highlightedStartPosition: Int = 0
   private var highlightType: HighlightType? = null
+  private var jumpedAyah: Int = 0
 
   private var ayahIndicators: Map<SuraAyah, AyahIndicators> = emptyMap()
 
@@ -110,11 +112,65 @@ internal class TranslationAdapter(
     highlightAyah(ayahId, true, highlightType)
   }
 
+  fun showJump(ayahId: Int): Boolean {
+    jumpedAyah = ayahId
+    val position = notifyAyahChanged(ayahId)
+    if (position == -1) return false
+
+    recyclerView.post {
+      (recyclerView.layoutManager as? LinearLayoutManager)?.scrollToPositionWithOffset(position, 64)
+    }
+    return true
+  }
+
+  fun hideJump() {
+    val ayahId = jumpedAyah
+    jumpedAyah = 0
+    notifyAyahChanged(ayahId)
+  }
+
+  private fun notifyAyahChanged(ayahId: Int): Int {
+    val position = data.indexOfFirst { it.ayahInfo.ayahId == ayahId }
+    if (position != -1) {
+      val count = data.count { it.ayahInfo.ayahId == ayahId }
+      recyclerView.post { notifyItemRangeChanged(position, count, HIGHLIGHT_CHANGE) }
+    }
+    return position
+  }
+
   fun setAyahIndicators(indicators: Map<SuraAyah, AyahIndicators>) {
     if (indicators != ayahIndicators) {
       ayahIndicators = indicators
       notifyItemRangeChanged(0, data.size, INDICATORS_CHANGE)
     }
+  }
+
+  fun rowAt(position: Int): TranslationViewRow? = data.getOrNull(position)
+
+  /** The first ayah number between these rows, which every set of translations has, or else the first row. */
+  fun anchorPosition(first: Int, last: Int): Int =
+    (first..last).firstOrNull { rowAt(it)?.type == TranslationViewRow.Type.VERSE_NUMBER } ?: first
+
+  /** The position of the matching row for the same ayah, or else of the ayah's first row. */
+  fun positionOf(row: TranslationViewRow): Int {
+    val ayahId = row.ayahInfo.ayahId
+    val position = data.indexOfFirst {
+      it.ayahInfo.ayahId == ayahId && it.type == row.type && it.translationIndex == row.translationIndex
+    }
+    return if (position != -1) position else data.indexOfFirst { it.ayahInfo.ayahId == ayahId }
+  }
+
+  fun placeAt(position: Int): TranslationPlace? {
+    // the space after an ayah belongs to the next one
+    val start = if (rowAt(position)?.type == TranslationViewRow.Type.SPACER) position + 1 else position
+    val ayah = rowAt(start)?.ayahInfo?.asSuraAyah() ?: return null
+    return TranslationPlace(ayah, start - data.indexOfFirst { it.ayahInfo.asSuraAyah() == ayah })
+  }
+
+  /** The row at this place, or the ayah's last row if it has fewer rows now. */
+  fun rowAt(place: TranslationPlace): TranslationViewRow? {
+    val rows = data.filter { it.ayahInfo.asSuraAyah() == place.suraAyah }
+    return rows.getOrNull(place.row) ?: rows.lastOrNull()
   }
 
   fun highlightedAyahInfo(): QuranAyahInfo? {
@@ -439,10 +495,12 @@ internal class TranslationAdapter(
         R.drawable.ic_bookmark_filled_24,
         ContextCompat.getColor(context, if (isNightMode) type.nightColorResId else type.colorResId),
         ReadingBookmarkSlots.displayName(context, bookmark),
-        isReadingBookmark = true
+        isReadingBookmark = true,
+        accessibilityLabel = ReadingBookmarkSlots.accessibilityName(context, bookmark)
       )
     }
 
+    val neutralColor = ColorUtils.setAlphaComponent(textColor, 0xB3)
     val collections = indicators.collections
     val collectionLabel = when (collections.size) {
       0 -> null
@@ -452,14 +510,18 @@ internal class TranslationAdapter(
       )
     }
     val collection = collectionLabel?.let {
-      AyahNumberView.Indicator(
-        R.drawable.ic_star_24,
-        ColorUtils.setAlphaComponent(textColor, 0xB3),
-        it,
-        isReadingBookmark = false
-      )
+      AyahNumberView.Indicator(collectionIcon(collections), neutralColor, it, isReadingBookmark = false)
     }
-    return readingBookmarks + listOfNotNull(collection)
+
+    val noteLabel = when (val count = indicators.noteCount) {
+      0 -> null
+      1 -> context.getString(UiCoreR.string.ayah_note)
+      else -> context.resources.getQuantityString(UiCoreR.plurals.ayah_notes, count, count)
+    }
+    val note = noteLabel?.let {
+      AyahNumberView.Indicator(R.drawable.ic_chat_24, neutralColor, it, isReadingBookmark = false)
+    }
+    return readingBookmarks + listOfNotNull(collection, note)
   }
 
   private fun collapsedFootnoteSpan(number: Int): SpannableString {
@@ -543,7 +605,7 @@ internal class TranslationAdapter(
 
   private fun updateHighlight(row: TranslationViewRow, holder: RowViewHolder) {
     // toggle highlighting of the ayah, but not for sura headers and basmallah
-    val isHighlighted = row.ayahInfo.ayahId == highlightedAyah
+    val isHighlighted = row.ayahInfo.ayahId == highlightedAyah || row.ayahInfo.ayahId == jumpedAyah
     val color = if (isHighlighted) ayahSelectionColor else savedHighlightColor(row.ayahInfo)
     if (row.type != TranslationViewRow.Type.SURA_HEADER &&
       row.type != TranslationViewRow.Type.BASMALLAH &&

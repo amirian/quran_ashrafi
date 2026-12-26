@@ -10,6 +10,7 @@
   <string name="quran_sync_entry_subtitle">Синхронизирайте пътя си в приложението Коран, в Quran.com и в други свързани приложения.</string>
   <string name="quran_sync_footnote">Безплатен акаунт от Quran Foundation – организацията с нестопанска цел зад Quran.com</string>
   <string name="quran_sync_reminder_collection_created">Колекцията е създадена</string>
+  <string name="quran_sync_reminder_note_saved">Бележката е запазена</string>
   <string name="quran_sync_reminder_subtitle">Влезте, за да я виждате в Quran.com и на всичките си устройства.</string>
   <string name="quran_sync_reminder_sign_in">Вход</string>
   <string name="quran_sync_action_error">В момента синхронизацията не може да бъде актуализирана.</string>
@@ -132,4 +133,19 @@
   <string name="quran_welcome_not_now">Не сега</string>
   <string name="quran_welcome_orbit_phone">Телефон</string>
   <string name="quran_welcome_orbit_tablet">Таблет</string>
+  <string name="quran_send_logs_title">Изпращане на регистрационни файлове</string>
+  <string name="quran_send_logs_problem">Какво се обърка?</string>
+  <string name="quran_send_logs_hint">Какво направихте и какво се случи?</string>
+  <string name="quran_send_logs_help">Регистрационните файлове помагат само ако знаем какво да търсим.</string>
+  <string name="quran_send_logs_detailed">Подробни регистрационни файлове за синхронизирането</string>
+  <string name="quran_send_logs_warning">Включете тази опция само ако ви помолим. Записват се също бележките, отметките, името и имейлът ви. Опцията се изключва автоматично, а записът се изтрива след около един ден.</string>
+  <string name="quran_send_logs_reproduce">Сега повторете действията, довели до проблема</string>
+  <string name="quran_send_logs_return">След това се върнете тук, за да изпратите регистрационните файлове.</string>
+  <string name="quran_send_logs_ready">Готово за изпращане. Записът се изтрива след около един ден.</string>
+  <string name="quran_send_logs_review">Преглед на регистрационните файлове</string>
+  <string name="quran_send_logs_include">Включване на подробните регистрационни файлове за синхронизирането</string>
+  <string name="quran_send_logs_privacy">Може да се виждат бележките, отметките, името и имейлът ви.</string>
+  <string name="quran_send_logs_share">Споделяне на регистрационните файлове</string>
+  <string name="quran_send_logs_subject">Регистрационни файлове на Коран за Android</string>
+  <string name="quran_sync_record_delete">Изтриване на записа</string>
 </resources>

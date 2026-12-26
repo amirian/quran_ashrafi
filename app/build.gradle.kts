@@ -235,6 +235,7 @@ dependencies {
   implementation(project(":feature:audiobar"))
   implementation(project(":feature:ayahbookmark"))
   implementation(project(":feature:ayahmenu"))
+  implementation(project(":feature:notes"))
   implementation(project(":feature:pagetheme"))
   implementation(project(":feature:downloadmanager"))
   implementation(project(":feature:qarilist"))
@@ -311,8 +312,8 @@ dependencies {
   testImplementation(libs.kotlinx.collections.immutable)
   testImplementation(libs.sqldelight.sqlite.driver)
   testImplementation(libs.sqldelight.primitive.adapters)
-  testImplementation(libs.quran.mobile.sync)
-  testImplementation(libs.quran.mobile.sync.engine)
+  testImplementation(libs.quran.mobile.core)
+  testImplementation(libs.quran.mobile.core.syncengine)
   testImplementation(libs.compose.ui.test.junit4)
 
   errorprone(libs.errorprone.core)

@@ -8,10 +8,20 @@
   <string name="ayahmenu_share_text">Κοινοποίηση κειμένου</string>
   <string name="ayahmenu_recite">Απαγγελία από εδώ</string>
   <string name="ayahmenu_back">Πίσω</string>
-  <string name="ayahmenu_reading_bookmark_here">Εδώ: %1$s</string>
+  <string name="ayahmenu_reading_bookmark_on_this_page">Σε αυτή τη σελίδα</string>
   <string name="ayahmenu_reading_bookmark_move">Μετακίνηση εδώ</string>
   <string name="ayahmenu_reading_bookmark_set">Ορισμός εδώ</string>
   <string name="ayahmenu_reading_bookmark_clear">Κατάργηση</string>
+  <string name="ayahmenu_reading_bookmark">Σελιδοδείκτης ανάγνωσης</string>
+  <string name="ayahmenu_reading_bookmark_set_named">Ορισμός εδώ: %1$s</string>
+  <string name="ayahmenu_reading_bookmark_move_named">Μετακίνηση εδώ: %1$s</string>
+  <string name="ayahmenu_reading_bookmark_remove_named">Κατάργηση: %1$s</string>
   <string name="ayahmenu_other_reading_bookmarks">Άλλοι σελιδοδείκτες ανάγνωσης</string>
+  <string name="ayahmenu_bookmark">Σελιδοδείκτης</string>
+  <string name="ayahmenu_bookmarked">Με σελιδοδείκτη</string>
+  <string name="ayahmenu_add_to_favorites">Προσθήκη στα Αγαπημένα</string>
+  <string name="ayahmenu_remove_from_favorites">Κατάργηση από τα Αγαπημένα</string>
   <string name="ayahmenu_collections">Συλλογές</string>
+  <string name="ayahmenu_add_note">Προσθήκη σημείωσης</string>
+  <string name="ayahmenu_notes">Σημειώσεις</string>
 </resources>

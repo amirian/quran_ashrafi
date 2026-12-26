@@ -7,6 +7,7 @@ import android.widget.ImageView
 import com.quran.data.core.QuranInfo
 import com.quran.data.dao.BookmarksDao
 import com.quran.data.dao.HighlightsDao
+import com.quran.data.dao.NotesDao
 import com.quran.data.dao.ReadingBookmarksDao
 import com.quran.data.di.QuranPageScope
 import com.quran.data.model.AyahGlyph.AyahEndGlyph
@@ -59,7 +60,9 @@ import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -73,6 +76,7 @@ class AyahTrackerPresenter @Inject constructor(
   private val bookmarksDao: BookmarksDao,
   private val highlightsDao: HighlightsDao,
   private val readingBookmarksDao: ReadingBookmarksDao,
+  private val notesDao: NotesDao,
   private val audioStatusRepository: AudioStatusRepository,
   recitationPresenter: RecitationPresenter,
   private val recitationEventPresenter: RecitationEventPresenter,
@@ -102,6 +106,14 @@ class AyahTrackerPresenter @Inject constructor(
       .onEach { onAudioSelectionChanged(it.currentPlaybackAyah()) }
       .launchIn(scope)
 
+    // after audio, so that the page ends up scrolled to the ayah jumped to
+    readingEventPresenter.ayahJumpFlow
+      .onEach { jump ->
+        items.forEach { it.hideJump() }
+        if (jump != null) showJump()
+      }
+      .launchIn(scope)
+
     items.forEach { trackerItem ->
       bookmarksDao.bookmarksForPage(trackerItem.page)
         .onEach { bookmarks -> onBookmarksChanged(bookmarks) }
@@ -116,14 +128,29 @@ class AyahTrackerPresenter @Inject constructor(
       .onEach { readingBookmarks -> onReadingBookmarksChanged(readingBookmarks) }
       .launchIn(scope)
 
+    val translations = items.filter { it is AyahTranslationTrackerItem || it is AyahSplitConsolidationTrackerItem }
+    val pageAyat = translations.flatMapTo(mutableSetOf()) { item ->
+      val (startSura, startAyah, endSura, endAyah) = quranInfo.getPageBounds(item.page)
+      val end = SuraAyah(endSura, endAyah)
+      generateSequence(SuraAyah(startSura, startAyah)) { it.next(quranInfo) }.takeWhile { it <= end }
+    }
+    if (pageAyat.isEmpty()) return
+
+    val first = pageAyat.min()
+    val last = pageAyat.max()
+    val pageNotes = notesDao.notesFlow()
+      .map { notes -> notes.filter { it.overlaps(first, last) } }
+      .onStart { emit(emptyList()) }
+
     combine(
       bookmarksDao.bookmarksFlow(),
       bookmarksDao.tagsFlow(),
       highlightsDao.highlightsFlow(),
       readingBookmarksDao.readingBookmarksFlow(),
-      ::ayahIndicators
-    )
-      .onEach { indicators -> items.forEach { it.onAyahIndicators(indicators) } }
+      pageNotes
+    ) { bookmarks, tags, highlights, readingBookmarks, notes ->
+      ayahIndicators(bookmarks, tags, highlights, readingBookmarks, notes, pageAyat)
+    }.onEach { indicators -> translations.forEach { it.onAyahIndicators(indicators) } }
       .launchIn(scope)
   }
 
@@ -146,8 +173,20 @@ class AyahTrackerPresenter @Inject constructor(
       )
     }
 
+    showJump()
+
     if (isRecitationEnabled) {
       recitationHighlightsPresenter.refresh()
+    }
+  }
+
+  /** Shows the current jump if it's to this page. Call again whenever more of the page loads. */
+  fun showJump() {
+    val jump = readingEventPresenter.ayahJumpFlow.value ?: return
+    val (sura, ayah) = jump.suraAyah
+    val page = quranInfo.getPageFromSuraAyah(sura, ayah)
+    if (items.any { it.page == page && it.showJump(sura, ayah) }) {
+      jump.onShown()
     }
   }
 
@@ -164,8 +203,7 @@ class AyahTrackerPresenter @Inject constructor(
     when (ayahSelection) {
       is AyahSelection.Ayah -> {
         val suraAyah = ayahSelection.suraAyah
-        val scrollToAyah = ayahSelection.selectionIndicator == SelectionIndicator.ScrollOnly
-        highlightAyah(suraAyah.sura, suraAyah.ayah, -1, HighlightTypes.SELECTION, scrollToAyah)
+        highlightAyah(suraAyah.sura, suraAyah.ayah, -1, HighlightTypes.SELECTION, false)
       }
       is AyahSelection.AyahRange -> {
         val highlightAyatIterator =
@@ -282,7 +320,7 @@ class AyahTrackerPresenter @Inject constructor(
     val page = quranInfo.getPageFromSuraAyah(sura, ayah)
     for (item in items) {
       val position = item.getToolBarPosition(page, sura, ayah)
-      if (position != SelectionIndicator.None && position != SelectionIndicator.ScrollOnly) {
+      if (position != SelectionIndicator.None) {
         return position
       }
     }

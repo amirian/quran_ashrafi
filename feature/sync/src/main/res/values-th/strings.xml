@@ -10,6 +10,7 @@
   <string name="quran_sync_entry_subtitle">ซิงค์เส้นทางของคุณในแอปอัลกุรอาน Quran.com และแอปอื่นๆ ที่เชื่อมต่อไว้</string>
   <string name="quran_sync_footnote">บัญชีฟรีจาก Quran Foundation องค์กรไม่แสวงผลกำไรที่อยู่เบื้องหลัง Quran.com</string>
   <string name="quran_sync_reminder_collection_created">สร้างคอลเลกชันแล้ว</string>
+  <string name="quran_sync_reminder_note_saved">บันทึกโน้ตแล้ว</string>
   <string name="quran_sync_reminder_subtitle">ลงชื่อเข้าใช้เพื่อดูใน Quran.com และอุปกรณ์ทั้งหมดของคุณ</string>
   <string name="quran_sync_reminder_sign_in">ลงชื่อเข้าใช้</string>
   <string name="quran_sync_action_error">ไม่สามารถอัปเดตการซิงค์ได้ในขณะนี้</string>
@@ -124,4 +125,19 @@
   <string name="quran_welcome_not_now">ไว้ทีหลัง</string>
   <string name="quran_welcome_orbit_phone">โทรศัพท์</string>
   <string name="quran_welcome_orbit_tablet">แท็บเล็ต</string>
+  <string name="quran_send_logs_title">ส่งล็อก</string>
+  <string name="quran_send_logs_problem">เกิดปัญหาอะไรขึ้น</string>
+  <string name="quran_send_logs_hint">คุณทำอะไร แล้วเกิดอะไรขึ้น</string>
+  <string name="quran_send_logs_help">ล็อกจะมีประโยชน์ก็ต่อเมื่อเรารู้ว่าต้องมองหาอะไร</string>
+  <string name="quran_send_logs_detailed">ล็อกการซิงค์แบบละเอียด</string>
+  <string name="quran_send_logs_warning">เปิดตัวเลือกนี้เมื่อเราขอให้คุณเปิดเท่านั้น ระบบจะบันทึกโน้ต บุ๊กมาร์ก ชื่อ และอีเมลของคุณด้วย การบันทึกจะหยุดเอง และระบบจะลบบันทึกหลังจากผ่านไปประมาณหนึ่งวัน</string>
+  <string name="quran_send_logs_reproduce">ตอนนี้ให้ทำขั้นตอนที่ทำให้เกิดปัญหาซ้ำอีกครั้ง</string>
+  <string name="quran_send_logs_return">จากนั้นกลับมาที่นี่เพื่อส่งล็อก</string>
+  <string name="quran_send_logs_ready">พร้อมส่งแล้ว ระบบจะลบบันทึกหลังจากผ่านไปประมาณหนึ่งวัน</string>
+  <string name="quran_send_logs_review">ตรวจสอบล็อก</string>
+  <string name="quran_send_logs_include">รวมล็อกการซิงค์แบบละเอียด</string>
+  <string name="quran_send_logs_privacy">อาจแสดงโน้ต บุ๊กมาร์ก ชื่อ และอีเมลของคุณ</string>
+  <string name="quran_send_logs_share">แชร์ล็อก</string>
+  <string name="quran_send_logs_subject">ล็อกของแอป Quran สำหรับ Android</string>
+  <string name="quran_sync_record_delete">ลบบันทึก</string>
 </resources>

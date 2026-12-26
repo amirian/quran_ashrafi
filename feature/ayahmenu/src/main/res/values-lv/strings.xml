@@ -8,10 +8,20 @@
   <string name="ayahmenu_share_text">Kopīgot tekstu</string>
   <string name="ayahmenu_recite">Lasīt no šejienes</string>
   <string name="ayahmenu_back">Atpakaļ</string>
-  <string name="ayahmenu_reading_bookmark_here">%1$s ir šeit</string>
+  <string name="ayahmenu_reading_bookmark_on_this_page">Šajā lappusē</string>
   <string name="ayahmenu_reading_bookmark_move">Pārvietot šurp</string>
   <string name="ayahmenu_reading_bookmark_set">Iestatīt šeit</string>
   <string name="ayahmenu_reading_bookmark_clear">Notīrīt</string>
+  <string name="ayahmenu_reading_bookmark">Lasīšanas grāmatzīme</string>
+  <string name="ayahmenu_reading_bookmark_set_named">Iestatīt šeit: %1$s</string>
+  <string name="ayahmenu_reading_bookmark_move_named">Pārvietot šurp: %1$s</string>
+  <string name="ayahmenu_reading_bookmark_remove_named">Noņemt: %1$s</string>
   <string name="ayahmenu_other_reading_bookmarks">Citas lasīšanas grāmatzīmes</string>
+  <string name="ayahmenu_bookmark">Grāmatzīme</string>
+  <string name="ayahmenu_bookmarked">Ar grāmatzīmi</string>
+  <string name="ayahmenu_add_to_favorites">Pievienot Izlasei</string>
+  <string name="ayahmenu_remove_from_favorites">Noņemt no Izlases</string>
   <string name="ayahmenu_collections">Kolekcijas</string>
+  <string name="ayahmenu_add_note">Pievienot piezīmi</string>
+  <string name="ayahmenu_notes">Piezīmes</string>
 </resources>

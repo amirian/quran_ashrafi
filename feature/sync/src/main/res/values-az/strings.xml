@@ -10,6 +10,7 @@
   <string name="quran_sync_entry_subtitle">Səyahətinizi Kur\'an tətbiqində, Quran.com-da və digər qoşulmuş tətbiqlərdə sinxronlaşdırın.</string>
   <string name="quran_sync_footnote">Quran.com-un arxasında duran qeyri-kommersiya təşkilatı Quran Foundation-dan pulsuz hesab</string>
   <string name="quran_sync_reminder_collection_created">Kolleksiya yaradıldı</string>
+  <string name="quran_sync_reminder_note_saved">Qeyd yadda saxlanıldı</string>
   <string name="quran_sync_reminder_subtitle">Onu Quran.com-da və bütün cihazlarınızda görmək üçün daxil olun.</string>
   <string name="quran_sync_reminder_sign_in">Daxil olun</string>
   <string name="quran_sync_action_error">Hazırda sinxronizasiyanı yeniləmək mümkün deyil.</string>
@@ -132,4 +133,19 @@
   <string name="quran_welcome_not_now">İndi yox</string>
   <string name="quran_welcome_orbit_phone">Telefon</string>
   <string name="quran_welcome_orbit_tablet">Planşet</string>
+  <string name="quran_send_logs_title">Jurnalları göndər</string>
+  <string name="quran_send_logs_problem">Nə problem yarandı?</string>
+  <string name="quran_send_logs_hint">Nə etdiniz və nə baş verdi?</string>
+  <string name="quran_send_logs_help">Jurnallar yalnız nə axtaracağımızı bilsək faydalı olur.</string>
+  <string name="quran_send_logs_detailed">Ətraflı sinxronlaşdırma jurnalları</string>
+  <string name="quran_send_logs_warning">Bunu yalnız sizdən xahiş etdiyimiz halda aktiv edin. Qeydləriniz, əlfəcinləriniz, adınız və e-poçt ünvanınız da qeydə alınır. Qeydəalma avtomatik dayanır və qeyd təxminən bir gündən sonra silinir.</string>
+  <string name="quran_send_logs_reproduce">İndi problemə səbəb olan addımları təkrarlayın</string>
+  <string name="quran_send_logs_return">Sonra jurnalları göndərmək üçün buraya qayıdın.</string>
+  <string name="quran_send_logs_ready">Göndərməyə hazırdır. Qeyd təxminən bir gündən sonra silinir.</string>
+  <string name="quran_send_logs_review">Jurnalları nəzərdən keçir</string>
+  <string name="quran_send_logs_include">Ətraflı sinxronlaşdırma jurnallarını daxil et</string>
+  <string name="quran_send_logs_privacy">Qeydləriniz, əlfəcinləriniz, adınız və e-poçt ünvanınız görünə bilər.</string>
+  <string name="quran_send_logs_share">Jurnalları paylaş</string>
+  <string name="quran_send_logs_subject">Android üçün Kur’an tətbiqinin jurnalları</string>
+  <string name="quran_sync_record_delete">Qeydi sil</string>
 </resources>

@@ -30,7 +30,6 @@ import com.quran.data.dao.BookmarkSortOrder
 import com.quran.data.model.Page
 import com.quran.data.model.SuraAyah
 import com.quran.data.model.bookmark.Tag
-import com.quran.data.model.collection.OldPageBookmarksCollection
 import com.quran.data.model.highlight.HighlightColor
 import com.quran.labs.androidquran.QuranApplication
 import com.quran.labs.androidquran.R
@@ -38,6 +37,7 @@ import com.quran.labs.androidquran.dao.bookmark.BookmarkListMode
 import com.quran.labs.androidquran.dao.bookmark.BookmarkListRowData
 import com.quran.labs.androidquran.presenter.bookmark.BookmarkListPresenter
 import com.quran.labs.androidquran.presenter.bookmark.BookmarkPresenter
+import com.quran.labs.androidquran.presenter.bookmark.isOldPageBookmarks
 import com.quran.labs.androidquran.ui.fragment.AddTagDialog
 import com.quran.labs.androidquran.ui.fragment.OldPageBookmarksExplanation
 import com.quran.labs.androidquran.ui.fragment.TagBookmarkDialog
@@ -54,7 +54,9 @@ import com.quran.labs.androidquran.util.QuranSettings
 import dev.zacsweers.metro.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 
 class BookmarkListActivity : AppCompatActivity(),
@@ -67,6 +69,7 @@ class BookmarkListActivity : AppCompatActivity(),
   private var explanationAdapter: SingleViewAdapter? = null
   private var recyclerView: RecyclerView? = null
   private var actionMode: ActionMode? = null
+  private var undoSnackbar: Snackbar? = null
   private var rowData: List<BookmarkListRowData> = emptyList()
   private var collection: Tag? = null
   private var isPaused = false
@@ -150,6 +153,7 @@ class BookmarkListActivity : AppCompatActivity(),
     val emptyStateView = findViewById<TextView>(R.id.empty_state)
     emptyStateView.setText(
       when (mode) {
+        BookmarkListMode.SavedAyahs -> R.string.bookmarks_list_empty
         is BookmarkListMode.Collection -> R.string.collection_empty
         is BookmarkListMode.Highlights -> R.string.highlights_empty
       }
@@ -165,9 +169,15 @@ class BookmarkListActivity : AppCompatActivity(),
   private fun subscribeToData() {
     lifecycleScope.launch {
       repeatOnLifecycle(Lifecycle.State.STARTED) {
+        val labels = if (mode == BookmarkListMode.SavedAyahs) {
+          bookmarkListPresenter.collectionLabels()
+        } else {
+          flowOf(emptyMap())
+        }
         sortOrder
           .flatMapLatest { order -> bookmarkListPresenter.rows(mode, order) }
-          .collect { rows -> onNewRowData(rows) }
+          .combine(labels, ::Pair)
+          .collect { (rows, tagMap) -> onNewRowData(rows, tagMap) }
       }
     }
 
@@ -196,6 +206,8 @@ class BookmarkListActivity : AppCompatActivity(),
 
   private fun updateTitle() {
     supportActionBar?.title = when (val mode = mode) {
+      BookmarkListMode.SavedAyahs -> getString(R.string.saved_ayahs)
+
       is BookmarkListMode.Collection ->
         collection?.let { tag -> CollectionNames.displayName(this, tag) }
           ?: intent.getStringExtra(EXTRA_COLLECTION_NAME).orEmpty()
@@ -204,24 +216,24 @@ class BookmarkListActivity : AppCompatActivity(),
     }
   }
 
-  private fun onNewRowData(rows: List<BookmarkListRowData>) {
+  private fun onNewRowData(rows: List<BookmarkListRowData>, tagMap: Map<String, Tag>) {
     rowData = rows
 
     val quranRows = rows.map { row ->
       when (row) {
         is BookmarkListRowData.SuraHeader -> quranRowFactory.fromSuraHeader(this, row.sura)
         is BookmarkListRowData.BookmarkItem ->
-          quranRowFactory.fromBookmark(this, row.bookmark, row.collectionId, showRelativeDate = true)
+          quranRowFactory.fromBookmark(this, row.bookmark, row.mark, showRelativeDate = true)
 
         is BookmarkListRowData.HighlightItem ->
-          quranRowFactory.fromHighlight(this, row.highlight, row.ayahText, showRelativeDate = true)
+          quranRowFactory.fromHighlight(this, row.highlight, row.ayahText)
       }
     }
 
     if (actionMode != null) {
       finishActionMode()
     }
-    adapter?.setElements(quranRows.toTypedArray())
+    adapter?.setElements(quranRows.toTypedArray(), tagMap)
     emptyStateView?.visibility = if (rows.isEmpty()) View.VISIBLE else View.GONE
     updateExplanation()
   }
@@ -230,7 +242,7 @@ class BookmarkListActivity : AppCompatActivity(),
     val explanationAdapter = explanationAdapter ?: return
     val recyclerView = recyclerView ?: return
     val isShown = rowData.isNotEmpty() &&
-        collection?.let { OldPageBookmarksCollection.matches(it.name) } == true
+        collection?.isOldPageBookmarks() == true
     if (explanationAdapter.isShown != isShown) {
       val isAtTop = recyclerView.childCount > 0 && !recyclerView.canScrollVertically(-1)
       explanationAdapter.isShown = isShown
@@ -245,6 +257,8 @@ class BookmarkListActivity : AppCompatActivity(),
     isPaused = true
     // the undo window does not follow the user off the screen
     bookmarkListPresenter.flushPendingRemovals()
+    undoSnackbar?.dismiss()
+    undoSnackbar = null
     super.onStop()
   }
 
@@ -306,7 +320,6 @@ class BookmarkListActivity : AppCompatActivity(),
     if (sortOrder.value == order) {
       return
     }
-    // shared with the bookmarks tab, so the two screens agree on how the list is sorted
     quranSettings.bookmarksSortOrder = order
     sortOrder.value = order
   }
@@ -375,8 +388,10 @@ class BookmarkListActivity : AppCompatActivity(),
 
       val size = toRemove.size
       val message = when (mode) {
-        is BookmarkListMode.Collection ->
+        BookmarkListMode.SavedAyahs ->
           resources.getQuantityString(R.plurals.bookmark_tag_deleted, size, size)
+
+        is BookmarkListMode.Collection -> getString(R.string.removed_from_collection)
 
         is BookmarkListMode.Highlights ->
           resources.getQuantityString(R.plurals.removed_highlights, size, size)
@@ -388,6 +403,7 @@ class BookmarkListActivity : AppCompatActivity(),
       snackbar.setAction(R.string.undo) { bookmarkListPresenter.cancelRemoval() }
       snackbar.setTextColor(resources.getColor(R.color.default_text))
       snackbar.view.setBackgroundColor(resources.getColor(R.color.snackbar_background_color))
+      undoSnackbar = snackbar
       snackbar.show()
     }
   }
@@ -428,9 +444,10 @@ class BookmarkListActivity : AppCompatActivity(),
     override fun onPrepareActionMode(mode: ActionMode, menu: Menu): Boolean {
       // tagging only makes sense for bookmarks; a highlight is not in a collection
       menu.findItem(R.id.cab_tag_bookmark).isVisible =
-        this@BookmarkListActivity.mode is BookmarkListMode.Collection
+        this@BookmarkListActivity.mode !is BookmarkListMode.Highlights
       menu.findItem(R.id.cab_delete).setTitle(
         when (this@BookmarkListActivity.mode) {
+          BookmarkListMode.SavedAyahs -> R.string.delete
           is BookmarkListMode.Collection -> R.string.delete_tag
           is BookmarkListMode.Highlights -> R.string.remove_highlight
         }
@@ -457,9 +474,15 @@ class BookmarkListActivity : AppCompatActivity(),
   }
 
   companion object {
+    private const val EXTRA_SAVED_AYAHS = "savedAyahs"
     private const val EXTRA_COLLECTION_ID = "collectionId"
     private const val EXTRA_COLLECTION_NAME = "collectionName"
     private const val EXTRA_HIGHLIGHT_COLOR = "highlightColor"
+
+    fun savedAyahsIntent(context: Context): Intent {
+      return Intent(context, BookmarkListActivity::class.java)
+        .putExtra(EXTRA_SAVED_AYAHS, true)
+    }
 
     fun collectionIntent(context: Context, collectionId: String, name: String?): Intent {
       return Intent(context, BookmarkListActivity::class.java)
@@ -473,6 +496,10 @@ class BookmarkListActivity : AppCompatActivity(),
     }
 
     private fun modeFromIntent(intent: Intent): BookmarkListMode? {
+      if (intent.getBooleanExtra(EXTRA_SAVED_AYAHS, false)) {
+        return BookmarkListMode.SavedAyahs
+      }
+
       val collectionId = intent.getStringExtra(EXTRA_COLLECTION_ID)
       if (collectionId != null) {
         return BookmarkListMode.Collection(collectionId)

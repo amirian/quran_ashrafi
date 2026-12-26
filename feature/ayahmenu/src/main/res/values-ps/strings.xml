@@ -8,10 +8,20 @@
   <string name="ayahmenu_share_text">د آیت متن شریکول</string>
   <string name="ayahmenu_recite">له دې ځایه ولولئ</string>
   <string name="ayahmenu_back">شاته</string>
-  <string name="ayahmenu_reading_bookmark_here">%1$s دلته دی</string>
+  <string name="ayahmenu_reading_bookmark_on_this_page">په دې مخ کې</string>
   <string name="ayahmenu_reading_bookmark_move">دلته ولېږدوئ</string>
   <string name="ayahmenu_reading_bookmark_set">دلته یې کېږدئ</string>
   <string name="ayahmenu_reading_bookmark_clear">پاکول</string>
+  <string name="ayahmenu_reading_bookmark">د لوستلو نښه</string>
+  <string name="ayahmenu_reading_bookmark_set_named">دلته یې کېږدئ: %1$s</string>
+  <string name="ayahmenu_reading_bookmark_move_named">دلته ولېږدوئ: %1$s</string>
+  <string name="ayahmenu_reading_bookmark_remove_named">لرې کړئ: %1$s</string>
   <string name="ayahmenu_other_reading_bookmarks">د لوستلو نورې نښې</string>
+  <string name="ayahmenu_bookmark">نښان</string>
+  <string name="ayahmenu_bookmarked">نښان شوی</string>
+  <string name="ayahmenu_add_to_favorites">خوښو ته زیاتول</string>
+  <string name="ayahmenu_remove_from_favorites">له خوښو لرې کول</string>
   <string name="ayahmenu_collections">ټولګې</string>
+  <string name="ayahmenu_add_note">یادښت زیاتول</string>
+  <string name="ayahmenu_notes">یادښتونه</string>
 </resources>

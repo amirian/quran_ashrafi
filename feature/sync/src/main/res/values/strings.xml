@@ -10,7 +10,8 @@
   <string name="quran_sync_entry_subtitle">Sync your journey across the Quran app, Quran.com, and other connected apps.</string>
   <string name="quran_sync_footnote">A free account from Quran Foundation, the non-profit behind Quran.com</string>
   <string name="quran_sync_reminder_collection_created">Collection created</string>
-  <!-- "it" is the new collection -->
+  <string name="quran_sync_reminder_note_saved">Note saved</string>
+  <!-- "it" is the new collection or note -->
   <string name="quran_sync_reminder_subtitle">Sign in to see it on Quran.com and all your devices.</string>
   <string name="quran_sync_reminder_sign_in">Sign in</string>
   <string name="quran_sync_action_error">Unable to update sync right now.</string>
@@ -138,4 +139,19 @@
   <string name="quran_welcome_not_now">Not Now</string>
   <string name="quran_welcome_orbit_phone">Phone</string>
   <string name="quran_welcome_orbit_tablet">Tablet</string>
+  <string name="quran_send_logs_title">Send logs</string>
+  <string name="quran_send_logs_problem">What went wrong?</string>
+  <string name="quran_send_logs_hint">What did you do, and what happened?</string>
+  <string name="quran_send_logs_help">Logs only help if we know what to look for.</string>
+  <string name="quran_send_logs_detailed">Detailed sync logs</string>
+  <string name="quran_send_logs_warning">Only turn this on if we ask you to. It also records your notes, bookmarks, name and email. It turns off on its own, and the recording is deleted after about a day.</string>
+  <string name="quran_send_logs_reproduce">Now make the problem happen again</string>
+  <string name="quran_send_logs_return">Then come back here to send the logs.</string>
+  <string name="quran_send_logs_ready">Ready to send. The recording is deleted after about a day.</string>
+  <string name="quran_send_logs_review">Review logs</string>
+  <string name="quran_send_logs_include">Include detailed sync logs</string>
+  <string name="quran_send_logs_privacy">May show your notes, bookmarks, name and email.</string>
+  <string name="quran_send_logs_share">Share logs</string>
+  <string name="quran_send_logs_subject">Quran for Android logs</string>
+  <string name="quran_sync_record_delete">Delete recording</string>
 </resources>

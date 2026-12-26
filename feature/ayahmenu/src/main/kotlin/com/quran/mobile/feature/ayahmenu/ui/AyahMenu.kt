@@ -52,19 +52,32 @@ internal fun AyahMenu(state: AyahMenuState.Visible, modifier: Modifier = Modifie
           showNoneLabel = false,
           isNoneSelected = state.highlight == null && !state.hasMixedHighlights
         )
-        if (state.readingBookmarks != null || state.collectionCount != null) MenuDivider()
+        MenuDivider()
+        state.otherCollectionCount?.let { count ->
+          AyahMenuBookmarkRow(
+            isBookmarked = state.isBookmarked,
+            isFavorite = state.isFavorite,
+            otherCollectionCount = count,
+            onAdd = { state.eventSink(AyahMenuEvent.AddToFavorites) },
+            onRemove = { state.eventSink(AyahMenuEvent.RemoveFromFavorites) },
+            onShowCollections = { state.eventSink(AyahMenuEvent.ShowCollections) }
+          )
+        }
         state.readingBookmarks?.let { bookmarks ->
-          AyahMenuReadingBookmarkRows(
+          AyahMenuReadingBookmarkRow(
             bookmarks = bookmarks,
-            locationResolver = state.locationResolver,
+            ayah = state.start,
             onPlace = { state.eventSink(AyahMenuEvent.PlaceReadingBookmark) },
             onClear = { state.eventSink(AyahMenuEvent.ClearReadingBookmark) },
             onShowOthers = { state.eventSink(AyahMenuEvent.ShowOtherReadingBookmarks) }
           )
         }
-        state.collectionCount?.let { count ->
-          AyahMenuCollectionsRow(count, onClick = { state.eventSink(AyahMenuEvent.ShowCollections) })
-        }
+        if (state.otherCollectionCount != null || state.readingBookmarks != null) MenuDivider()
+        AyahMenuNotesRow(
+          count = state.noteCount,
+          onAdd = { state.eventSink(AyahMenuEvent.AddNote) },
+          onShow = { state.eventSink(AyahMenuEvent.ShowNotes) }
+        )
       }
     }
   }
@@ -96,7 +109,10 @@ private fun AyahMenuPreview() {
             EmptyReadingBookmark(ReadingBookmarkType.RED, Instant.DISTANT_PAST)
           )
         ),
-        collectionCount = 2
+        isBookmarked = true,
+        isFavorite = true,
+        otherCollectionCount = 2,
+        noteCount = 1
       )
     )
   }

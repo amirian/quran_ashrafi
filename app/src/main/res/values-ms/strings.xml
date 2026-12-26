@@ -14,7 +14,6 @@
   <string name="menu_settings">Tetapan</string>
   <string name="menu_jump_last_page">Halaman terakhir</string>
   <string name="menu_bookmarks">Penanda</string>
-  <string name="menu_bookmarks_page">Penanda Halaman</string>
   <string name="menu_sort">Susunan</string>
   <string name="menu_sort_date">Tarikh Dibuat</string>
   <string name="menu_sort_location">Lokasi dalam Quran</string>
@@ -124,8 +123,6 @@
   <string name="dialog_ok">OK</string>
   <string name="prefs_app_location_title">Lokasi aplikasi</string>
   <string name="prefs_app_location_summary">Pilih lokasi untuk menyimpan fail</string>
-  <string name="prefs_send_logs_title">Hantar log</string>
-  <string name="prefs_send_logs_summary">Hantar log untuk membantu pemaju aplikasi</string>
   <string name="prefs_sdcard_internal">Simpanan Dalaman</string>
   <string name="prefs_sdcard_external">SD Card Luar %1$d</string>
   <string name="prefs_app_size">Saiz aplikasi</string>
@@ -140,9 +137,10 @@
   <string name="prefs_category_advanced">Pilihan lanjutan</string>
   <string name="prefs_category_advanced_summary">Import/export penanda, tetapkan direktori data Quran, dll.</string>
   <string name="prefs_import_title">Import</string>
-  <string name="prefs_import_summary">Import penanda dan tag</string>
+  <string name="prefs_import_summary">Import penanda dan koleksi</string>
   <string name="prefs_export_title">Export</string>
-  <string name="prefs_export_summary">Export salinan penanda dan tag</string>
+  <string name="prefs_export_summary">Export salinan penanda dan koleksi</string>
+  <string name="prefs_export_csv_summary">Export salinan penanda dan koleksi dalam format CSV</string>
   <string name="prefs_page_type_title">Jenis mukasurat (dalam cubaan)</string>
   <string name="prefs_page_type_summary">Pilih jenis mukasurat bacaan</string>
   <!-- Preferences End -->
@@ -232,11 +230,11 @@
   <string name="starting_page_label">Mula muka surat</string>
 
   <!-- bookmarks & tags contextual action bar -->
-  <string name="tag_bookmark">Beri Label pada Penanda</string>
-  <string name="delete_tag">Hapus Label</string>
+  <string name="tag_bookmark">Simpan ke koleksi</string>
+  <string name="delete_tag">Alih keluar daripada koleksi</string>
+  <string name="removed_from_collection">Dialih keluar daripada koleksi</string>
   <string name="delete">Padam</string>
-  <string name="edit_tag">Sunting Label</string>
-  <string name="new_tag">Label Baru</string>
+  <string name="edit_tag">Namakan semula koleksi</string>
   <plurals name="bookmark_tag_deleted">
     <item quantity="other">%d penanda telah dipadam</item>
   </plurals>
@@ -245,9 +243,9 @@
   <!-- legacy bookmark migration -->
   <string name="bookmark_migration_title">Tidak dapat memuatkan penanda anda</string>
   <string name="bookmark_migration_storage_title">Storan tidak mencukupi</string>
-  <string name="bookmark_migration_message">Penanda, tag dan sejarah bacaan dari sebelum kemas kini ini tidak dapat dimuatkan dan tidak akan disegerakkan sehingga ia dimuatkan. Data asal anda masih ada pada peranti ini.</string>
-  <string name="bookmark_migration_storage">Kosongkan sedikit ruang untuk memuatkan penanda, tag dan sejarah bacaan anda. Data asal anda masih ada pada peranti ini.</string>
-  <string name="bookmark_migration_damaged">Penanda, tag dan sejarah bacaan daripada versi aplikasi yang lebih awal tidak dapat dibaca. Fail asal masih ada pada peranti ini.</string>
+  <string name="bookmark_migration_message">Penanda, koleksi dan sejarah bacaan dari sebelum kemas kini ini tidak dapat dimuatkan dan tidak akan disegerakkan sehingga ia dimuatkan. Data asal anda masih ada pada peranti ini.</string>
+  <string name="bookmark_migration_storage">Kosongkan sedikit ruang untuk memuatkan penanda, koleksi dan sejarah bacaan anda. Data asal anda masih ada pada peranti ini.</string>
+  <string name="bookmark_migration_damaged">Penanda, koleksi dan sejarah bacaan daripada versi aplikasi yang lebih awal tidak dapat dibaca. Fail asal masih ada pada peranti ini.</string>
   <string name="bookmark_migration_on_restart">Kami akan cuba lagi apabila aplikasi dimulakan semula.</string>
   <string name="bookmark_migration_done">Penanda anda sudah kembali</string>
   <string name="bookmark_migration_still_failing">Masih tidak dapat memuatkan penanda anda</string>
@@ -258,7 +256,23 @@
   <string name="reading_bookmark_movable_education_title">Ini ialah penanda bacaan yang boleh dipindahkan</string>
   <string name="reading_bookmark_movable_education_body">Menyimpan penanda bacaan menggantikan yang lama. Untuk menyimpan beberapa ayat, tekan lama pada ayat dan tambahkannya ke koleksi.</string>
   <string name="reading_bookmark_moved_from">Dipindahkan daripada %1$s</string>
+  <string name="reading_bookmark_moved_to_title">Penanda “%1$s” dipindahkan ke %2$s</string>
+  <string name="reading_bookmark_placed_title">Penanda “%1$s” diletakkan di %2$s</string>
+  <string name="reading_bookmark_cleared_title">Penanda “%1$s” dialih keluar</string>
+  <string name="reading_bookmark_was_at">Sebelum ini di %1$s</string>
   <string name="reading_bookmark_dismiss_education">Tutup</string>
+  <string name="reading_bookmark">Penanda bacaan</string>
+  <string name="reading_bookmarks">Penanda bacaan</string>
+  <string name="highlights">Sorotan</string>
+  <string name="saved_ayahs">Ayat yang disimpan</string>
+  <string name="highlights_empty">Belum ada ayat yang disorot dengan warna ini.</string>
+  <string name="collection_empty">Belum ada penanda dalam koleksi ini.</string>
+  <string name="expand_collection">Kembangkan</string>
+  <string name="collapse_collection">Kecilkan</string>
+  <plurals name="removed_highlights">
+    <item quantity="other">%d sorotan telah dipadam</item>
+  </plurals>
+  <string name="remove_highlight">Padam Sorotan</string>
 
   <string name="recent_pages">Muka surat terkini</string>
   <string name="old_page_bookmarks">Penanda halaman lama</string>
@@ -267,10 +281,6 @@
   <string name="old_page_bookmarks_card_open">Buka %1$s</string>
   <string name="old_page_bookmarks_explanation">Disimpan daripada penanda halaman anda. Setiap halaman kini menjadi ayat pertamanya.</string>
 
-  <!-- tag dialog -->
-  <string name="tag_dlg_title">Label</string>
-  <string name="tag_name">Nama</string>
-
   <!-- penanda & tag list -->
   <string name="bookmarks_list_empty">Tidak ada Penanda</string>
 
@@ -278,8 +288,6 @@
   <string name="notification_channel_download">Muat turun Quran</string>
   <string name="notification_channel_audio">Pembacaan Quran</string>
   <string name="about_quran_enc" translatable="false">Ensiklopedia Alquran Alkarim</string>
-  <string name="menu_sort_group_by_tags">Kelompokkan berdasar Label</string>
-  <string name="menu_show_date">Tampilkan Tanggal</string>
   <string name="please_wait">Harap tunggu...</string>
   <string name="about_quran_enc_summary">Terjemahan untuk banyak bahasa</string>
   <string name="search_full_results">Hasil Lengkap</string>
@@ -291,8 +299,8 @@
   <string name="import_data_permissions_error">Tidak bisa membaca berkas cadangan karena masalah otentikasi.</string>
   <string name="import_data_error">Berkas cadangan tidak sah (atau tak bisa membaca berkas cadangan).</string>
   <string name="import_data">Impor Data</string>
-  <string name="import_data_and_merge">Jika anda mengimport fail ini, ia akan menambah %1$d penanda halaman dan %2$d tag pada data semasa anda. Import?</string>
-  <string name="import_data_with_reading_bookmarks">Setiap penanda bacaan dalam sandaran ini akan menggantikan kedudukan dan nama yang disimpan untuk penanda yang sama warna.\n\n%1$d penanda halaman dan %2$d tag akan digabungkan dengan data sedia ada anda.\n\nJika anda telah log masuk, perubahan ini akan disegerakkan dengan peranti anda yang lain.</string>
+  <string name="import_data_and_merge">Jika anda mengimport fail ini, ia akan menambah %1$d penanda halaman dan %2$d koleksi pada data semasa anda. Import?</string>
+  <string name="import_data_with_reading_bookmarks">Setiap penanda bacaan dalam sandaran ini akan menggantikan kedudukan dan nama yang disimpan untuk penanda yang sama warna.\n\n%1$d penanda halaman dan %2$d koleksi akan digabungkan dengan data sedia ada anda.\n\nJika anda telah log masuk, perubahan ini akan disegerakkan dengan peranti anda yang lain.</string>
   <string name="import_successful">Impor Berhasil</string>
   <string name="export_data_error">Kesalahan dalam mengekspor data.</string>
   <string name="exported_data">Data diekspor ke %1$s.</string>
@@ -305,12 +313,11 @@
   <string name="please_grant_permissions">Harap berikan izin dalam setelan aplikasi.</string>
   <string name="quran_ayah_details">%1$s - Ayat %2$s, Juz\' %3$s</string>
   <string name="sdcard_error">Tidak bisa menemukan kartu SD. Harap masukkan dan coba lagi.</string>
-  <string name="tag_blank_tag_error">Nama label tidak boleh kosong!</string>
-  <string name="tag_duplicate_tag_error">Nama label sudah dipakai</string>
   <string name="audio_updated_title">Pembaruan file Audio Quran</string>
   <string name="audio_updated_text">Beberapa file audio Quran telah diperbarui. Quran telah menghapus salinan file-file ini sehingga versi terbaru dapat diunduh saat berikutnya Anda memutarnya kembali.</string>
   <string name="prefs_category_dual_screen">Preferensi Halaman Ganda</string>
   <string name="prefs_split_page_and_translation_title">Al-Quran dan terjemahan dalam mode ganda</string>
   <string name="prefs_split_page_and_translation_summary">Dalam mode halaman ganda dengan terjemahan, halaman Quran dan terjemahan ditampilkan</string>
+  <string name="tag_save_error">Koleksi ini tidak dapat dinamakan semula. Koleksi ini mungkin tidak lagi tersedia.</string>
   <string name="search_key">Tekan butang carian untuk mencari ayat</string>
 </resources>

@@ -8,10 +8,20 @@
   <string name="ayahmenu_share_text">Compartilhar Texto da Ayah</string>
   <string name="ayahmenu_recite">Recite daqui</string>
   <string name="ayahmenu_back">Voltar</string>
-  <string name="ayahmenu_reading_bookmark_here">%1$s está aqui</string>
+  <string name="ayahmenu_reading_bookmark_on_this_page">Nesta página</string>
   <string name="ayahmenu_reading_bookmark_move">Mover para cá</string>
   <string name="ayahmenu_reading_bookmark_set">Colocar aqui</string>
   <string name="ayahmenu_reading_bookmark_clear">Remover</string>
+  <string name="ayahmenu_reading_bookmark">Marcador de leitura</string>
+  <string name="ayahmenu_reading_bookmark_set_named">Colocar %1$s aqui</string>
+  <string name="ayahmenu_reading_bookmark_move_named">Mover %1$s para cá</string>
+  <string name="ayahmenu_reading_bookmark_remove_named">Remover %1$s</string>
   <string name="ayahmenu_other_reading_bookmarks">Outros marcadores de leitura</string>
+  <string name="ayahmenu_bookmark">Marcador</string>
+  <string name="ayahmenu_bookmarked">Com marcador</string>
+  <string name="ayahmenu_add_to_favorites">Adicionar aos Favoritos</string>
+  <string name="ayahmenu_remove_from_favorites">Remover dos Favoritos</string>
   <string name="ayahmenu_collections">Coleções</string>
+  <string name="ayahmenu_add_note">Adicionar nota</string>
+  <string name="ayahmenu_notes">Notas</string>
 </resources>

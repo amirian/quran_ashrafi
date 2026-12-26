@@ -8,10 +8,20 @@
   <string name="ayahmenu_share_text">تېكىستنى ھەمبەھىرلەش</string>
   <string name="ayahmenu_recite">بۇ يەردىن ئوقۇڭ</string>
   <string name="ayahmenu_back">قايتىش</string>
-  <string name="ayahmenu_reading_bookmark_here">%1$s بۇ يەردە</string>
+  <string name="ayahmenu_reading_bookmark_on_this_page">بۇ بەتتە</string>
   <string name="ayahmenu_reading_bookmark_move">بۇ يەرگە يۆتكەش</string>
   <string name="ayahmenu_reading_bookmark_set">بۇ يەرگە قويۇش</string>
   <string name="ayahmenu_reading_bookmark_clear">تازىلاش</string>
+  <string name="ayahmenu_reading_bookmark">ئوقۇش خەتكۈچى</string>
+  <string name="ayahmenu_reading_bookmark_set_named">بۇ يەرگە قويۇش: %1$s</string>
+  <string name="ayahmenu_reading_bookmark_move_named">بۇ يەرگە يۆتكەش: %1$s</string>
+  <string name="ayahmenu_reading_bookmark_remove_named">چىقىرىۋەت: %1$s</string>
   <string name="ayahmenu_other_reading_bookmarks">باشقا ئوقۇش خەتكۈچلىرى</string>
-  <string name="ayahmenu_collections">يىغقۇچلار</string>
+  <string name="ayahmenu_bookmark">خەتكۈچ</string>
+  <string name="ayahmenu_bookmarked">خەتكۈچلەنگەن</string>
+  <string name="ayahmenu_add_to_favorites">ياقتۇرىدىغانلارغا قوش</string>
+  <string name="ayahmenu_remove_from_favorites">ياقتۇرىدىغانلاردىن چىقىرىۋەت</string>
+  <string name="ayahmenu_collections">توپلاملار</string>
+  <string name="ayahmenu_add_note">خاتىرە قوشۇش</string>
+  <string name="ayahmenu_notes">خاتىرىلەر</string>
 </resources>

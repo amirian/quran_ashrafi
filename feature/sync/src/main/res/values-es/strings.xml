@@ -10,6 +10,7 @@
   <string name="quran_sync_entry_subtitle">Sincroniza tu recorrido en la aplicación del Corán, Quran.com y otras aplicaciones conectadas.</string>
   <string name="quran_sync_footnote">Una cuenta gratuita de la Quran Foundation, la organización sin ánimo de lucro detrás de Quran.com</string>
   <string name="quran_sync_reminder_collection_created">Colección creada</string>
+  <string name="quran_sync_reminder_note_saved">Nota guardada</string>
   <string name="quran_sync_reminder_subtitle">Inicia sesión para verla en Quran.com y en todos tus dispositivos.</string>
   <string name="quran_sync_reminder_sign_in">Iniciar sesión</string>
   <string name="quran_sync_action_error">No se puede actualizar la sincronización en este momento.</string>
@@ -140,4 +141,19 @@
   <string name="quran_welcome_not_now">Ahora no</string>
   <string name="quran_welcome_orbit_phone">Teléfono</string>
   <string name="quran_welcome_orbit_tablet">Tablet</string>
+  <string name="quran_send_logs_title">Enviar registros</string>
+  <string name="quran_send_logs_problem">¿Qué salió mal?</string>
+  <string name="quran_send_logs_hint">¿Qué hiciste y qué pasó?</string>
+  <string name="quran_send_logs_help">Los registros solo nos ayudan si sabemos qué buscar.</string>
+  <string name="quran_send_logs_detailed">Registros detallados de sincronización</string>
+  <string name="quran_send_logs_warning">Activa esta opción solo si te lo pedimos. También se registran tus notas, marcadores, nombre y correo electrónico. La opción se desactiva sola y el registro se elimina al cabo de un día aproximadamente.</string>
+  <string name="quran_send_logs_reproduce">Ahora repite los pasos que causaron el problema</string>
+  <string name="quran_send_logs_return">Luego vuelve aquí para enviar los registros.</string>
+  <string name="quran_send_logs_ready">Listo para enviar. El registro se elimina al cabo de un día aproximadamente.</string>
+  <string name="quran_send_logs_review">Revisar registros</string>
+  <string name="quran_send_logs_include">Incluir registros detallados de sincronización</string>
+  <string name="quran_send_logs_privacy">Pueden mostrar tus notas, marcadores, nombre y correo electrónico.</string>
+  <string name="quran_send_logs_share">Compartir registros</string>
+  <string name="quran_send_logs_subject">Registros de El Corán para Android</string>
+  <string name="quran_sync_record_delete">Eliminar el registro</string>
 </resources>

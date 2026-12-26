@@ -5,8 +5,10 @@ import android.content.Context
 import com.quran.data.core.ReadingBookmarkUpdater
 import com.quran.data.dao.BookmarksDao
 import com.quran.data.dao.HighlightsDao
+import com.quran.data.dao.NotesDao
 import com.quran.data.dao.ReadingBookmarksDao
 import com.quran.data.model.SuraAyah
+import com.quran.data.model.bookmark.AyahBookmark
 import com.quran.data.model.bookmark.Bookmark
 import com.quran.data.model.bookmark.ReadingBookmark
 import com.quran.data.model.bookmark.ReadingBookmarkTarget
@@ -15,6 +17,7 @@ import com.quran.data.model.bookmark.Tag
 import com.quran.data.model.collection.ReadingCollectionBookmarks
 import com.quran.data.model.highlight.Highlight
 import com.quran.data.model.highlight.HighlightColor
+import com.quran.data.model.note.Note
 import com.quran.data.source.QuranDataSource
 import com.quran.page.common.data.QuranNaming
 import com.quran.recitation.presenter.RecitationPresenter
@@ -28,7 +31,6 @@ internal class FakeHighlightsDao : HighlightsDao {
   val highlights = MutableStateFlow<List<Highlight>>(emptyList())
 
   override fun highlightsFlow() = highlights
-  override fun highlightsFlow(currentAyah: SuraAyah) = unused()
 
   override suspend fun setHighlight(ayah: SuraAyah, color: HighlightColor) {
     highlights.update { list ->
@@ -61,6 +63,8 @@ internal class FakeReadingBookmarksDao : ReadingBookmarksDao {
 
 internal class FakeBookmarksDao : BookmarksDao {
   val collections = MutableStateFlow<List<ReadingCollectionBookmarks>?>(emptyList())
+  val writes = mutableListOf<Triple<SuraAyah, String, Boolean>>()
+  var beforeWrite: suspend () -> Unit = {}
   override val changes = emptyFlow<Unit>()
 
   override fun collectionsWithBookmarksFlow() = collections.filterNotNull()
@@ -83,7 +87,33 @@ internal class FakeBookmarksDao : BookmarksDao {
   override suspend fun removeBookmarks(bookmarks: List<Bookmark>) = unused()
   override suspend fun deleteAyahBookmark(suraAyah: SuraAyah) = unused()
   override suspend fun isSuraAyahBookmarked(suraAyah: SuraAyah) = unused()
+  override suspend fun setAyahBookmarkInCollection(
+    suraAyah: SuraAyah,
+    collectionId: String,
+    isMember: Boolean
+  ): Boolean {
+    beforeWrite()
+    writes += Triple(suraAyah, collectionId, isMember)
+    val bookmark = AyahBookmark(suraAyah.sura, suraAyah.ayah, Instant.DISTANT_PAST, Instant.DISTANT_PAST)
+    collections.update { list ->
+      list?.map { collection ->
+        if (collection.readingCollection.id != collectionId) return@map collection
+        val others = collection.bookmarks - bookmark
+        collection.copy(bookmarks = if (isMember) others + bookmark else others)
+      }
+    }
+    return true
+  }
   override suspend fun replaceAyahBookmarkCollections(suraAyah: SuraAyah, collectionIds: Set<String>) = unused()
+}
+
+internal class FakeNotesDao : NotesDao {
+  val notes = MutableStateFlow<List<Note>?>(emptyList())
+
+  override fun notesFlow() = notes.filterNotNull()
+  override suspend fun addNote(body: String, start: SuraAyah, end: SuraAyah) = unused()
+  override suspend fun updateNote(id: String, body: String) = unused()
+  override suspend fun deleteNote(id: String) = unused()
 }
 
 internal class FakeReadingBookmarkUpdater : ReadingBookmarkUpdater {
@@ -125,7 +155,7 @@ internal object FakeQuranDataSource : QuranDataSource {
   override val ayahForPageArray = intArrayOf(1)
   override val pageForJuzArray = intArrayOf(1)
   override val juzDisplayPageArrayOverride = emptyMap<Int, Int>()
-  override val numberOfAyahsForSuraArray = intArrayOf(7)
+  override val numberOfAyahsForSuraArray = intArrayOf(7, 286)
   override val isMakkiBySuraArray = booleanArrayOf(true)
   override val quarterStartByPage = intArrayOf(1)
   override val quartersArray = arrayOf(SuraAyah(1, 1))

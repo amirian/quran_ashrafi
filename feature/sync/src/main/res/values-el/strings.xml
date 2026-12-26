@@ -10,6 +10,7 @@
   <string name="quran_sync_entry_subtitle">Συγχρονίστε το ταξίδι σας στην εφαρμογή Κοράνι, στο Quran.com και σε άλλες συνδεδεμένες εφαρμογές.</string>
   <string name="quran_sync_footnote">Ένας δωρεάν λογαριασμός από το Quran Foundation, τον μη κερδοσκοπικό οργανισμό πίσω από το Quran.com</string>
   <string name="quran_sync_reminder_collection_created">Η συλλογή δημιουργήθηκε</string>
+  <string name="quran_sync_reminder_note_saved">Η σημείωση αποθηκεύτηκε</string>
   <string name="quran_sync_reminder_subtitle">Συνδεθείτε για να τη βλέπετε στο Quran.com και σε όλες τις συσκευές σας.</string>
   <string name="quran_sync_reminder_sign_in">Σύνδεση</string>
   <string name="quran_sync_action_error">Δεν είναι δυνατή η ενημέρωση του συγχρονισμού αυτήν τη στιγμή.</string>
@@ -132,4 +133,19 @@
   <string name="quran_welcome_not_now">Όχι τώρα</string>
   <string name="quran_welcome_orbit_phone">Τηλέφωνο</string>
   <string name="quran_welcome_orbit_tablet">Tablet</string>
+  <string name="quran_send_logs_title">Αποστολή αρχείων καταγραφής</string>
+  <string name="quran_send_logs_problem">Τι πήγε στραβά;</string>
+  <string name="quran_send_logs_hint">Τι κάνατε και τι συνέβη;</string>
+  <string name="quran_send_logs_help">Τα αρχεία καταγραφής βοηθούν μόνο αν ξέρουμε τι να αναζητήσουμε.</string>
+  <string name="quran_send_logs_detailed">Λεπτομερή αρχεία καταγραφής συγχρονισμού</string>
+  <string name="quran_send_logs_warning">Ενεργοποιήστε αυτή την επιλογή μόνο αν σας το ζητήσουμε. Καταγράφονται επίσης οι σημειώσεις, οι σελιδοδείκτες, το όνομα και το email σας. Η καταγραφή σταματά αυτόματα και διαγράφεται μετά από περίπου μία ημέρα.</string>
+  <string name="quran_send_logs_reproduce">Επαναλάβετε τώρα τα βήματα που προκάλεσαν το πρόβλημα</string>
+  <string name="quran_send_logs_return">Έπειτα επιστρέψτε εδώ για να στείλετε τα αρχεία καταγραφής.</string>
+  <string name="quran_send_logs_ready">Έτοιμη για αποστολή. Η καταγραφή διαγράφεται μετά από περίπου μία ημέρα.</string>
+  <string name="quran_send_logs_review">Έλεγχος αρχείων καταγραφής</string>
+  <string name="quran_send_logs_include">Συμπερίληψη λεπτομερών αρχείων καταγραφής συγχρονισμού</string>
+  <string name="quran_send_logs_privacy">Μπορεί να εμφανιστούν οι σημειώσεις, οι σελιδοδείκτες, το όνομα και το email σας.</string>
+  <string name="quran_send_logs_share">Κοινοποίηση αρχείων καταγραφής</string>
+  <string name="quran_send_logs_subject">Αρχεία καταγραφής του Κορανίου για Android</string>
+  <string name="quran_sync_record_delete">Διαγραφή καταγραφής</string>
 </resources>

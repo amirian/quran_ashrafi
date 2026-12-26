@@ -8,6 +8,8 @@ import com.quran.data.di.AppScope
 import com.quran.data.model.QuranText
 import com.quran.data.model.SuraAyah
 import com.quran.data.model.bookmark.Bookmark
+import com.quran.data.source.ArabicShareTextSource
+import com.quran.data.source.UthmaniAyahTextSource
 import com.quran.labs.androidquran.data.QuranDataProvider
 import com.quran.labs.androidquran.data.QuranFileConstants
 import com.quran.labs.androidquran.database.DatabaseHandler
@@ -15,22 +17,28 @@ import com.quran.labs.androidquran.database.DatabaseHandler.Companion.getDatabas
 import com.quran.labs.androidquran.database.DatabaseUtils.closeCursor
 import com.quran.labs.androidquran.util.QuranFileUtils
 import com.quran.mobile.di.qualifier.ApplicationContext
-import com.quran.mobile.feature.share.ArabicShareTextSource
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
+import dev.zacsweers.metro.binding
 import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.schedulers.Schedulers
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-@ContributesBinding(AppScope::class)
+@ContributesBinding(AppScope::class, binding = binding<ArabicShareTextSource>())
+@ContributesBinding(AppScope::class, binding = binding<UthmaniAyahTextSource>())
 @SingleIn(AppScope::class)
 open class ArabicDatabaseUtils @Inject internal constructor(
   @param:ApplicationContext private val appContext: Context,
   private val quranInfo: QuranInfo,
   private val quranFileUtils: QuranFileUtils
-) : ArabicShareTextSource {
+) : ArabicShareTextSource, UthmaniAyahTextSource {
+  private enum class VerseFormat(val table: String) {
+    SHARE(QuranFileConstants.ARABIC_SHARE_TABLE),
+    UTHMANI(DatabaseHandler.ARABIC_TEXT_TABLE)
+  }
+
   private var arabicDatabaseHandler: DatabaseHandler? = null
 
   // open only for testing
@@ -52,38 +60,30 @@ open class ArabicDatabaseUtils @Inject internal constructor(
     quranFileUtils.hasArabicSearchDatabase()
   }
 
-  override suspend fun readVerses(start: SuraAyah, end: SuraAyah): List<QuranText> = withContext(Dispatchers.IO) {
-    queryVerses(start, end)
+  override suspend fun getSharedVerses(start: SuraAyah, end: SuraAyah): List<QuranText> = withContext(Dispatchers.IO) {
+    queryVerses(start, end, VerseFormat.SHARE)
   }
 
-  fun getVerses(start: SuraAyah, end: SuraAyah): Single<List<QuranText>> =
-    Single.fromCallable { queryVerses(start, end) }.subscribeOn(Schedulers.io())
+  override suspend fun getUthmaniVerses(start: SuraAyah, end: SuraAyah): List<QuranText> =
+    withContext(Dispatchers.IO) {
+      if (!quranFileUtils.hasArabicSearchDatabase()) return@withContext emptyList()
+      queryVerses(start, end, VerseFormat.UTHMANI)
+    }
 
-  private fun queryVerses(start: SuraAyah, end: SuraAyah): List<QuranText> {
+  fun getVerses(start: SuraAyah, end: SuraAyah): Single<List<QuranText>> =
+    Single.fromCallable { queryVerses(start, end, VerseFormat.SHARE) }.subscribeOn(Schedulers.io())
+
+  private fun queryVerses(start: SuraAyah, end: SuraAyah, format: VerseFormat): List<QuranText> {
     val verses: MutableList<QuranText> = ArrayList()
     var cursor: Cursor? = null
     try {
       val arabicDatabaseHandler = getArabicDatabaseHandler()
       cursor = arabicDatabaseHandler?.getVerses(
         start.sura, start.ayah,
-        end.sura, end.ayah, QuranFileConstants.ARABIC_SHARE_TABLE
+        end.sura, end.ayah, format.table
       )
       while (cursor?.moveToNext() == true) {
-        val sura = cursor.getInt(1)
-        val ayah = cursor.getInt(2)
-        val extra =
-          if (!QuranFileConstants.ARABIC_SHARE_TEXT_HAS_BASMALLAH && ayah == 1 && sura != 9 && sura != 1) {
-            AR_BASMALLAH + " "
-          } else {
-            ""
-          }
-
-        val verse = QuranText(
-          sura, ayah,
-          extra + cursor.getString(3),
-          null
-        )
-        verses.add(verse)
+        verses.add(cursor.verse(format))
       }
     } catch (e: Exception) {
       // no op
@@ -91,6 +91,20 @@ open class ArabicDatabaseUtils @Inject internal constructor(
       closeCursor(cursor)
     }
     return verses
+  }
+
+  private fun Cursor.verse(format: VerseFormat): QuranText {
+    val sura = getInt(1)
+    val ayah = getInt(2)
+    if (format == VerseFormat.UTHMANI) {
+      return QuranText(sura, ayah, getAyahWithoutBasmallah(sura, ayah, getString(3)))
+    }
+    val prefix = if (!QuranFileConstants.ARABIC_SHARE_TEXT_HAS_BASMALLAH && ayah == 1 && sura != 9 && sura != 1) {
+      "$AR_BASMALLAH "
+    } else {
+      ""
+    }
+    return QuranText(sura, ayah, prefix + getString(3))
   }
 
   fun hydrateAyahText(bookmarks: MutableList<Bookmark>): List<Bookmark> {
@@ -118,13 +132,14 @@ open class ArabicDatabaseUtils @Inject internal constructor(
     }
   }
 
+  /** The first words from arabic_text use the mushaf font's code points for open tanween. */
   open fun getAyahTextForAyat(ayat: List<Int>): Map<Int, String> {
     val result: MutableMap<Int, String> = HashMap(ayat.size)
     val arabicDatabaseHandler = getArabicDatabaseHandler()
     if (arabicDatabaseHandler != null) {
       var cursor: Cursor? = null
       try {
-        cursor = arabicDatabaseHandler.getVersesByIds(ayat)
+        cursor = arabicDatabaseHandler.getVersesByIds(ayat, VerseFormat.UTHMANI.table)
         while (cursor!!.moveToNext()) {
           val id = cursor.getInt(0)
           val sura = cursor.getInt(1)

@@ -10,6 +10,7 @@
   <string name="quran_sync_entry_subtitle">Synchronizujte svou cestu v aplikaci Korán, na Quran.com a v dalších propojených aplikacích.</string>
   <string name="quran_sync_footnote">Bezplatný účet od Quran Foundation, neziskové organizace, která stojí za Quran.com</string>
   <string name="quran_sync_reminder_collection_created">Kolekce vytvořena</string>
+  <string name="quran_sync_reminder_note_saved">Poznámka uložena</string>
   <string name="quran_sync_reminder_subtitle">Přihlaste se a uvidíte ji na Quran.com i na všech svých zařízeních.</string>
   <string name="quran_sync_reminder_sign_in">Přihlásit se</string>
   <string name="quran_sync_action_error">Nyní není možné aktualizovat synchronizaci.</string>
@@ -148,4 +149,19 @@
   <string name="quran_welcome_not_now">Teď ne</string>
   <string name="quran_welcome_orbit_phone">Telefon</string>
   <string name="quran_welcome_orbit_tablet">Tablet</string>
+  <string name="quran_send_logs_title">Odeslat protokoly</string>
+  <string name="quran_send_logs_problem">Co se pokazilo?</string>
+  <string name="quran_send_logs_hint">Co jste udělali a co se stalo?</string>
+  <string name="quran_send_logs_help">Protokoly nám pomohou, jen když víme, co hledat.</string>
+  <string name="quran_send_logs_detailed">Podrobné protokoly synchronizace</string>
+  <string name="quran_send_logs_warning">Tuto možnost zapněte, jen když vás o to požádáme. Zaznamenají se i vaše poznámky, záložky, jméno a e-mail. Zaznamenávání se samo vypne a záznam se asi po jednom dni smaže.</string>
+  <string name="quran_send_logs_reproduce">Teď zopakujte kroky, které vedly k problému</string>
+  <string name="quran_send_logs_return">Pak se sem vraťte a odešlete protokoly.</string>
+  <string name="quran_send_logs_ready">Připraveno k odeslání. Záznam se asi po jednom dni smaže.</string>
+  <string name="quran_send_logs_review">Zkontrolovat protokoly</string>
+  <string name="quran_send_logs_include">Zahrnout podrobné protokoly synchronizace</string>
+  <string name="quran_send_logs_privacy">Mohou být vidět vaše poznámky, záložky, jméno a e-mail.</string>
+  <string name="quran_send_logs_share">Sdílet protokoly</string>
+  <string name="quran_send_logs_subject">Protokoly aplikace Korán pro Android</string>
+  <string name="quran_sync_record_delete">Smazat záznam</string>
 </resources>

@@ -10,6 +10,7 @@
   <string name="quran_sync_entry_subtitle">Synchronisez votre parcours dans l’application Coran, sur Quran.com et dans d’autres applications connectées.</string>
   <string name="quran_sync_footnote">Un compte gratuit de la Quran Foundation, l’organisation à but non lucratif derrière Quran.com</string>
   <string name="quran_sync_reminder_collection_created">Collection créée</string>
+  <string name="quran_sync_reminder_note_saved">Note enregistrée</string>
   <string name="quran_sync_reminder_subtitle">Connectez-vous pour la retrouver sur Quran.com et tous vos appareils.</string>
   <string name="quran_sync_reminder_sign_in">Se connecter</string>
   <string name="quran_sync_action_error">Impossible de mettre à jour la synchronisation pour le moment.</string>
@@ -140,4 +141,19 @@
   <string name="quran_welcome_not_now">Plus tard</string>
   <string name="quran_welcome_orbit_phone">Téléphone</string>
   <string name="quran_welcome_orbit_tablet">Tablette</string>
+  <string name="quran_send_logs_title">Envoyer les logs</string>
+  <string name="quran_send_logs_problem">Quel problème avez-vous rencontré ?</string>
+  <string name="quran_send_logs_hint">Qu’avez-vous fait et que s’est-il passé ?</string>
+  <string name="quran_send_logs_help">Les logs ne nous aident que si nous savons quoi chercher.</string>
+  <string name="quran_send_logs_detailed">Logs de synchronisation détaillés</string>
+  <string name="quran_send_logs_warning">N’activez cette option que si nous vous le demandons. Vos notes, vos signets, votre nom et votre adresse e-mail sont également enregistrés. L’enregistrement s’arrête automatiquement et est supprimé au bout d’environ un jour.</string>
+  <string name="quran_send_logs_reproduce">Reproduisez maintenant le problème</string>
+  <string name="quran_send_logs_return">Revenez ensuite ici pour envoyer les logs.</string>
+  <string name="quran_send_logs_ready">Prêt à envoyer. L’enregistrement est supprimé au bout d’environ un jour.</string>
+  <string name="quran_send_logs_review">Vérifier les logs</string>
+  <string name="quran_send_logs_include">Inclure les logs de synchronisation détaillés</string>
+  <string name="quran_send_logs_privacy">Vos notes, vos signets, votre nom et votre adresse e-mail peuvent être visibles.</string>
+  <string name="quran_send_logs_share">Partager les logs</string>
+  <string name="quran_send_logs_subject">Logs de Coran pour Android</string>
+  <string name="quran_sync_record_delete">Supprimer l’enregistrement</string>
 </resources>

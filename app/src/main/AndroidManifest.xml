@@ -67,6 +67,7 @@
     <activity
         android:name=".ui.QuranActivity"
         android:theme="@style/QuranToolBarDayNight"
+        android:windowSoftInputMode="adjustResize"
         android:exported="false"/>
     <activity
         android:name=".AboutUsActivity"
@@ -89,6 +90,12 @@
         android:name=".QuranPreferenceActivity"
         android:theme="@style/QuranToolBarDayNight"
         android:configChanges="keyboardHidden|orientation|screenSize"
+        android:exported="false"/>
+    <activity
+        android:name=".ui.SendLogsActivity"
+        android:configChanges="keyboardHidden|orientation|screenSize"
+        android:windowSoftInputMode="adjustResize"
+        android:theme="@style/QuranToolBarDayNight"
         android:exported="false"/>
     <activity
         android:name=".QuranAdvancedPreferenceActivity"

@@ -10,6 +10,7 @@
   <string name="quran_sync_entry_subtitle">Sincronizează-ți parcursul în aplicația Coran, pe Quran.com și în alte aplicații conectate.</string>
   <string name="quran_sync_footnote">Un cont gratuit de la Quran Foundation, organizația non-profit din spatele Quran.com</string>
   <string name="quran_sync_reminder_collection_created">Colecție creată</string>
+  <string name="quran_sync_reminder_note_saved">Notă salvată</string>
   <string name="quran_sync_reminder_subtitle">Conectează-te ca s-o vezi pe Quran.com și pe toate dispozitivele tale.</string>
   <string name="quran_sync_reminder_sign_in">Conectează-te</string>
   <string name="quran_sync_action_error">Sincronizarea nu poate fi actualizată acum.</string>
@@ -140,4 +141,19 @@
   <string name="quran_welcome_not_now">Nu acum</string>
   <string name="quran_welcome_orbit_phone">Telefon</string>
   <string name="quran_welcome_orbit_tablet">Tabletă</string>
+  <string name="quran_send_logs_title">Trimite jurnalele</string>
+  <string name="quran_send_logs_problem">Ce nu a mers bine?</string>
+  <string name="quran_send_logs_hint">Ce ai făcut și ce s-a întâmplat?</string>
+  <string name="quran_send_logs_help">Jurnalele ne ajută doar dacă știm ce să căutăm.</string>
+  <string name="quran_send_logs_detailed">Jurnale detaliate de sincronizare</string>
+  <string name="quran_send_logs_warning">Activează această opțiune doar dacă îți cerem noi. Se înregistrează și notele, marcajele, numele și adresa ta de e-mail. Înregistrarea se oprește automat și este ștearsă după aproximativ o zi.</string>
+  <string name="quran_send_logs_reproduce">Acum repetă pașii care au cauzat problema</string>
+  <string name="quran_send_logs_return">Apoi revino aici pentru a trimite jurnalele.</string>
+  <string name="quran_send_logs_ready">Gata de trimis. Înregistrarea este ștearsă după aproximativ o zi.</string>
+  <string name="quran_send_logs_review">Verifică jurnalele</string>
+  <string name="quran_send_logs_include">Include jurnalele detaliate de sincronizare</string>
+  <string name="quran_send_logs_privacy">Este posibil să fie vizibile notele, marcajele, numele și adresa ta de e-mail.</string>
+  <string name="quran_send_logs_share">Distribuie jurnalele</string>
+  <string name="quran_send_logs_subject">Jurnalele aplicației Coran pentru Android</string>
+  <string name="quran_sync_record_delete">Șterge înregistrarea</string>
 </resources>

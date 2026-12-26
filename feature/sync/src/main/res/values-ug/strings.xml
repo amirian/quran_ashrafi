@@ -10,6 +10,7 @@
   <string name="quran_sync_entry_subtitle">قۇرئان ئەپى، Quran.com ۋە باشقا ئۇلانغان ئەپلەردىكى سەپىرىڭىزنى ماسقەدەملەڭ.</string>
   <string name="quran_sync_footnote">Quran.com نىڭ ئارقىسىدىكى پايدا ئالمايدىغان تەشكىلات Quran Foundation تەمىنلىگەن ھەقسىز ھېسابات</string>
   <string name="quran_sync_reminder_collection_created">توپلام قۇرۇلدى</string>
+  <string name="quran_sync_reminder_note_saved">خاتىرە ساقلاندى</string>
   <string name="quran_sync_reminder_subtitle">ئۇنى Quran.com ۋە بارلىق ئۈسكۈنىلىرىڭىزدە كۆرۈش ئۈچۈن تىزىملىنىڭ.</string>
   <string name="quran_sync_reminder_sign_in">تىزىملىنىڭ</string>
   <string name="quran_sync_action_error">ھازىر قەدەمداشلىقنى يېڭىلىغىلى بولمايدۇ.</string>
@@ -132,4 +133,19 @@
   <string name="quran_welcome_not_now">ھازىر ئەمەس</string>
   <string name="quran_welcome_orbit_phone">تېلېفون</string>
   <string name="quran_welcome_orbit_tablet">تاختا كومپيۇتېر</string>
+  <string name="quran_send_logs_title">مەشغۇلات خاتىرىسىنى يوللا</string>
+  <string name="quran_send_logs_problem">نېمە مەسىلە كۆرۈلدى؟</string>
+  <string name="quran_send_logs_hint">نېمە قىلدىڭىز، ئاندىن نېمە بولدى؟</string>
+  <string name="quran_send_logs_help">نېمىنى ئىزدەشنى بىلسەكلا مەشغۇلات خاتىرىلىرى بىزگە ياردەم بېرىدۇ.</string>
+  <string name="quran_send_logs_detailed">ماسقەدەملەشنىڭ تەپسىلىي خاتىرىلىرى</string>
+  <string name="quran_send_logs_warning">بۇنى بىز سىزدىن تەلەپ قىلغاندىلا ئېچىڭ. خاتىرىلىرىڭىز، خەتكۈچلىرىڭىز، ئىسمىڭىز ۋە ئېلخەت ئادرېسىڭىزمۇ خاتىرىلىنىدۇ. خاتىرىلەش ئۆزلۈكىدىن توختايدۇ، خاتىرە تەخمىنەن بىر كۈندىن كېيىن ئۆچۈرۈلىدۇ.</string>
+  <string name="quran_send_logs_reproduce">ھازىر مەسىلىنى كەلتۈرۈپ چىقارغان قەدەملەرنى تەكرارلاڭ</string>
+  <string name="quran_send_logs_return">ئاندىن مەشغۇلات خاتىرىسىنى يوللاش ئۈچۈن بۇ يەرگە قايتىپ كېلىڭ.</string>
+  <string name="quran_send_logs_ready">يوللاشقا تەييار. خاتىرە تەخمىنەن بىر كۈندىن كېيىن ئۆچۈرۈلىدۇ.</string>
+  <string name="quran_send_logs_review">مەشغۇلات خاتىرىسىنى تەكشۈرۈش</string>
+  <string name="quran_send_logs_include">ماسقەدەملەشنىڭ تەپسىلىي خاتىرىلىرىنى قوشۇش</string>
+  <string name="quran_send_logs_privacy">خاتىرىلىرىڭىز، خەتكۈچلىرىڭىز، ئىسمىڭىز ۋە ئېلخەت ئادرېسىڭىز كۆرۈنۈشى مۇمكىن.</string>
+  <string name="quran_send_logs_share">مەشغۇلات خاتىرىسىنى ھەمبەھىرلەش</string>
+  <string name="quran_send_logs_subject">ئاندىرويىد ئۈچۈن قۇرئان ئەپىنىڭ مەشغۇلات خاتىرىسى</string>
+  <string name="quran_sync_record_delete">خاتىرىنى ئۆچۈرۈش</string>
 </resources>

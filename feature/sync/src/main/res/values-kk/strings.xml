@@ -10,6 +10,7 @@
   <string name="quran_sync_entry_subtitle">Құран қосымшасы, Quran.com және басқа қосылған қосымшалар арасында жолыңызды синхрондаңыз.</string>
   <string name="quran_sync_footnote">Quran.com-ның артындағы коммерциялық емес ұйым Quran Foundation ұсынатын тегін есептік жазба</string>
   <string name="quran_sync_reminder_collection_created">Жинақ жасалды</string>
+  <string name="quran_sync_reminder_note_saved">Жазба сақталды</string>
   <string name="quran_sync_reminder_subtitle">Оны Quran.com сайтында және барлық құрылғыларыңызда көру үшін кіріңіз.</string>
   <string name="quran_sync_reminder_sign_in">Кіру</string>
   <string name="quran_sync_action_error">Қазір синхрондауды жаңарту мүмкін емес.</string>
@@ -132,4 +133,19 @@
   <string name="quran_welcome_not_now">Қазір емес</string>
   <string name="quran_welcome_orbit_phone">Телефон</string>
   <string name="quran_welcome_orbit_tablet">Планшет</string>
+  <string name="quran_send_logs_title">Журналдарды жіберу</string>
+  <string name="quran_send_logs_problem">Қандай мәселе туындады?</string>
+  <string name="quran_send_logs_hint">Не істедіңіз және не болды?</string>
+  <string name="quran_send_logs_help">Не іздеу керегін білсек қана журналдар бізге көмектеседі.</string>
+  <string name="quran_send_logs_detailed">Синхрондаудың егжей-тегжейлі журналдары</string>
+  <string name="quran_send_logs_warning">Бұл опцияны біз сұраған жағдайда ғана қосыңыз. Жазбаларыңыз, бетбелгілеріңіз, атыңыз бен электрондық пошта мекенжайыңыз да тіркеледі. Жазу өздігінен тоқтайды, ал жазба шамамен бір тәуліктен кейін жойылады.</string>
+  <string name="quran_send_logs_reproduce">Енді мәселеге себеп болған әрекеттерді қайталаңыз</string>
+  <string name="quran_send_logs_return">Содан кейін журналдарды жіберу үшін осында оралыңыз.</string>
+  <string name="quran_send_logs_ready">Жіберуге дайын. Жазба шамамен бір тәуліктен кейін жойылады.</string>
+  <string name="quran_send_logs_review">Журналдарды қарап шығу</string>
+  <string name="quran_send_logs_include">Синхрондаудың егжей-тегжейлі журналдарын қосу</string>
+  <string name="quran_send_logs_privacy">Жазбаларыңыз, бетбелгілеріңіз, атыңыз бен электрондық пошта мекенжайыңыз көрінуі мүмкін.</string>
+  <string name="quran_send_logs_share">Журналдармен бөлісу</string>
+  <string name="quran_send_logs_subject">Android жүйесіне арналған Құран қолданбасының журналдары</string>
+  <string name="quran_sync_record_delete">Жазбаны жою</string>
 </resources>

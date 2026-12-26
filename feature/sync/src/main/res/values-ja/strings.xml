@@ -10,6 +10,7 @@
   <string name="quran_sync_entry_subtitle">クルアーンアプリ、Quran.com、その他の連携アプリの間であなたの歩みを同期できます。</string>
   <string name="quran_sync_footnote">Quran.com を運営する非営利団体 Quran Foundation の無料アカウント</string>
   <string name="quran_sync_reminder_collection_created">コレクションを作成しました</string>
+  <string name="quran_sync_reminder_note_saved">メモを保存しました</string>
   <string name="quran_sync_reminder_subtitle">サインインすると、Quran.comとすべてのデバイスで見られます。</string>
   <string name="quran_sync_reminder_sign_in">サインイン</string>
   <string name="quran_sync_action_error">現在、同期を更新できません。</string>
@@ -124,4 +125,19 @@
   <string name="quran_welcome_not_now">後で</string>
   <string name="quran_welcome_orbit_phone">スマホ</string>
   <string name="quran_welcome_orbit_tablet">タブレット</string>
+  <string name="quran_send_logs_title">ログを送信</string>
+  <string name="quran_send_logs_problem">どのような問題が起きましたか？</string>
+  <string name="quran_send_logs_hint">どのような操作をして、何が起きましたか？</string>
+  <string name="quran_send_logs_help">ログを役立てるには、何を調べればよいかを知る必要があります。</string>
+  <string name="quran_send_logs_detailed">同期の詳細ログ</string>
+  <string name="quran_send_logs_warning">こちらからお願いした場合にのみオンにしてください。メモ、ブックマーク、氏名、メールアドレスも記録されます。記録は自動的に停止し、約1日後に削除されます。</string>
+  <string name="quran_send_logs_reproduce">問題が起きたときと同じ操作をもう一度行ってください</string>
+  <string name="quran_send_logs_return">その後、ここに戻ってログを送信してください。</string>
+  <string name="quran_send_logs_ready">送信の準備ができました。記録は約1日後に削除されます。</string>
+  <string name="quran_send_logs_review">ログを確認</string>
+  <string name="quran_send_logs_include">同期の詳細ログを含める</string>
+  <string name="quran_send_logs_privacy">メモ、ブックマーク、氏名、メールアドレスが表示されることがあります。</string>
+  <string name="quran_send_logs_share">ログを共有</string>
+  <string name="quran_send_logs_subject">Android 版クルアーンのログ</string>
+  <string name="quran_sync_record_delete">記録を削除</string>
 </resources>

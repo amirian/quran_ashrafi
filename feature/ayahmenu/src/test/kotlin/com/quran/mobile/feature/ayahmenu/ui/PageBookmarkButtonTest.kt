@@ -47,6 +47,7 @@ class PageBookmarkButtonTest {
 
     compose.onNodeWithText("Move here").assertExists()
     compose.onNodeWithText("Page 42", useUnmergedTree = true).assertExists()
+    compose.onNodeWithText("Other reading bookmarks").assertExists()
     compose.runOnIdle { assertThat(events).isEmpty() }
   }
 
@@ -59,7 +60,8 @@ class PageBookmarkButtonTest {
     compose.onNodeWithText("Move here").assertDoesNotExist()
 
     compose.runOnIdle { state.value = loaded(page = 42) }
-    ribbon.assert(hasState("Teal is here")).performClick()
+    ribbon.assert(hasState("Teal, On this page")).performClick()
+    compose.onNodeWithText("On this page").assertExists()
     compose.onNodeWithText("Clear").performClick()
     compose.onNodeWithText("Clear").assertDoesNotExist()
 

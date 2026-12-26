@@ -23,7 +23,10 @@ import com.quran.labs.androidquran.ui.PagerActivity
 import com.quran.labs.androidquran.ui.helpers.AyahSelectedListener
 import com.quran.labs.androidquran.ui.helpers.AyahTracker
 import com.quran.labs.androidquran.ui.helpers.QuranPage
+import com.quran.labs.androidquran.ui.translation.TranslationPlace
 import com.quran.labs.androidquran.ui.translation.TranslationView
+import com.quran.labs.androidquran.ui.translation.getPlace
+import com.quran.labs.androidquran.ui.translation.putPlace
 import com.quran.labs.androidquran.ui.util.PageController
 import com.quran.labs.androidquran.util.QuranSettings
 import com.quran.labs.androidquran.view.QuranTranslationPageLayout
@@ -38,7 +41,6 @@ import kotlinx.coroutines.launch
 class TranslationFragment : Fragment(), AyahInteractionHandler, QuranPage,
   TranslationPresenter.TranslationScreen, PageController {
   private var pageNumber = 0
-  private var scrollPosition = 0
   private var ayahTrackerItems: Array<AyahTrackerItem>? = null
 
   private lateinit var mainView: QuranTranslationPageLayout
@@ -54,11 +56,11 @@ class TranslationFragment : Fragment(), AyahInteractionHandler, QuranPage,
 
   private val scope = MainScope()
 
+  val place: TranslationPlace?
+    get() = if (view == null) null else translationView.place
+
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
-    if (savedInstanceState != null) {
-      scrollPosition = savedInstanceState.getInt(SI_SCROLL_POSITION)
-    }
     setHasOptionsMenu(true)
   }
 
@@ -70,6 +72,13 @@ class TranslationFragment : Fragment(), AyahInteractionHandler, QuranPage,
     mainView = QuranTranslationPageLayout(context)
     mainView.setPageController(this, pageNumber, quranInfo.skip)
     translationView = mainView.translationView
+    translationView.restorePlace(
+      if (savedInstanceState == null) {
+        (activity as? PagerActivity)?.takeTranslationPlace(pageNumber)
+      } else {
+        savedInstanceState.getPlace(SI_PLACE)
+      }
+    )
     translationView.setTranslationClickedListener {
       val activity: Activity? = activity
       (activity as? PagerActivity?)?.toggleActionBar()
@@ -97,7 +106,6 @@ class TranslationFragment : Fragment(), AyahInteractionHandler, QuranPage,
   override fun updateView() {
     if (isAdded) {
       mainView.updateView(quranSettings)
-      refresh()
     }
   }
 
@@ -123,6 +131,7 @@ class TranslationFragment : Fragment(), AyahInteractionHandler, QuranPage,
     ayahTrackerPresenter.bind(this)
     presenter.bind(this)
     updateView()
+    refresh()
   }
 
   override fun onPause() {
@@ -137,10 +146,7 @@ class TranslationFragment : Fragment(), AyahInteractionHandler, QuranPage,
     verses: List<QuranAyahInfo>
   ) {
     translationView.setVerses(quranDisplayData, translations, verses)
-  }
-
-  override fun updateScrollPosition() {
-    translationView.setScrollPosition(scrollPosition)
+    ayahTrackerPresenter.showJump()
   }
 
   fun refresh() {
@@ -150,8 +156,7 @@ class TranslationFragment : Fragment(), AyahInteractionHandler, QuranPage,
   }
 
   override fun onSaveInstanceState(outState: Bundle) {
-    scrollPosition = translationView.findFirstCompletelyVisibleItemPosition()
-    outState.putInt(SI_SCROLL_POSITION, scrollPosition)
+    outState.putPlace(SI_PLACE, place)
     super.onSaveInstanceState(outState)
   }
 
@@ -189,7 +194,7 @@ class TranslationFragment : Fragment(), AyahInteractionHandler, QuranPage,
 
   companion object {
     private const val PAGE_NUMBER_EXTRA = "pageNumber"
-    private const val SI_SCROLL_POSITION = "SI_SCROLL_POSITION"
+    private const val SI_PLACE = "SI_PLACE"
     fun newInstance(page: Int): TranslationFragment {
       val f = TranslationFragment()
       val args = Bundle()

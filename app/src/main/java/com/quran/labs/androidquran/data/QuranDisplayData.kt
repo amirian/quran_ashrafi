@@ -206,3 +206,8 @@ class QuranDisplayData @Inject constructor(private val quranInfo: QuranInfo): Qu
     return ayahKeys
   }
 }
+
+internal fun QuranInfo.validPageForAyah(ayah: SuraAyah): Int? {
+  if (ayah.ayah !in 1..getNumberOfAyahs(ayah.sura)) return null
+  return getPageFromSuraAyah(ayah.sura, ayah.ayah).takeIf(::isValidPage)
+}

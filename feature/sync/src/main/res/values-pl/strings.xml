@@ -10,6 +10,7 @@
   <string name="quran_sync_entry_subtitle">Synchronizuj swoją drogę w aplikacji Koran, na Quran.com i w innych połączonych aplikacjach.</string>
   <string name="quran_sync_footnote">Bezpłatne konto od Quran Foundation, organizacji non-profit stojącej za Quran.com</string>
   <string name="quran_sync_reminder_collection_created">Kolekcja utworzona</string>
+  <string name="quran_sync_reminder_note_saved">Notatka zapisana</string>
   <string name="quran_sync_reminder_subtitle">Zaloguj się, aby widzieć ją na Quran.com i wszystkich swoich urządzeniach.</string>
   <string name="quran_sync_reminder_sign_in">Zaloguj się</string>
   <string name="quran_sync_action_error">Nie można teraz zaktualizować synchronizacji.</string>
@@ -148,4 +149,19 @@
   <string name="quran_welcome_not_now">Nie teraz</string>
   <string name="quran_welcome_orbit_phone">Telefon</string>
   <string name="quran_welcome_orbit_tablet">Tablet</string>
+  <string name="quran_send_logs_title">Wyślij logi</string>
+  <string name="quran_send_logs_problem">Co poszło nie tak?</string>
+  <string name="quran_send_logs_hint">Jakie czynności wykonano i co się stało?</string>
+  <string name="quran_send_logs_help">Logi pomagają tylko wtedy, gdy wiemy, czego szukać.</string>
+  <string name="quran_send_logs_detailed">Szczegółowe logi synchronizacji</string>
+  <string name="quran_send_logs_warning">Włącz tę opcję tylko na naszą prośbę. Rejestrowane są też Twoje notatki, zakładki, imię i adres e-mail. Rejestrowanie kończy się automatycznie, a zapis jest usuwany po około dobie.</string>
+  <string name="quran_send_logs_reproduce">Teraz powtórz czynności, które wywołały problem</string>
+  <string name="quran_send_logs_return">Następnie wróć tutaj, aby wysłać logi.</string>
+  <string name="quran_send_logs_ready">Gotowe do wysłania. Zapis jest usuwany po około dobie.</string>
+  <string name="quran_send_logs_review">Przejrzyj logi</string>
+  <string name="quran_send_logs_include">Dołącz szczegółowe logi synchronizacji</string>
+  <string name="quran_send_logs_privacy">Mogą być widoczne Twoje notatki, zakładki, imię i adres e-mail.</string>
+  <string name="quran_send_logs_share">Udostępnij logi</string>
+  <string name="quran_send_logs_subject">Logi Koranu na Androida</string>
+  <string name="quran_sync_record_delete">Usuń zapis</string>
 </resources>

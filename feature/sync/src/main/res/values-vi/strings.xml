@@ -10,6 +10,7 @@
   <string name="quran_sync_entry_subtitle">Đồng bộ hành trình của bạn trên ứng dụng Kinh Quran, Quran.com và các ứng dụng đã kết nối khác.</string>
   <string name="quran_sync_footnote">Tài khoản miễn phí từ Quran Foundation, tổ chức phi lợi nhuận đứng sau Quran.com</string>
   <string name="quran_sync_reminder_collection_created">Đã tạo bộ sưu tập</string>
+  <string name="quran_sync_reminder_note_saved">Đã lưu ghi chú</string>
   <string name="quran_sync_reminder_subtitle">Đăng nhập để xem nó trên Quran.com và mọi thiết bị của bạn.</string>
   <string name="quran_sync_reminder_sign_in">Đăng nhập</string>
   <string name="quran_sync_action_error">Hiện không thể cập nhật đồng bộ hóa.</string>
@@ -124,4 +125,19 @@
   <string name="quran_welcome_not_now">Để sau</string>
   <string name="quran_welcome_orbit_phone">Điện thoại</string>
   <string name="quran_welcome_orbit_tablet">Máy tính bảng</string>
+  <string name="quran_send_logs_title">Gửi nhật ký</string>
+  <string name="quran_send_logs_problem">Đã xảy ra sự cố gì?</string>
+  <string name="quran_send_logs_hint">Bạn đã làm gì và điều gì đã xảy ra?</string>
+  <string name="quran_send_logs_help">Nhật ký chỉ hữu ích khi chúng tôi biết cần tìm gì.</string>
+  <string name="quran_send_logs_detailed">Nhật ký đồng bộ chi tiết</string>
+  <string name="quran_send_logs_warning">Chỉ bật tùy chọn này khi chúng tôi yêu cầu. Ghi chú, dấu trang, tên và email của bạn cũng sẽ được ghi lại. Quá trình ghi tự động dừng và bản ghi sẽ bị xóa sau khoảng một ngày.</string>
+  <string name="quran_send_logs_reproduce">Bây giờ, hãy lặp lại các bước đã gây ra sự cố</string>
+  <string name="quran_send_logs_return">Sau đó quay lại đây để gửi nhật ký.</string>
+  <string name="quran_send_logs_ready">Sẵn sàng gửi. Bản ghi sẽ bị xóa sau khoảng một ngày.</string>
+  <string name="quran_send_logs_review">Xem lại nhật ký</string>
+  <string name="quran_send_logs_include">Đính kèm nhật ký đồng bộ chi tiết</string>
+  <string name="quran_send_logs_privacy">Ghi chú, dấu trang, tên và email của bạn có thể hiển thị.</string>
+  <string name="quran_send_logs_share">Chia sẻ nhật ký</string>
+  <string name="quran_send_logs_subject">Nhật ký ứng dụng Kinh Quran cho Android</string>
+  <string name="quran_sync_record_delete">Xóa bản ghi</string>
 </resources>

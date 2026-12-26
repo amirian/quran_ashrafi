@@ -10,6 +10,7 @@
   <string name="quran_sync_entry_subtitle">Synkroniser din rejse på tværs af Koran-appen, Quran.com og andre forbundne apps.</string>
   <string name="quran_sync_footnote">En gratis konto fra Quran Foundation, nonprofitorganisationen bag Quran.com</string>
   <string name="quran_sync_reminder_collection_created">Samling oprettet</string>
+  <string name="quran_sync_reminder_note_saved">Note gemt</string>
   <string name="quran_sync_reminder_subtitle">Log ind for at se den på Quran.com og alle dine enheder.</string>
   <string name="quran_sync_reminder_sign_in">Log ind</string>
   <string name="quran_sync_action_error">Kan ikke opdatere synkroniseringen lige nu.</string>
@@ -132,4 +133,19 @@
   <string name="quran_welcome_not_now">Ikke nu</string>
   <string name="quran_welcome_orbit_phone">Telefon</string>
   <string name="quran_welcome_orbit_tablet">Tablet</string>
+  <string name="quran_send_logs_title">Send logfiler</string>
+  <string name="quran_send_logs_problem">Hvad gik galt?</string>
+  <string name="quran_send_logs_hint">Hvad gjorde du, og hvad skete der?</string>
+  <string name="quran_send_logs_help">Logfiler hjælper kun, hvis vi ved, hvad vi skal lede efter.</string>
+  <string name="quran_send_logs_detailed">Detaljerede logfiler for synkronisering</string>
+  <string name="quran_send_logs_warning">Slå kun dette til, hvis vi beder dig om det. Dine noter, bogmærker, dit navn og din e-mailadresse registreres også. Optagelsen stopper af sig selv og slettes efter cirka et døgn.</string>
+  <string name="quran_send_logs_reproduce">Gentag nu det, der fik problemet til at opstå</string>
+  <string name="quran_send_logs_return">Vend derefter tilbage hertil for at sende logfilerne.</string>
+  <string name="quran_send_logs_ready">Klar til at sende. Optagelsen slettes efter cirka et døgn.</string>
+  <string name="quran_send_logs_review">Gennemse logfiler</string>
+  <string name="quran_send_logs_include">Medtag detaljerede logfiler for synkronisering</string>
+  <string name="quran_send_logs_privacy">Dine noter, bogmærker, dit navn og din e-mailadresse kan være synlige.</string>
+  <string name="quran_send_logs_share">Del logfiler</string>
+  <string name="quran_send_logs_subject">Logfiler fra Koranen til Android</string>
+  <string name="quran_sync_record_delete">Slet optagelse</string>
 </resources>

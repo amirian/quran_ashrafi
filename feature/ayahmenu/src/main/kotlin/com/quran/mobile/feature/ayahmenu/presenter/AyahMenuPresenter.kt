@@ -10,12 +10,15 @@ import com.quran.data.core.SuggestedReadingBookmark
 import com.quran.data.core.suggestedBookmarkFor
 import com.quran.data.dao.BookmarksDao
 import com.quran.data.dao.HighlightsDao
+import com.quran.data.dao.NotesDao
 import com.quran.data.dao.ReadingBookmarksDao
 import com.quran.data.di.AppCoroutineScope
 import com.quran.data.model.SuraAyah
 import com.quran.data.model.bookmark.ReadingBookmark
 import com.quran.data.model.bookmark.ReadingBookmarkTarget
 import com.quran.data.model.bookmark.isAt
+import com.quran.data.model.collection.OldPageBookmarksCollection
+import com.quran.data.model.collection.ReadingCollectionBookmarks
 import com.quran.data.model.highlight.HighlightColor
 import com.quran.data.model.selection.AyahSelection
 import com.quran.data.model.selection.SelectionIndicator
@@ -26,13 +29,13 @@ import com.quran.mobile.feature.ayahmenu.AyahMenuAction
 import com.quran.mobile.feature.ayahmenu.state.AyahMenuEvent
 import com.quran.mobile.feature.ayahmenu.state.AyahMenuState
 import com.quran.mobile.feature.ayahmenu.state.readingBookmarksFor
-import com.quran.page.common.data.QuranNaming
-import com.quran.page.common.data.readingBookmarkLocation
 import com.quran.reading.common.ReadingEventPresenter
 import com.quran.recitation.presenter.RecitationPresenter
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
 import dev.zacsweers.metro.AssistedInject
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -45,11 +48,11 @@ class AyahMenuPresenter(
   private val highlightsDao: HighlightsDao,
   private val readingBookmarksDao: ReadingBookmarksDao,
   private val bookmarksDao: BookmarksDao,
+  private val notesDao: NotesDao,
   private val suggestedReadingBookmark: SuggestedReadingBookmark,
   private val readingBookmarkUpdater: ReadingBookmarkUpdater,
   private val recitationPresenter: RecitationPresenter,
   private val quranInfo: QuranInfo,
-  quranNaming: QuranNaming,
   private val appCoroutineScope: AppCoroutineScope
 ) {
   @AssistedFactory
@@ -57,8 +60,7 @@ class AyahMenuPresenter(
     fun create(isSharingEnabled: Boolean, onAction: (AyahMenuAction) -> Unit): AyahMenuPresenter
   }
 
-  private val highlightWrites = Mutex()
-  private val locationResolver = quranNaming::readingBookmarkLocation
+  private val writes = Mutex()
 
   @Composable
   fun present(): AyahMenuState {
@@ -66,12 +68,13 @@ class AyahMenuPresenter(
     val highlights = remember { highlightsDao.highlightsFlow() }.collectAsState(null)
     val readingBookmarks = remember { readingBookmarksDao.readingBookmarksFlow() }.collectAsState(null)
     val collections = remember { bookmarksDao.collectionsWithBookmarksFlow() }.collectAsState(null)
+    val notes = remember { notesDao.notesFlow() }.collectAsState(null)
     val suggestedType by suggestedReadingBookmark.bookmarkType.collectAsState()
     // recitation is only set up when it's on as the reader opens
     val isRecitationReady = remember { recitationPresenter.isRecitationEnabledFlow().value }
     val isRecitationEnabled by remember { recitationPresenter.isRecitationEnabledFlow() }.collectAsState()
     val eventSink: (AyahMenuEvent) -> Unit = remember {
-      { event -> handleEvent(event, readingBookmarks.value) }
+      { event -> handleEvent(event, readingBookmarks.value, collections.value) }
     }
 
     val isPanelOpen by readingEventPresenter.detailsPanelFlow.collectAsState(false)
@@ -81,6 +84,7 @@ class AyahMenuPresenter(
     val start = selection.startSuraAyah() ?: return AyahMenuState.Hidden
     val end = selection.endSuraAyah() ?: return AyahMenuState.Hidden
     val loadedHighlights = highlights.value ?: return AyahMenuState.Hidden
+    val loadedNotes = notes.value ?: return AyahMenuState.Hidden
     val ayat = remember(start, end) { ayatBetween(start, end).toSet() }
     val colors = remember(ayat, loadedHighlights) {
       val highlighted = loadedHighlights.filter { it.suraAyah in ayat }
@@ -93,28 +97,37 @@ class AyahMenuPresenter(
       position = position,
       highlight = colors.singleOrNull(),
       hasMixedHighlights = colors.size > 1,
+      noteCount = remember(start, end, loadedNotes) {
+        loadedNotes.count { it.overlaps(start, end) }
+      },
       isSharingEnabled = isSharingEnabled,
       isRecitationEnabled = isRecitationReady && isRecitationEnabled,
-      locationResolver = locationResolver,
       eventSink = eventSink
     )
     if (start != end) return visible
 
     val loadedBookmarks = readingBookmarks.value ?: return AyahMenuState.Hidden
     val loadedCollections = collections.value ?: return AyahMenuState.Hidden
+    val savedIn = remember(start, loadedCollections) {
+      loadedCollections
+        .filter { collection -> collection.bookmarks.any { it.sura == start.sura && it.ayah == start.ayah } }
+        .map { it.readingCollection }
+    }
     return visible.copy(
+      isBookmarked = savedIn.any { !OldPageBookmarksCollection.matches(it.name) },
+      isFavorite = savedIn.any { it.isDefault },
+      otherCollectionCount = savedIn.count { !it.isDefault },
       readingBookmarks = remember(start, loadedBookmarks, suggestedType) {
         readingBookmarksFor(ReadingBookmarkTarget.Ayah(start), loadedBookmarks, suggestedType)
-      },
-      collectionCount = remember(start, loadedCollections) {
-        loadedCollections.count { collection ->
-          collection.bookmarks.any { it.sura == start.sura && it.ayah == start.ayah }
-        }
       }
     )
   }
 
-  private fun handleEvent(event: AyahMenuEvent, bookmarks: List<ReadingBookmark>?) {
+  private fun handleEvent(
+    event: AyahMenuEvent,
+    bookmarks: List<ReadingBookmark>?,
+    collections: List<ReadingCollectionBookmarks>?
+  ) {
     val selection = readingEventPresenter.currentAyahSelection()
     selection.menuPosition() ?: return
     val start = selection.startSuraAyah() ?: return
@@ -131,13 +144,24 @@ class AyahMenuPresenter(
       AyahMenuEvent.ShowOtherReadingBookmarks -> if (ayah != null) {
         onAction(AyahMenuAction.ShowReadingBookmarks(ayah))
       }
+      AyahMenuEvent.AddToFavorites, AyahMenuEvent.RemoveFromFavorites -> {
+        if (ayah == null) return
+        val favorites = collections?.find { it.readingCollection.isDefault } ?: return
+        val isMember = event == AyahMenuEvent.AddToFavorites
+        enqueue {
+          bookmarksDao.setAyahBookmarkInCollection(ayah, favorites.readingCollection.id, isMember)
+        }
+        readingEventPresenter.onAyahSelection(AyahSelection.None)
+      }
       AyahMenuEvent.ShowCollections -> if (ayah != null) {
         onAction(AyahMenuAction.ShowCollections(ayah))
       }
-      is AyahMenuEvent.SetHighlight -> writeHighlights {
+      AyahMenuEvent.AddNote -> onAction(AyahMenuAction.AddNote(start, end))
+      AyahMenuEvent.ShowNotes -> onAction(AyahMenuAction.ShowNotes(start, end))
+      is AyahMenuEvent.SetHighlight -> enqueue {
         ayatBetween(start, end).forEach { highlightsDao.setHighlight(it, event.color) }
       }
-      AyahMenuEvent.ClearHighlight -> writeHighlights {
+      AyahMenuEvent.ClearHighlight -> enqueue {
         ayatBetween(start, end).forEach { highlightsDao.clearHighlight(it) }
       }
       AyahMenuEvent.PlaceReadingBookmark, AyahMenuEvent.ClearReadingBookmark -> {
@@ -155,9 +179,17 @@ class AyahMenuPresenter(
     }
   }
 
-  private fun writeHighlights(write: suspend () -> Unit) {
-    appCoroutineScope.launch {
-      highlightWrites.withLock { write() }
+  private fun enqueue(write: suspend () -> Unit) {
+    appCoroutineScope.launch(Dispatchers.Main.immediate) {
+      writes.withLock {
+        try {
+          write()
+        } catch (exception: CancellationException) {
+          throw exception
+        } catch (_: Exception) {
+          // storage can be full
+        }
+      }
     }
   }
 
@@ -165,7 +197,7 @@ class AyahMenuPresenter(
     generateSequence(start) { it.next(quranInfo) }.takeWhile { it <= end }
 
   private fun AyahSelection.menuPosition(): SelectionIndicator? = when (val position = selectionIndicator()) {
-    SelectionIndicator.None, SelectionIndicator.ScrollOnly -> null
+    SelectionIndicator.None -> null
     else -> position
   }
 }

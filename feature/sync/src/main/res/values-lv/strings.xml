@@ -10,6 +10,7 @@
   <string name="quran_sync_entry_subtitle">Sinhronizējiet savu ceļu Korāna lietotnē, Quran.com un citās saistītajās lietotnēs.</string>
   <string name="quran_sync_footnote">Bezmaksas konts no Quran Foundation — bezpeļņas organizācijas, kas stāv aiz Quran.com</string>
   <string name="quran_sync_reminder_collection_created">Kolekcija izveidota</string>
+  <string name="quran_sync_reminder_note_saved">Piezīme saglabāta</string>
   <string name="quran_sync_reminder_subtitle">Pierakstieties, lai to redzētu Quran.com un visās savās ierīcēs.</string>
   <string name="quran_sync_reminder_sign_in">Pierakstīties</string>
   <string name="quran_sync_action_error">Pašlaik nevar atjaunināt sinhronizāciju.</string>
@@ -140,4 +141,19 @@
   <string name="quran_welcome_not_now">Ne tagad</string>
   <string name="quran_welcome_orbit_phone">Tālrunis</string>
   <string name="quran_welcome_orbit_tablet">Planšete</string>
+  <string name="quran_send_logs_title">Sūtīt žurnālus</string>
+  <string name="quran_send_logs_problem">Kas nogāja greizi?</string>
+  <string name="quran_send_logs_hint">Ko jūs darījāt un kas notika?</string>
+  <string name="quran_send_logs_help">Žurnāli palīdz tikai tad, ja zinām, ko meklēt.</string>
+  <string name="quran_send_logs_detailed">Detalizēti sinhronizācijas žurnāli</string>
+  <string name="quran_send_logs_warning">Ieslēdziet šo opciju tikai tad, ja mēs to lūdzam. Tiek ierakstītas arī jūsu piezīmes, grāmatzīmes, vārds un e-pasta adrese. Ierakstīšana beidzas automātiski, un ieraksts tiek dzēsts aptuveni pēc diennakts.</string>
+  <string name="quran_send_logs_reproduce">Tagad atkārtojiet darbības, kas izraisīja problēmu</string>
+  <string name="quran_send_logs_return">Pēc tam atgriezieties šeit, lai nosūtītu žurnālus.</string>
+  <string name="quran_send_logs_ready">Gatavs sūtīšanai. Ieraksts tiek dzēsts aptuveni pēc diennakts.</string>
+  <string name="quran_send_logs_review">Pārskatīt žurnālus</string>
+  <string name="quran_send_logs_include">Iekļaut detalizētus sinhronizācijas žurnālus</string>
+  <string name="quran_send_logs_privacy">Var būt redzamas jūsu piezīmes, grāmatzīmes, vārds un e-pasta adrese.</string>
+  <string name="quran_send_logs_share">Kopīgot žurnālus</string>
+  <string name="quran_send_logs_subject">Android lietotnes Korāns žurnāli</string>
+  <string name="quran_sync_record_delete">Dzēst ierakstu</string>
 </resources>

@@ -10,6 +10,7 @@
   <string name="quran_sync_entry_subtitle">क़ुरआन ऐप, Quran.com और अन्य जुड़े हुए ऐप्स पर अपनी यात्रा सिंक करें।</string>
   <string name="quran_sync_footnote">Quran.com के पीछे की गैर-लाभकारी संस्था Quran Foundation की ओर से एक मुफ़्त खाता</string>
   <string name="quran_sync_reminder_collection_created">संग्रह बन गया</string>
+  <string name="quran_sync_reminder_note_saved">नोट सहेजा गया</string>
   <string name="quran_sync_reminder_subtitle">इसे Quran.com और अपने सभी डिवाइस पर देखने के लिए साइन इन करें।</string>
   <string name="quran_sync_reminder_sign_in">साइन इन करें</string>
   <string name="quran_sync_action_error">अभी सिंक अपडेट नहीं किया जा सकता।</string>
@@ -132,4 +133,19 @@
   <string name="quran_welcome_not_now">अभी नहीं</string>
   <string name="quran_welcome_orbit_phone">फ़ोन</string>
   <string name="quran_welcome_orbit_tablet">टैबलेट</string>
+  <string name="quran_send_logs_title">लॉग भेजें</string>
+  <string name="quran_send_logs_problem">क्या गड़बड़ी हुई?</string>
+  <string name="quran_send_logs_hint">आपने क्या किया और क्या हुआ?</string>
+  <string name="quran_send_logs_help">लॉग तभी काम आते हैं जब हमें पता हो कि क्या ढूँढना है।</string>
+  <string name="quran_send_logs_detailed">सिंक के विस्तृत लॉग</string>
+  <string name="quran_send_logs_warning">इसे तभी चालू करें जब हम आपसे ऐसा करने को कहें। इसमें आपके नोट, बुकमार्क, नाम और ईमेल भी रिकॉर्ड होते हैं। यह अपने आप बंद हो जाता है और करीब एक दिन बाद रिकॉर्डिंग मिट जाती है।</string>
+  <string name="quran_send_logs_reproduce">अब वे चरण दोहराएँ जिनसे समस्या हुई थी</string>
+  <string name="quran_send_logs_return">फिर लॉग भेजने के लिए यहाँ वापस आएँ।</string>
+  <string name="quran_send_logs_ready">भेजने के लिए तैयार है। करीब एक दिन बाद रिकॉर्डिंग मिट जाती है।</string>
+  <string name="quran_send_logs_review">लॉग देखें</string>
+  <string name="quran_send_logs_include">सिंक के विस्तृत लॉग शामिल करें</string>
+  <string name="quran_send_logs_privacy">आपके नोट, बुकमार्क, नाम और ईमेल दिखाई दे सकते हैं।</string>
+  <string name="quran_send_logs_share">लॉग शेयर करें</string>
+  <string name="quran_send_logs_subject">Android के लिए क़ुरआन ऐप के लॉग</string>
+  <string name="quran_sync_record_delete">रिकॉर्डिंग मिटाएँ</string>
 </resources>

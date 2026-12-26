@@ -10,6 +10,7 @@
   <string name="quran_sync_entry_subtitle">Sinkronizoni rrugëtimin tuaj në aplikacionin Kurani, në Quran.com dhe në aplikacione të tjera të lidhura.</string>
   <string name="quran_sync_footnote">Një llogari falas nga Quran Foundation, organizata jofitimprurëse pas Quran.com</string>
   <string name="quran_sync_reminder_collection_created">Koleksioni u krijua</string>
+  <string name="quran_sync_reminder_note_saved">Shënimi u ruajt</string>
   <string name="quran_sync_reminder_subtitle">Identifikohu për ta parë në Quran.com dhe në të gjitha pajisjet e tua.</string>
   <string name="quran_sync_reminder_sign_in">Identifikohu</string>
   <string name="quran_sync_action_error">Sinkronizimi nuk mund të përditësohet tani.</string>
@@ -132,4 +133,19 @@
   <string name="quran_welcome_not_now">Jo tani</string>
   <string name="quran_welcome_orbit_phone">Telefon</string>
   <string name="quran_welcome_orbit_tablet">Tablet</string>
+  <string name="quran_send_logs_title">Dërgoni regjistrat</string>
+  <string name="quran_send_logs_problem">Çfarë nuk shkoi mirë?</string>
+  <string name="quran_send_logs_hint">Çfarë bëtë dhe çfarë ndodhi?</string>
+  <string name="quran_send_logs_help">Regjistrat na ndihmojnë vetëm nëse dimë çfarë të kërkojmë.</string>
+  <string name="quran_send_logs_detailed">Regjistrat e hollësishëm të sinkronizimit</string>
+  <string name="quran_send_logs_warning">Aktivizojeni këtë mundësi vetëm nëse jua kërkojmë. Regjistrohen edhe shënimet, shënuesit, emri dhe adresa juaj e emailit. Regjistrimi ndalet vetë dhe fshihet pas rreth një dite.</string>
+  <string name="quran_send_logs_reproduce">Tani përsëritni hapat që shkaktuan problemin</string>
+  <string name="quran_send_logs_return">Pastaj kthehuni këtu për të dërguar regjistrat.</string>
+  <string name="quran_send_logs_ready">Gati për dërgim. Regjistrimi fshihet pas rreth një dite.</string>
+  <string name="quran_send_logs_review">Rishikoni regjistrat</string>
+  <string name="quran_send_logs_include">Përfshini regjistrat e hollësishëm të sinkronizimit</string>
+  <string name="quran_send_logs_privacy">Mund të shfaqen shënimet, shënuesit, emri dhe adresa juaj e emailit.</string>
+  <string name="quran_send_logs_share">Ndani regjistrat</string>
+  <string name="quran_send_logs_subject">Regjistrat e aplikacionit Kurani për Android</string>
+  <string name="quran_sync_record_delete">Fshi regjistrimin</string>
 </resources>

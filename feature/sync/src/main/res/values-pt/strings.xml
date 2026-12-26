@@ -10,6 +10,7 @@
   <string name="quran_sync_entry_subtitle">Sincronize sua jornada no aplicativo do Alcorão, no Quran.com e em outros aplicativos conectados.</string>
   <string name="quran_sync_footnote">Uma conta gratuita da Quran Foundation, a organização sem fins lucrativos por trás do Quran.com</string>
   <string name="quran_sync_reminder_collection_created">Coleção criada</string>
+  <string name="quran_sync_reminder_note_saved">Nota salva</string>
   <string name="quran_sync_reminder_subtitle">Inicie sessão para vê-la no Quran.com e em todos os seus dispositivos.</string>
   <string name="quran_sync_reminder_sign_in">Iniciar sessão</string>
   <string name="quran_sync_action_error">Não é possível atualizar a sincronização agora.</string>
@@ -140,4 +141,19 @@
   <string name="quran_welcome_not_now">Agora não</string>
   <string name="quran_welcome_orbit_phone">Celular</string>
   <string name="quran_welcome_orbit_tablet">Tablet</string>
+  <string name="quran_send_logs_title">Enviar logs</string>
+  <string name="quran_send_logs_problem">O que deu errado?</string>
+  <string name="quran_send_logs_hint">O que você fez e o que aconteceu?</string>
+  <string name="quran_send_logs_help">Os logs só ajudam se soubermos o que procurar.</string>
+  <string name="quran_send_logs_detailed">Logs detalhados de sincronização</string>
+  <string name="quran_send_logs_warning">Ative esta opção apenas se pedirmos a você. Suas notas, seus marcadores, seu nome e seu e-mail também serão gravados. A gravação para sozinha e é excluída após cerca de um dia.</string>
+  <string name="quran_send_logs_reproduce">Agora, repita os passos que causaram o problema</string>
+  <string name="quran_send_logs_return">Depois, volte aqui para enviar os logs.</string>
+  <string name="quran_send_logs_ready">Tudo pronto para enviar. A gravação é excluída após cerca de um dia.</string>
+  <string name="quran_send_logs_review">Revisar logs</string>
+  <string name="quran_send_logs_include">Incluir logs detalhados de sincronização</string>
+  <string name="quran_send_logs_privacy">Suas notas, seus marcadores, seu nome e seu e-mail podem ficar visíveis.</string>
+  <string name="quran_send_logs_share">Compartilhar logs</string>
+  <string name="quran_send_logs_subject">Logs do Quran para Android</string>
+  <string name="quran_sync_record_delete">Excluir gravação</string>
 </resources>

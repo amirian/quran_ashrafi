@@ -12,10 +12,12 @@ import android.os.Handler
 import android.os.Looper
 import android.os.Message
 import android.preference.PreferenceManager
+import android.view.GestureDetector
 import android.view.HapticFeedbackConstants
 import android.view.KeyEvent
 import android.view.Menu
 import android.view.MenuItem
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
@@ -105,6 +107,9 @@ import com.quran.labs.androidquran.ui.helpers.QuranPageAdapter
 import com.quran.labs.androidquran.ui.helpers.SlidingPagerAdapter
 import com.quran.labs.androidquran.ui.listener.AudioBarListener
 import com.quran.labs.androidquran.ui.readingbookmark.createReadingBookmarkToastView
+import com.quran.labs.androidquran.ui.translation.TranslationPlace
+import com.quran.labs.androidquran.ui.translation.getPlace
+import com.quran.labs.androidquran.ui.translation.putPlace
 import com.quran.labs.androidquran.ui.util.ToastCompat.makeText
 import com.quran.labs.androidquran.ui.util.TranslationsSpinnerAdapter
 import com.quran.labs.androidquran.util.AudioUtils
@@ -132,6 +137,8 @@ import com.quran.mobile.feature.ayahbookmark.readingbookmark.di.ReadingBookmarkS
 import com.quran.mobile.feature.ayahmenu.AyahMenuAction
 import com.quran.mobile.feature.ayahmenu.AyahMenuWrapper
 import com.quran.mobile.feature.ayahmenu.PageBookmarkWrapper
+import com.quran.mobile.feature.notes.NoteEditorActivity
+import com.quran.mobile.feature.notes.sheet.AyahNotesWrapper
 import com.quran.mobile.feature.pagetheme.PageThemeSheetWrapper
 import com.quran.mobile.feature.qarilist.QariListWrapper
 import com.quran.mobile.feature.qarilist.di.QariListWrapperInjector
@@ -221,8 +228,12 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
   private lateinit var toolBarArea: View
 
   private var requestPermissionLauncher: ActivityResultLauncher<String>? = null
+  private val addNoteLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+    if (it.resultCode == RESULT_OK) signInReminder.showAfterSavingNote(this, bottomToastHost)
+  }
 
   private var isSplitScreen = false
+  private var translationPlace: TranslationPlace? = null
 
   private lateinit var onClearAyahModeBackCallback: OnBackPressedCallback
   private lateinit var onShowingTranslationBackCallback: OnBackPressedCallback
@@ -381,6 +392,7 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
       //
       // might be worth trying later to undo this and just remove the conversion below.
       val page = currentPage
+      translationPlace = currentTranslationPlace()
       readingEventPresenterBridge.clearMenuForSelection()
       isDualPages = nextIsDualPages
 
@@ -393,18 +405,42 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
         pageProviderFactoryProvider.providePageViewFactory(quranSettings.pageType)
       )
       viewPager.adapter = pagerAdapter
-      // when going from two page per screen to one or vice versa, we adjust the page number,
-      // such that the first page is always selected.
-      val curPage = if (isDualPageVisible) {
-        quranInfo.mapSinglePageToDualPage(page)
-      } else {
-        quranInfo.mapDualPageToSinglePage(page)
-      }
-
-      val pageIndex = quranInfo.getPositionFromPage(curPage, isDualPageVisible)
+      val pageIndex = quranInfo.getPositionFromPage(adjustedPage(page), isDualPageVisible)
       viewPager.setCurrentItem(pageIndex)
       supportInvalidateOptionsMenu()
     }
+  }
+
+  /**
+   * The page to show after going from two pages per screen to one or vice versa. The first page is
+   * selected, unless the reader's place in the translation is on the second.
+   */
+  private fun adjustedPage(page: Int): Int {
+    val place = translationPlace?.suraAyah
+    return when {
+      // a split screen shows a single page
+      showingTranslation && isSplitScreen -> page
+      isDualPageVisible -> quranInfo.mapSinglePageToDualPage(page)
+      place != null -> quranInfo.getPageFromSuraAyah(place.sura, place.ayah)
+      else -> quranInfo.mapDualPageToSinglePage(page)
+    }
+  }
+
+  private fun currentTranslationPlace(): TranslationPlace? {
+    val place = when (val fragment = pagerAdapter.getFragmentIfExists(viewPager.currentItem)) {
+      is TranslationFragment -> fragment.place
+      is TabletFragment -> fragment.place
+      else -> null
+    }
+    return place ?: translationPlace
+  }
+
+  /** The place to restore on this page after going from two pages per screen to one or vice versa. */
+  fun takeTranslationPlace(page: Int): TranslationPlace? {
+    val place = translationPlace ?: return null
+    if (quranInfo.getPageFromSuraAyah(place.suraAyah.sura, place.suraAyah.ayah) != page) return null
+    translationPlace = null
+    return place
   }
 
   private fun initialize(savedInstanceState: Bundle?) {
@@ -450,6 +486,10 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
       }
       val lastWasDualPages = savedInstanceState.getBoolean(LAST_WAS_DUAL_PAGES, isDualPages)
       shouldAdjustPageNumber = (lastWasDualPages != isDualPages)
+      if (shouldAdjustPageNumber) {
+        // the pages are made again, without what they saved
+        translationPlace = savedInstanceState.getPlace(LAST_TRANSLATION_PLACE)
+      }
     } else {
       val intent = intent
       val extras = intent.extras
@@ -461,11 +501,7 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
         val highlightedAyah = extras.getInt(EXTRA_HIGHLIGHT_AYAH, -1)
 
         if (highlightedSura > -1 && highlightedAyah > -1) {
-          readingEventPresenterBridge.setSelection(
-            highlightedSura,
-            highlightedAyah,
-            true
-          )
+          readingEventPresenter.onJump(SuraAyah(highlightedSura, highlightedAyah))
         }
       }
     }
@@ -535,7 +571,7 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
         val selectionIndicator =
           currentSelection.selectionIndicator()
         val suraAyah = currentSelection.startSuraAyah()
-        if (selectionIndicator !== SelectionIndicator.None && selectionIndicator !== SelectionIndicator.ScrollOnly && suraAyah != null) {
+        if (selectionIndicator !== SelectionIndicator.None && suraAyah != null) {
           val startPage = quranInfo.getPageFromSuraAyah(suraAyah.sura, suraAyah.ayah)
           val barPos = quranInfo.getPositionFromPage(startPage, isDualPageVisible)
           if (abs(barPos - position) <= 1) {
@@ -581,14 +617,7 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
     toggleActionBarVisibility(true)
 
     if (shouldAdjustPageNumber) {
-      // when going from two page per screen to one or vice versa, we adjust the page number,
-      // such that the first page is always selected.
-      val curPage = if (isDualPageVisible) {
-        quranInfo.mapSinglePageToDualPage(page)
-      } else {
-        quranInfo.mapDualPageToSinglePage(page)
-      }
-      page = curPage
+      page = adjustedPage(page)
     }
 
     val pageIndex = quranInfo.getPositionFromPage(page, isDualPageVisible)
@@ -605,7 +634,6 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
     // Setup recitation (if enabled)
     pagerActivityRecitationPresenter.bind(
       this, PagerActivityRecitationPresenter.Bridge(
-        { isDualPageVisible },
         { currentPage },
         { ayah: SuraAyah -> ensurePage(ayah.sura, ayah.ayah) },
         { sliderPage: Int -> showSlider(slidingPagerAdapter.getPagePosition(sliderPage)) }
@@ -705,6 +733,23 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
         slidingPanel.expandPane()
       }
     }
+  }
+
+  private val dragDetector by lazy {
+    GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
+      override fun onScroll(e1: MotionEvent?, e2: MotionEvent, distanceX: Float, distanceY: Float): Boolean {
+        readingEventPresenter.clearJump()
+        return false
+      }
+    }).apply {
+      // otherwise a drag right after a tap counts as a double tap instead of a scroll
+      setOnDoubleTapListener(null)
+    }
+  }
+
+  override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+    dragDetector.onTouchEvent(event)
+    return super.dispatchTouchEvent(event)
   }
 
   override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -1024,7 +1069,9 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
       val highlightedSura = extras.getInt(EXTRA_HIGHLIGHT_SURA, -1)
       val highlightedAyah = extras.getInt(EXTRA_HIGHLIGHT_AYAH, -1)
       if (highlightedSura > 0 && highlightedAyah > 0) {
-        readingEventPresenterBridge.setSelection(highlightedSura, highlightedAyah, true)
+        readingEventPresenter.onJump(SuraAyah(highlightedSura, highlightedAyah))
+        // it would still show the previous ayah
+        slidingPanel.collapsePane()
       }
 
       if (showingTranslation != currentValue) {
@@ -1112,6 +1159,7 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
     state.putBoolean(LAST_READING_MODE_IS_TRANSLATION, showingTranslation)
     state.putBoolean(LAST_ACTIONBAR_STATE, isActionBarHidden)
     state.putBoolean(LAST_WAS_DUAL_PAGES, isDualPages)
+    state.putPlace(LAST_TRANSLATION_PLACE, currentTranslationPlace())
     state.putBoolean(LAST_FOLDING_STATE, isFoldableDeviceOpenAndVertical)
     super.onSaveInstanceState(state)
   }
@@ -1263,19 +1311,23 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
   private val translationItemChangedListener =
     TranslationsSpinnerAdapter.OnSelectionChangedListener { selectedItems: Set<String?>? ->
       quranSettings.activeTranslations = selectedItems
-      val pos = viewPager.currentItem - 1
-      for (count in 0..2) {
-        if (pos + count < 0) {
-          continue
-        }
-        val f = pagerAdapter.getFragmentIfExists(pos + count)
-        if (f is TranslationFragment) {
-          f.refresh()
-        } else if (f is TabletFragment) {
-          f.refresh()
-        }
+      reloadTranslations()
+    }
+
+  private fun reloadTranslations() {
+    val pos = viewPager.currentItem - 1
+    for (count in 0..2) {
+      if (pos + count < 0) {
+        continue
+      }
+      val f = pagerAdapter.getFragmentIfExists(pos + count)
+      if (f is TranslationFragment) {
+        f.refresh()
+      } else if (f is TabletFragment) {
+        f.refresh()
       }
     }
+  }
 
   override fun onAddTagSelected() {
     val fm = supportFragmentManager
@@ -1351,6 +1403,8 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
 
   private fun onDownloadSuccess() {
     refreshQuranPages()
+    // the Arabic text might have just been downloaded
+    reloadTranslations()
     audioPresenter.onDownloadSuccess()
   }
 
@@ -1550,6 +1604,7 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
 
   override fun handlePlayback(request: AudioRequest?) {
     needsPermissionToDownloadOver3g = true
+    readingEventPresenter.clearJump()
     val intent = Intent(this, AudioService::class.java)
     intent.setAction(AudioService.ACTION_PLAYBACK)
     if (request != null) {
@@ -1616,15 +1671,20 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
         starting, page,
         quranSettings.preferredDownloadAmount, isDualPageVisible
       )!!
-    val qariListWrapper = QariListWrapper(this, starting, ending)
+    showSheet(QariListWrapper(this, starting, ending, onDismissed = ::dismissSheet))
+  }
+
+  private fun showSheet(sheet: View) {
     overlay.removeAllViews()
-    overlay.addView(
-      qariListWrapper,
-      ViewGroup.LayoutParams.MATCH_PARENT,
-      ViewGroup.LayoutParams.MATCH_PARENT
-    )
+    overlay.addView(sheet, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
     overlay.visibility = View.VISIBLE
     toggleActionBarVisibility(false)
+  }
+
+  private fun dismissSheet() {
+    overlay.removeAllViews()
+    overlay.visibility = View.GONE
+    toggleActionBarVisibility(true)
   }
 
   private fun currentPageTarget(): ReadingBookmarkTarget.Page {
@@ -1634,60 +1694,36 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
   }
 
   private fun showReadingBookmarkSheet(target: ReadingBookmarkTarget) {
-    val readingBookmarkSheetWrapper = ReadingBookmarkSheetWrapper(
-      context = this,
-      target = target,
-      onDismissed = {
-        overlay.removeAllViews()
-        overlay.visibility = View.GONE
-        toggleActionBarVisibility(true)
-      }
-    )
-    overlay.removeAllViews()
-    overlay.addView(
-      readingBookmarkSheetWrapper,
-      ViewGroup.LayoutParams.MATCH_PARENT,
-      ViewGroup.LayoutParams.MATCH_PARENT
-    )
-    overlay.visibility = View.VISIBLE
-    toggleActionBarVisibility(false)
+    showSheet(ReadingBookmarkSheetWrapper(this, target, onDismissed = ::dismissSheet))
   }
 
   private fun showPageThemeSheet() {
-    val pageThemeSheetWrapper = PageThemeSheetWrapper(this, quranSettings) {
-      overlay.removeAllViews()
-      overlay.visibility = View.GONE
-      toggleActionBarVisibility(true)
-    }
-    overlay.removeAllViews()
-    overlay.addView(
-      pageThemeSheetWrapper,
-      ViewGroup.LayoutParams.MATCH_PARENT,
-      ViewGroup.LayoutParams.MATCH_PARENT
-    )
-    overlay.visibility = View.VISIBLE
-    toggleActionBarVisibility(false)
+    showSheet(PageThemeSheetWrapper(this, quranSettings, onDismissed = ::dismissSheet))
   }
 
   private fun showAyahBookmarkSheet(suraAyah: SuraAyah) {
-    val ayahBookmarkWrapper = AyahBookmarkWrapper(
-      context = this,
-      currentAyah = suraAyah,
-      onCollectionCreated = { signInReminder.showAfterCreatingCollection(this, bottomToastHost) },
-      onDismissed = {
-        overlay.removeAllViews()
-        overlay.visibility = View.GONE
-        toggleActionBarVisibility(true)
-      }
+    showSheet(
+      AyahBookmarkWrapper(
+        context = this,
+        currentAyah = suraAyah,
+        onCollectionCreated = { signInReminder.showAfterCreatingCollection(this, bottomToastHost) },
+        onDismissed = { dismissSheet() }
+      )
     )
-    overlay.removeAllViews()
-    overlay.addView(
-      ayahBookmarkWrapper,
-      ViewGroup.LayoutParams.MATCH_PARENT,
-      ViewGroup.LayoutParams.MATCH_PARENT
+  }
+
+  private fun showAyahNotesSheet(start: SuraAyah, end: SuraAyah) {
+    showSheet(
+      AyahNotesWrapper(
+        context = this,
+        provider = this,
+        start = start,
+        end = end,
+        onOpenNote = { startActivity(NoteEditorActivity.readNoteIntent(this, it)) },
+        onAddNote = { first, last -> startActivity(NoteEditorActivity.newNoteIntent(this, first, last)) },
+        onDismissed = ::dismissSheet
+      )
     )
-    overlay.visibility = View.VISIBLE
-    toggleActionBarVisibility(false)
   }
 
   fun updatePlayOptions(
@@ -1811,6 +1847,9 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
       is AyahMenuAction.ShareText -> shareAyah(action.start, action.end, isCopy = false)
       is AyahMenuAction.ShowReadingBookmarks -> showReadingBookmarkSheet(ReadingBookmarkTarget.Ayah(action.ayah))
       is AyahMenuAction.ShowCollections -> showAyahBookmarkSheet(action.ayah)
+      is AyahMenuAction.AddNote ->
+        addNoteLauncher.launch(NoteEditorActivity.newNoteIntent(this, action.start, action.end))
+      is AyahMenuAction.ShowNotes -> showAyahNotesSheet(action.start, action.end)
     }
     endAyahMode()
   }
@@ -1927,6 +1966,7 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
     private const val LAST_READING_MODE_IS_TRANSLATION = "LAST_READING_MODE_IS_TRANSLATION"
     private const val LAST_ACTIONBAR_STATE = "LAST_ACTIONBAR_STATE"
     private const val LAST_FOLDING_STATE = "LAST_FOLDING_STATE"
+    private const val LAST_TRANSLATION_PLACE = "LAST_TRANSLATION_PLACE"
 
     const val EXTRA_JUMP_TO_TRANSLATION: String = "jumpToTranslation"
     const val EXTRA_HIGHLIGHT_SURA: String = "highlightSura"

@@ -10,6 +10,7 @@
   <string name="quran_sync_entry_subtitle">Synchronizujte svoju cestu v aplikácii Korán, na Quran.com a v ďalších prepojených aplikáciách.</string>
   <string name="quran_sync_footnote">Bezplatný účet od Quran Foundation, neziskovej organizácie, ktorá stojí za Quran.com</string>
   <string name="quran_sync_reminder_collection_created">Kolekcia vytvorená</string>
+  <string name="quran_sync_reminder_note_saved">Poznámka uložená</string>
   <string name="quran_sync_reminder_subtitle">Prihláste sa a uvidíte ju na Quran.com aj na všetkých svojich zariadeniach.</string>
   <string name="quran_sync_reminder_sign_in">Prihlásiť sa</string>
   <string name="quran_sync_action_error">Synchronizáciu momentálne nemožno aktualizovať.</string>
@@ -148,4 +149,19 @@
   <string name="quran_welcome_not_now">Teraz nie</string>
   <string name="quran_welcome_orbit_phone">Telefón</string>
   <string name="quran_welcome_orbit_tablet">Tablet</string>
+  <string name="quran_send_logs_title">Odoslať denníky</string>
+  <string name="quran_send_logs_problem">Čo sa pokazilo?</string>
+  <string name="quran_send_logs_hint">Čo ste urobili a čo sa stalo?</string>
+  <string name="quran_send_logs_help">Denníky nám pomôžu len vtedy, keď vieme, čo hľadať.</string>
+  <string name="quran_send_logs_detailed">Podrobné denníky synchronizácie</string>
+  <string name="quran_send_logs_warning">Túto možnosť zapnite len vtedy, keď vás o to požiadame. Zaznamenajú sa aj vaše poznámky, záložky, meno a e-mail. Zaznamenávanie sa zastaví automaticky a záznam sa odstráni približne po jednom dni.</string>
+  <string name="quran_send_logs_reproduce">Teraz zopakujte kroky, ktoré viedli k problému</string>
+  <string name="quran_send_logs_return">Potom sa sem vráťte a odošlite denníky.</string>
+  <string name="quran_send_logs_ready">Pripravené na odoslanie. Záznam sa odstráni približne po jednom dni.</string>
+  <string name="quran_send_logs_review">Skontrolovať denníky</string>
+  <string name="quran_send_logs_include">Priložiť podrobné denníky synchronizácie</string>
+  <string name="quran_send_logs_privacy">Môžu byť viditeľné vaše poznámky, záložky, meno a e-mail.</string>
+  <string name="quran_send_logs_share">Zdieľať denníky</string>
+  <string name="quran_send_logs_subject">Denníky aplikácie Korán pre Android</string>
+  <string name="quran_sync_record_delete">Odstrániť záznam</string>
 </resources>

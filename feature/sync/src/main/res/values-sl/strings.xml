@@ -10,6 +10,7 @@
   <string name="quran_sync_entry_subtitle">Sinhronizirajte svojo pot v aplikaciji Koran, na Quran.com in v drugih povezanih aplikacijah.</string>
   <string name="quran_sync_footnote">Brezplačen račun od Quran Foundation, neprofitne organizacije, ki stoji za Quran.com</string>
   <string name="quran_sync_reminder_collection_created">Zbirka je ustvarjena</string>
+  <string name="quran_sync_reminder_note_saved">Opomba je shranjena</string>
   <string name="quran_sync_reminder_subtitle">Prijavite se, da jo boste videli na Quran.com in v vseh svojih napravah.</string>
   <string name="quran_sync_reminder_sign_in">Prijavite se</string>
   <string name="quran_sync_action_error">Sinhronizacije trenutno ni mogoče posodobiti.</string>
@@ -148,4 +149,19 @@
   <string name="quran_welcome_not_now">Ne zdaj</string>
   <string name="quran_welcome_orbit_phone">Telefon</string>
   <string name="quran_welcome_orbit_tablet">Tablica</string>
+  <string name="quran_send_logs_title">Pošlji dnevnike</string>
+  <string name="quran_send_logs_problem">Kaj je šlo narobe?</string>
+  <string name="quran_send_logs_hint">Kaj ste naredili in kaj se je zgodilo?</string>
+  <string name="quran_send_logs_help">Dnevniki nam pomagajo le, če vemo, kaj iskati.</string>
+  <string name="quran_send_logs_detailed">Podrobni dnevniki sinhronizacije</string>
+  <string name="quran_send_logs_warning">To možnost vklopite le, če vas za to prosimo. Zabeležijo se tudi vaše opombe, zaznamki, ime in e-poštni naslov. Snemanje se samodejno ustavi, posnetek pa se izbriše po približno enem dnevu.</string>
+  <string name="quran_send_logs_reproduce">Zdaj ponovite korake, ki so povzročili težavo</string>
+  <string name="quran_send_logs_return">Nato se vrnite sem in pošljite dnevnike.</string>
+  <string name="quran_send_logs_ready">Pripravljeno za pošiljanje. Posnetek se izbriše po približno enem dnevu.</string>
+  <string name="quran_send_logs_review">Preglej dnevnike</string>
+  <string name="quran_send_logs_include">Vključi podrobne dnevnike sinhronizacije</string>
+  <string name="quran_send_logs_privacy">Vidni so lahko vaše opombe, zaznamki, ime in e-poštni naslov.</string>
+  <string name="quran_send_logs_share">Deli dnevnike</string>
+  <string name="quran_send_logs_subject">Dnevniki aplikacije Koran za Android</string>
+  <string name="quran_sync_record_delete">Izbriši posnetek</string>
 </resources>
