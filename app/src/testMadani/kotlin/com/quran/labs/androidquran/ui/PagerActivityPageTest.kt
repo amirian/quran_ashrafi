@@ -5,7 +5,6 @@ import android.os.Looper
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.preference.PreferenceManager
 import androidx.test.core.app.ApplicationProvider
@@ -68,13 +67,12 @@ class PagerActivityPageTest {
       val ribbon = hasContentDescription("Bookmarks") and isEnabled()
       awaitUntil { compose.onAllNodes(ribbon).fetchSemanticsNodes().isNotEmpty() }
       compose.onNode(ribbon).performClick()
-      compose.onNodeWithText("Set here").performClick()
       val presenter = reader.readingBookmarkPresenter
-      fun bookmark() = presenter.readingBookmarkFor(ReadingBookmarkType.ORANGE) as PageReadingBookmark?
+      fun bookmark() = presenter.readingBookmarkFor(ReadingBookmarkType.TEAL) as PageReadingBookmark?
       awaitUntil { bookmark() != null }
       val page = bookmark()?.page
       // other tests share this database
-      presenter.clearReadingBookmark(ReadingBookmarkType.ORANGE)
+      presenter.clearReadingBookmark(ReadingBookmarkType.TEAL)
       awaitUntil { bookmark() == null }
       assertThat(page).isEqualTo(1)
 

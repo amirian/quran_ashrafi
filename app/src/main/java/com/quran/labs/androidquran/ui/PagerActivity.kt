@@ -81,6 +81,7 @@ import com.quran.labs.androidquran.feature.reading.presenter.AudioPresenter
 import com.quran.labs.androidquran.feature.reading.presenter.AudioPresenterScreen
 import com.quran.labs.androidquran.feature.reading.presenter.ReadingBookmarkChange
 import com.quran.labs.androidquran.feature.reading.presenter.ReadingBookmarkPresenter
+import com.quran.labs.androidquran.feature.reading.presenter.ReadingBookmarkTip
 import com.quran.labs.androidquran.feature.reading.presenter.RecentPagePresenter
 import com.quran.labs.androidquran.feature.reading.presenter.recitation.PagerActivityRecitationPresenter
 import com.quran.labs.androidquran.model.bookmark.LegacyBookmarksMigrator
@@ -1465,14 +1466,16 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
 
   override fun showReadingBookmarkChangedToast(
     change: ReadingBookmarkChange,
-    isEducation: Boolean,
+    tip: ReadingBookmarkTip?,
+    isOnlyOne: Boolean,
     onUndo: () -> Unit,
     onDismiss: () -> Unit
   ) {
     val toastView = createReadingBookmarkToastView(
       this,
       change,
-      isEducation,
+      tip,
+      isOnlyOne,
       quranNaming,
       onUndo = onUndo,
       onDismiss = onDismiss
