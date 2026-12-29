@@ -245,9 +245,6 @@
   <string name="bookmark_migration_done">نشانک‌های شما برگشتند</string>
   <string name="bookmark_migration_still_failing">نمایش نشانک‌ها همچنان ممکن نشد</string>
 
-  <!-- bookmarks empty state -->
-  <string name="bookmarks_empty_title">هنوز نشانکی وجود ندارد</string>
-  <string name="bookmarks_empty_subtitle">برای ذخیره صفحه روی نماد نشانک ضربه بزنید، یا برای نشانک‌گذاری یک آیه، روی آن فشار طولانی دهید.</string>
   <string name="reading_bookmark_movable_education_title">هنگام خواندن، این نشانک را جابه‌جا کنید</string>
   <string name="reading_bookmark_movable_education_body">مثل نشانک واقعی کتاب است: اگر آن را جای دیگری بگذارید، به همان‌جا منتقل می‌شود.</string>
   <string name="reading_bookmark_first_move_tip">این نشانک، مثل نشانک واقعی کتاب، فقط می‌تواند در یک جا باشد. برای نگه داشتن آیه‌های بیشتر، روی یک آیه فشار طولانی دهید تا آن را به برگزیده‌ها اضافه کنید، برجسته کنید یا به یک مجموعه اضافه کنید.</string>
@@ -263,12 +260,14 @@
   <string name="reading_bookmark_dismiss_education">رد کردن</string>
   <string name="reading_bookmark">نشانک مطالعه</string>
   <string name="reading_bookmarks">نشانک‌های مطالعه</string>
+  <string name="reading_bookmarks_description">مثل نشانک واقعی کتاب: هنگام خواندن آن را جابه‌جا کنید.</string>
+  <string name="highlights_description">آیه را رنگی کنید تا در صفحه به چشم بیاید.</string>
+  <string name="collections_description">آیات را بر اساس موضوع ذخیره کنید، مانند دعاها.</string>
   <string name="highlights">برجسته‌سازی‌ها</string>
   <string name="saved_ayahs">آیات ذخیره‌شده</string>
+  <string name="saved_ayahs_all">همه</string>
   <string name="highlights_empty">هنوز آیه‌ای با این رنگ برجسته نشده است.</string>
   <string name="collection_empty">هنوز نشانکی در این مجموعه وجود ندارد.</string>
-  <string name="expand_collection">گسترش دادن</string>
-  <string name="collapse_collection">جمع کردن</string>
   <plurals name="removed_highlights">
     <item quantity="one">%d برجسته‌سازی حذف شد</item>
     <item quantity="other">%d برجسته‌سازی حذف شد</item>

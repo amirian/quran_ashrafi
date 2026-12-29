@@ -271,9 +271,6 @@
   <string name="bookmark_migration_done">ที่คั่นหน้าของคุณกลับมาแล้ว</string>
   <string name="bookmark_migration_still_failing">ยังไม่สามารถโหลดที่คั่นหน้าได้</string>
 
-  <!-- bookmarks empty state -->
-  <string name="bookmarks_empty_title">ยังไม่มีที่คั่นหน้า</string>
-  <string name="bookmarks_empty_subtitle">แตะไอคอนที่คั่นหน้าเพื่อบันทึกหน้า หรือกดค้างที่อายะห์เพื่อคั่นไว้</string>
   <string name="reading_bookmark_movable_education_title">ย้ายที่คั่นหน้านี้ไปยังจุดที่คุณอ่านถึง</string>
   <string name="reading_bookmark_movable_education_body">ใช้เหมือนที่คั่นหนังสือจริง เมื่อตั้งไว้ที่อื่น ที่คั่นก็จะย้ายไปที่นั่น</string>
   <string name="reading_bookmark_first_move_tip">เหมือนที่คั่นหนังสือจริง ที่คั่นนี้อยู่ได้เพียงที่เดียว หากต้องการเก็บไว้หลายแห่ง ให้กดค้างที่อายะห์เพื่อเพิ่มในรายการโปรด ไฮไลต์ หรือเพิ่มลงในคอลเลกชัน</string>
@@ -289,12 +286,14 @@
   <string name="reading_bookmark_dismiss_education">ปิด</string>
   <string name="reading_bookmark">ที่คั่นการอ่าน</string>
   <string name="reading_bookmarks">ที่คั่นการอ่าน</string>
+  <string name="reading_bookmarks_description">เหมือนที่คั่นหนังสือจริง: ย้ายไปตามที่คุณอ่าน</string>
+  <string name="highlights_description">ลงสีอายะห์เพื่อให้เด่นบนหน้า</string>
+  <string name="collections_description">บันทึกอายะห์ตามหัวข้อ เช่น ดุอาอ์</string>
   <string name="highlights">ไฮไลต์</string>
   <string name="saved_ayahs">อายะห์ที่บันทึกไว้</string>
+  <string name="saved_ayahs_all">ทั้งหมด</string>
   <string name="highlights_empty">ยังไม่มีอายะห์ที่ไฮไลต์ด้วยสีนี้</string>
   <string name="collection_empty">ยังไม่มีที่คั่นหน้าในคอลเลกชันนี้</string>
-  <string name="expand_collection">ขยาย</string>
-  <string name="collapse_collection">ยุบ</string>
   <plurals name="removed_highlights">
     <item quantity="other">ลบไฮไลต์แล้ว %d รายการ</item>
   </plurals>

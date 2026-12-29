@@ -361,9 +361,6 @@
   <string name="bookmark_migration_done">Ihre Lesezeichen sind wieder da</string>
   <string name="bookmark_migration_still_failing">Lesezeichen konnten weiterhin nicht geladen werden</string>
 
-  <!-- bookmarks empty state -->
-  <string name="bookmarks_empty_title">Noch keine Lesezeichen</string>
-  <string name="bookmarks_empty_subtitle">Tippe auf das Lesezeichen-Symbol, um eine Seite zu speichern, oder halte einen Vers gedrückt, um ihn als Lesezeichen zu markieren.</string>
   <string name="reading_bookmark_movable_education_title">Verschiebe dieses Lesezeichen beim Lesen</string>
   <string name="reading_bookmark_movable_education_body">Es funktioniert wie ein echtes Lesezeichen: Setzt du es woanders hin, wird es dorthin verschoben.</string>
   <string name="reading_bookmark_first_move_tip">Wie ein echtes Lesezeichen kann es nur an einer Stelle sein. Für weitere Stellen halte einen Vers gedrückt und füge ihn zu den Favoriten hinzu, hebe ihn hervor oder füge ihn einer Sammlung hinzu.</string>
@@ -379,12 +376,14 @@
   <string name="reading_bookmark_dismiss_education">Schließen</string>
   <string name="reading_bookmark">Leseposition</string>
   <string name="reading_bookmarks">Lesepositionen</string>
+  <string name="reading_bookmarks_description">Wie ein echtes Lesezeichen: Verschiebe es beim Lesen.</string>
+  <string name="highlights_description">Färbe einen Vers ein, damit er auf der Seite auffällt.</string>
+  <string name="collections_description">Speichere Verse nach Thema, z. B. Duas.</string>
   <string name="highlights">Hervorhebungen</string>
   <string name="saved_ayahs">Gespeicherte Verse</string>
+  <string name="saved_ayahs_all">Alle</string>
   <string name="highlights_empty">Noch keine Verse in dieser Farbe hervorgehoben.</string>
   <string name="collection_empty">Noch keine Lesezeichen in dieser Sammlung.</string>
-  <string name="expand_collection">Ausklappen</string>
-  <string name="collapse_collection">Einklappen</string>
   <plurals name="removed_highlights">
     <item quantity="one">Eine Hervorhebung entfernt</item>
     <item quantity="other">%d Hervorhebungen entfernt</item>

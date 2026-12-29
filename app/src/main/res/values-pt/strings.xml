@@ -275,9 +275,6 @@ escolher um leitor-qari diferente. Clique play para baixar e reproduzir a págin
   <string name="bookmark_migration_done">Seus marcadores estão de volta</string>
   <string name="bookmark_migration_still_failing">Ainda não foi possível carregar seus marcadores</string>
 
-  <!-- bookmarks empty state -->
-  <string name="bookmarks_empty_title">Ainda não há marcadores</string>
-  <string name="bookmarks_empty_subtitle">Toque no ícone de marcador para guardar uma página, ou mantenha pressionado um Ayah para marcá-lo.</string>
   <string name="reading_bookmark_movable_education_title">Mova este marcador à medida que lê</string>
   <string name="reading_bookmark_movable_education_body">Funciona como um marca-páginas de verdade: coloque-o em outro lugar e ele se move para lá.</string>
   <string name="reading_bookmark_first_move_tip">Como um marca-páginas de verdade, ele só pode ficar em um lugar. Para guardar mais, mantenha uma ayah pressionada para adicioná-la aos Favoritos, destacá-la ou adicioná-la a uma coleção.</string>
@@ -293,12 +290,14 @@ escolher um leitor-qari diferente. Clique play para baixar e reproduzir a págin
   <string name="reading_bookmark_dismiss_education">Dispensar</string>
   <string name="reading_bookmark">Marcador de leitura</string>
   <string name="reading_bookmarks">Marcadores de leitura</string>
+  <string name="reading_bookmarks_description">Como um marca-páginas de verdade: mova-o conforme você lê.</string>
+  <string name="highlights_description">Pinte uma ayah para que ela se destaque na página.</string>
+  <string name="collections_description">Salve ayahs por tema, como súplicas.</string>
   <string name="highlights">Destaques</string>
   <string name="saved_ayahs">Ayahs salvas</string>
+  <string name="saved_ayahs_all">Todas</string>
   <string name="highlights_empty">Ainda não há ayahs em destaque nesta cor.</string>
   <string name="collection_empty">Ainda não há marcadores nesta coleção.</string>
-  <string name="expand_collection">Expandir</string>
-  <string name="collapse_collection">Recolher</string>
   <plurals name="removed_highlights">
     <item quantity="one">%d destaque removido</item>
     <item quantity="many">%d destaques removidos</item>

@@ -275,9 +275,6 @@
   <string name="bookmark_migration_done">Sayfa işaretleriniz geri geldi</string>
   <string name="bookmark_migration_still_failing">Sayfa işaretleriniz hâlâ yüklenemedi</string>
 
-  <!-- bookmarks empty state -->
-  <string name="bookmarks_empty_title">Henüz işaret yok</string>
-  <string name="bookmarks_empty_subtitle">Bir sayfayı kaydetmek için işaret simgesine dokunun, ya da bir âyete uzun basarak işaretleyin.</string>
   <string name="reading_bookmark_movable_education_title">Okudukça bu yer imini taşıyın</string>
   <string name="reading_bookmark_movable_education_body">Gerçek bir kitap ayracı gibi çalışır: başka bir yere koyduğunuzda oraya taşınır.</string>
   <string name="reading_bookmark_first_move_tip">Gerçek bir kitap ayracı gibi yalnızca tek bir yerde olabilir. Daha fazlasını saklamak için bir âyete uzun basıp onu favorilere ekleyin, vurgulayın veya bir koleksiyona ekleyin.</string>
@@ -293,12 +290,14 @@
   <string name="reading_bookmark_dismiss_education">Kapat</string>
   <string name="reading_bookmark">Okuma yer imi</string>
   <string name="reading_bookmarks">Okuma yer imleri</string>
+  <string name="reading_bookmarks_description">Gerçek bir kitap ayracı gibi: okudukça taşıyın.</string>
+  <string name="highlights_description">Sayfada öne çıkması için bir âyeti renklendirin.</string>
+  <string name="collections_description">Âyetleri konuya göre kaydedin, örneğin dualar.</string>
   <string name="highlights">Vurgular</string>
   <string name="saved_ayahs">Kaydedilen âyetler</string>
+  <string name="saved_ayahs_all">Tümü</string>
   <string name="highlights_empty">Henüz bu renkle vurgulanmış âyet yok.</string>
   <string name="collection_empty">Bu koleksiyonda henüz işaret yok.</string>
-  <string name="expand_collection">Genişlet</string>
-  <string name="collapse_collection">Daralt</string>
   <plurals name="removed_highlights">
     <item quantity="one">Bir vurgu kaldırıldı</item>
     <item quantity="other">%d vurgu kaldırıldı</item>

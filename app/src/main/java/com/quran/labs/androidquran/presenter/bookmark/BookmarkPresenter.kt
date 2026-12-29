@@ -13,17 +13,15 @@ import com.quran.data.model.bookmark.ReadingBookmarkType
 import com.quran.data.model.bookmark.ReadingBookmarks
 import com.quran.data.model.bookmark.Tag
 import com.quran.data.model.highlight.Highlight
-import com.quran.data.model.highlight.HighlightColor
-import com.quran.labs.androidquran.common.ui.core.HighlightColors
 import com.quran.labs.androidquran.dao.bookmark.BookmarkRowData
+import com.quran.labs.androidquran.dao.bookmark.BookmarkRowData.AllSavedAyahs
 import com.quran.labs.androidquran.dao.bookmark.BookmarkRowData.CollectionItem
-import com.quran.labs.androidquran.dao.bookmark.BookmarkRowData.CollectionsHeader
-import com.quran.labs.androidquran.dao.bookmark.BookmarkRowData.HighlightColorItem
+import com.quran.labs.androidquran.dao.bookmark.BookmarkRowData.Highlights
 import com.quran.labs.androidquran.dao.bookmark.BookmarkRowData.HighlightsHeader
 import com.quran.labs.androidquran.dao.bookmark.BookmarkRowData.ReadingBookmarkHeader
 import com.quran.labs.androidquran.dao.bookmark.BookmarkRowData.ReadingBookmarkItem
 import com.quran.labs.androidquran.dao.bookmark.BookmarkRowData.RecentPageHeader
-import com.quran.labs.androidquran.dao.bookmark.BookmarkRowData.SavedAyahs
+import com.quran.labs.androidquran.dao.bookmark.BookmarkRowData.SavedAyahsHeader
 import com.quran.labs.androidquran.presenter.Presenter
 import com.quran.labs.androidquran.ui.helpers.QuranRow
 import com.quran.labs.androidquran.util.QuranSettings
@@ -67,8 +65,6 @@ class BookmarkPresenter @Inject internal constructor(
   var isShowingRecents: Boolean = quranSettings.showRecents
     private set
 
-  private var isHighlightsCollapsed: Boolean = quranSettings.isHighlightsCollapsed(true)
-
   private val collator = Collator.getInstance().apply { strength = Collator.SECONDARY }
   private val order = compareByDescending<Tag> { it.isDefault }
     .thenByDescending { it.isOldPageBookmarks() }
@@ -96,12 +92,6 @@ class BookmarkPresenter @Inject internal constructor(
   fun toggleShowRecents() {
     isShowingRecents = !isShowingRecents
     quranSettings.showRecents = isShowingRecents
-    requestData(false)
-  }
-
-  fun toggleHighlightsCollapsed() {
-    isHighlightsCollapsed = !isHighlightsCollapsed
-    quranSettings.setHighlightsCollapsed(isHighlightsCollapsed)
     requestData(false)
   }
 
@@ -251,7 +241,6 @@ class BookmarkPresenter @Inject internal constructor(
       .mapTo(mutableSetOf()) { it.collection.id }
     val data = snapshot.data
     val tags = data.tags.filterNot { it.id in removedTags }
-    val savedCount = data.bookmarks.savedAyahs(tags).size
     val rows = mutableListOf<BookmarkRowData>()
     val readingBookmarks = snapshot.readingBookmarks.enabled
     val slotsToAdd = snapshot.readingBookmarks.slotsToAdd
@@ -265,39 +254,26 @@ class BookmarkPresenter @Inject internal constructor(
     }
 
     val hasReadingBookmarks = slotsToAdd.size < ReadingBookmarkType.entries.size
-    if (rows.isEmpty() && !hasReadingBookmarks && savedCount == 0 && snapshot.highlights.isEmpty() &&
-        tags.all { it.isDefault }) {
-      return emptyList()
-    }
-
     val isOnlyOne = readingBookmarks.size == 1
     rows.addAll(0, readingBookmarks.map { ReadingBookmarkItem(it, isOnlyOne) })
-    rows.add(0, ReadingBookmarkHeader(readingBookmarks.size, canAdd = slotsToAdd.isNotEmpty()))
-    rows.addAll(getHighlightRowData(snapshot.highlights))
-    rows.add(CollectionsHeader)
-    rows.add(SavedAyahs(savedCount))
+    rows.add(0, ReadingBookmarkHeader(canAdd = slotsToAdd.isNotEmpty(), isInUse = hasReadingBookmarks))
+    rows.add(HighlightsHeader(isInUse = snapshot.highlights.isNotEmpty()))
+    rows.add(Highlights(snapshot.highlights.groupingBy { it.color }.eachCount()))
     val counts = data.bookmarks.asSequence()
       .filterNot { it.isPageBookmark() }
       .flatMap { it.tags }
       .groupingBy { it }
       .eachCount()
+    val isInUse = tags.any {
+      !it.isOldPageBookmarks() && (it.id in counts || (!it.isDefault && !it.isReadOnly))
+    }
+    rows.add(SavedAyahsHeader(isInUse))
+    // with only one collection in use, it would open the same ayahs as that collection
+    if (tags.count { it.id in counts } > 1) {
+      rows.add(AllSavedAyahs(data.bookmarks.savedAyahs(tags).size))
+    }
     tags.sortedWith(order).mapTo(rows) { tag -> CollectionItem(tag, counts[tag.id] ?: 0) }
     return rows
-  }
-
-  private fun getHighlightRowData(highlights: List<Highlight>): List<BookmarkRowData> {
-    val isCollapsed = quranSettings.isHighlightsCollapsed(highlights.isEmpty())
-    isHighlightsCollapsed = isCollapsed
-    return buildList {
-      add(HighlightsHeader(isCollapsed))
-      if (!isCollapsed) {
-        val countsByColor: Map<HighlightColor, Int> =
-          highlights.groupingBy { highlight -> highlight.color }.eachCount()
-        HighlightColors.sorted.forEach { spec ->
-          add(HighlightColorItem(spec.highlightColor, countsByColor[spec.highlightColor] ?: 0))
-        }
-      }
-    }
   }
 
   override fun bind(fragment: BookmarkView) {

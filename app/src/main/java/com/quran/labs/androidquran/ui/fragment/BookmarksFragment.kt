@@ -37,8 +37,10 @@ import com.quran.data.model.bookmark.ReadingBookmarkType
 import com.quran.labs.androidquran.QuranApplication
 import com.quran.labs.androidquran.R
 import com.quran.data.model.bookmark.Tag
+import com.quran.data.model.highlight.HighlightColor
 import com.quran.labs.androidquran.common.ui.core.CollectionNames
 import com.quran.labs.androidquran.common.ui.core.QuranTheme
+import com.quran.labs.androidquran.common.ui.core.ReadingBookmarkSlots
 import com.quran.labs.androidquran.dao.bookmark.BookmarkRowData
 import com.quran.labs.androidquran.model.bookmark.LegacyBookmarksMigrator
 import com.quran.labs.androidquran.presenter.bookmark.BookmarkPresenter
@@ -64,7 +66,6 @@ class BookmarksFragment : Fragment(), QuranTouchListener, BookmarkView {
   private var bookmarksSwipeRefresh: SwipeRefreshLayout? = null
   private var recyclerView: RecyclerView? = null
   private var bookmarksAdapter: QuranListAdapter? = null
-  private var emptyStateAdapter: SingleViewAdapter? = null
   private var oldPageBookmarksAdapter: SingleViewAdapter? = null
   private var oldPageBookmarks: Tag? = null
   private var snackbar: Snackbar? = null
@@ -154,19 +155,7 @@ class BookmarksFragment : Fragment(), QuranTouchListener, BookmarkView {
     bookmarksAdapter.setQuranTouchListener(this)
     this.bookmarksAdapter = bookmarksAdapter
 
-    val emptyStateAdapter = SingleViewAdapter { parent ->
-      ComposeView(parent.context).apply {
-        layoutParams = RecyclerView.LayoutParams(MATCH_PARENT, MATCH_PARENT)
-        setContent {
-          QuranTheme {
-            BookmarksEmptyState()
-          }
-        }
-      }
-    }
-    emptyStateAdapter.isShown = false
-    this.emptyStateAdapter = emptyStateAdapter
-    recyclerView.setAdapter(ConcatAdapter(migrationNotice, oldPageBookmarksAdapter, bookmarksAdapter, emptyStateAdapter))
+    recyclerView.setAdapter(ConcatAdapter(migrationNotice, oldPageBookmarksAdapter, bookmarksAdapter))
 
     nameDialog = savedInstanceState?.getString(STATE_NAMED_BOOKMARK)?.let {
       NameDialog(
@@ -199,12 +188,7 @@ class BookmarksFragment : Fragment(), QuranTouchListener, BookmarkView {
     viewLifecycleOwner.lifecycleScope.launch {
       viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
         launch {
-          legacyBookmarksMigrator.failure.collect { failure ->
-            if (migrationNotice.isShown != (failure != null)) {
-              migrationNotice.isShown = failure != null
-              emptyStateAdapter.isShown = failure == null && bookmarksAdapter.itemCount == 0
-            }
-          }
+          legacyBookmarksMigrator.failure.collect { migrationNotice.isShown = it != null }
         }
         combine(
           syncManager.canTriggerSyncFlow,
@@ -270,6 +254,7 @@ class BookmarksFragment : Fragment(), QuranTouchListener, BookmarkView {
   override fun onStop() {
     bookmarkPresenter.unbind(this)
     bookmarksContextualModePresenter.unbind(this)
+    bookmarksAdapter?.showRelativeTimes()
     super.onStop()
   }
 
@@ -278,7 +263,6 @@ class BookmarksFragment : Fragment(), QuranTouchListener, BookmarkView {
     bookmarksSwipeRefresh = null
     recyclerView = null
     bookmarksAdapter = null
-    emptyStateAdapter = null
     oldPageBookmarksAdapter = null
     snackbar = null
     super.onDestroyView()
@@ -304,6 +288,7 @@ class BookmarksFragment : Fragment(), QuranTouchListener, BookmarkView {
     if (!menuVisible && ::bookmarksContextualModePresenter.isInitialized) {
       bookmarksContextualModePresenter.finishActionMode()
     }
+    bookmarksAdapter?.showRelativeTimes()
   }
 
   override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
@@ -327,7 +312,6 @@ class BookmarksFragment : Fragment(), QuranTouchListener, BookmarkView {
     oldPageBookmarks = bookmarkPresenter.oldPageBookmarksToExplain(rows)
     oldPageBookmarksAdapter?.isShown = oldPageBookmarks != null
     adapter.setElements(bookmarkUIConverter.convertToUIResult(requireContext(), rows).toTypedArray())
-    emptyStateAdapter?.isShown = rows.isEmpty() && legacyBookmarksMigrator.failure.value == null
   }
 
   private fun openOldPageBookmarks() {
@@ -356,6 +340,12 @@ class BookmarksFragment : Fragment(), QuranTouchListener, BookmarkView {
     nameDialog = NameDialog(slot, isNew = true)
   }
 
+  override fun onHighlightColorClick(color: HighlightColor) {
+    if (!bookmarksContextualModePresenter.isInActionMode()) {
+      startActivity(BookmarkListActivity.highlightsIntent(requireContext(), color))
+    }
+  }
+
   override fun onClick(row: QuranRow, position: Int) {
     if (bookmarksContextualModePresenter.isInActionMode()) {
       toggleSelection(row, position)
@@ -363,12 +353,7 @@ class BookmarksFragment : Fragment(), QuranTouchListener, BookmarkView {
     }
 
     when {
-      row.isHighlightsHeader -> bookmarkPresenter.toggleHighlightsCollapsed()
-
-      row.isHighlightColor ->
-        startActivity(BookmarkListActivity.highlightsIntent(requireContext(), row.highlightColor))
-
-      row.rowType == QuranRow.SAVED_AYAHS ->
+      row.rowType == QuranRow.ALL_SAVED_AYAHS ->
         startActivity(BookmarkListActivity.savedAyahsIntent(requireContext()))
 
       row.rowType == QuranRow.COLLECTION ->
@@ -456,13 +441,15 @@ class BookmarksFragment : Fragment(), QuranTouchListener, BookmarkView {
   private fun deletedMessage(rows: List<QuranRow>): String {
     val row = rows.singleOrNull()?.takeIf { it.isReadingBookmark }
       ?: return resources.getQuantityString(R.plurals.bookmark_tag_deleted, rows.size, rows.size)
-    val location = bookmarkPresenter.readingBookmark(row.readingBookmarkType)
+    val bookmark = bookmarkPresenter.readingBookmark(row.readingBookmarkType)
+    val location = bookmark
       ?.takeIf { bookmarkPresenter.isLastReadingBookmark(row) }
       ?.let { quranNaming.readingBookmarkLocation(requireContext(), it) }
     return if (location != null) {
       getString(R.string.reading_bookmark_removed_from, location)
     } else {
-      getString(R.string.reading_bookmark_removed, row.imageContentDescription)
+      val name = ReadingBookmarkSlots.displayName(requireContext(), row.readingBookmarkType, bookmark?.name)
+      getString(R.string.reading_bookmark_removed, name)
     }
   }
 

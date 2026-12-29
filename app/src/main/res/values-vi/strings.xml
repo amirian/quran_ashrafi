@@ -306,9 +306,6 @@
   <string name="bookmark_migration_done">Dấu trang của bạn đã trở lại</string>
   <string name="bookmark_migration_still_failing">Vẫn không thể tải dấu trang của bạn</string>
 
-  <!-- bookmarks empty state -->
-  <string name="bookmarks_empty_title">Chưa có dấu trang nào</string>
-  <string name="bookmarks_empty_subtitle">Nhấn vào biểu tượng dấu trang để lưu một trang, hoặc nhấn giữ một Ayah để đánh dấu.</string>
   <string name="reading_bookmark_movable_education_title">Di chuyển dấu trang này khi bạn đọc tiếp</string>
   <string name="reading_bookmark_movable_education_body">Nó giống như một dấu trang thật: đặt ở chỗ khác thì nó chuyển đến đó.</string>
   <string name="reading_bookmark_first_move_tip">Giống như dấu trang thật, dấu này chỉ có thể ở một chỗ. Để lưu thêm, hãy nhấn giữ một Ayah để thêm vào Yêu thích, tô sáng hoặc thêm vào bộ sưu tập.</string>
@@ -324,12 +321,14 @@
   <string name="reading_bookmark_dismiss_education">Bỏ qua</string>
   <string name="reading_bookmark">Dấu trang đọc</string>
   <string name="reading_bookmarks">Dấu trang đọc</string>
+  <string name="reading_bookmarks_description">Giống như dấu trang thật: hãy di chuyển khi bạn đọc tiếp.</string>
+  <string name="highlights_description">Tô màu một ayah để nổi bật trên trang.</string>
+  <string name="collections_description">Lưu các ayah theo chủ đề, như Dua.</string>
   <string name="highlights">Tô sáng</string>
   <string name="saved_ayahs">Ayah đã lưu</string>
+  <string name="saved_ayahs_all">Tất cả</string>
   <string name="highlights_empty">Chưa có ayah nào được tô sáng bằng màu này.</string>
   <string name="collection_empty">Chưa có dấu trang nào trong bộ sưu tập này.</string>
-  <string name="expand_collection">Mở rộng</string>
-  <string name="collapse_collection">Thu gọn</string>
   <plurals name="removed_highlights">
     <item quantity="other">Đã xóa %d phần tô sáng</item>
   </plurals>

@@ -290,9 +290,6 @@
   <string name="bookmark_migration_done">Zakładki wróciły</string>
   <string name="bookmark_migration_still_failing">Nadal nie udało się wczytać zakładek</string>
 
-  <!-- bookmarks empty state -->
-  <string name="bookmarks_empty_title">Brak zakładek</string>
-  <string name="bookmarks_empty_subtitle">Dotknij ikony zakładki, aby zapisać stronę, lub przytrzymaj ajat, aby dodać go do zakładek.</string>
   <string name="reading_bookmark_movable_education_title">Przenoś tę zakładkę w miarę czytania</string>
   <string name="reading_bookmark_movable_education_body">Działa jak prawdziwa zakładka: ustaw ją w innym miejscu, a tam się przeniesie.</string>
   <string name="reading_bookmark_first_move_tip">Tak jak prawdziwa zakładka, ta może być tylko w jednym miejscu. Aby zachować więcej, przytrzymaj ajat, żeby dodać go do Ulubionych, podświetlić lub dodać do kolekcji.</string>
@@ -308,12 +305,14 @@
   <string name="reading_bookmark_dismiss_education">Odrzuć</string>
   <string name="reading_bookmark">Zakładka czytania</string>
   <string name="reading_bookmarks">Zakładki czytania</string>
+  <string name="reading_bookmarks_description">Jak prawdziwa zakładka: przenoś ją w miarę czytania.</string>
+  <string name="highlights_description">Pokoloruj ajat, aby wyróżniał się na stronie.</string>
+  <string name="collections_description">Zapisuj ajaty według tematu, np. dua.</string>
   <string name="highlights">Podświetlenia</string>
   <string name="saved_ayahs">Zapisane ajaty</string>
+  <string name="saved_ayahs_all">Wszystkie</string>
   <string name="highlights_empty">Nie masz jeszcze ajatów podświetlonych tym kolorem.</string>
   <string name="collection_empty">Nie masz jeszcze zakładek w tej kolekcji.</string>
-  <string name="expand_collection">Rozwiń</string>
-  <string name="collapse_collection">Zwiń</string>
   <plurals name="removed_highlights">
     <item quantity="one">Usunięto jedno podświetlenie</item>
     <item quantity="few">Usunięto %d podświetlenia</item>

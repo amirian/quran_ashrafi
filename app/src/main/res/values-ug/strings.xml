@@ -238,9 +238,6 @@
   <string name="bookmark_migration_done">خەتكۈچلىرىڭىز قايتىپ كەلدى</string>
   <string name="bookmark_migration_still_failing">خەتكۈچلىرىڭىزنى يەنىلا يۈكلىگىلى بولمىدى</string>
 
-  <!-- bookmarks empty state -->
-  <string name="bookmarks_empty_title">تېخى خەتكۈچ يوق</string>
-  <string name="bookmarks_empty_subtitle">بەتنى ساقلاش ئۈچۈن خەتكۈچ سىنبەلگىسىنى چېكىڭ ياكى ئايەتنى خەتكۈچلەش ئۈچۈن ئۇنى بېسىپ تۇرۇڭ.</string>
   <string name="reading_bookmark_movable_education_title">ئوقۇغانسېرى بۇ خەتكۈچنى يۆتكەڭ</string>
   <string name="reading_bookmark_movable_education_body">ئۇ ھەقىقىي كىتاب خەتكۈچىگە ئوخشايدۇ: باشقا يەرگە قويسىڭىز، شۇ يەرگە يۆتكىلىدۇ.</string>
   <string name="reading_bookmark_first_move_tip">ھەقىقىي كىتاب خەتكۈچىگە ئوخشاش، ئۇ پەقەت بىرلا يەردە تۇرالايدۇ. تېخىمۇ كۆپ ساقلاش ئۈچۈن، ئايەتنى بېسىپ تۇرۇپ ئۇنى ياقتۇرىدىغانلارغا قوشۇڭ، گەۋدىلەندۈرۈڭ ياكى توپلامغا قوشۇڭ.</string>
@@ -256,12 +253,14 @@
   <string name="reading_bookmark_dismiss_education">تاقاش</string>
   <string name="reading_bookmark">ئوقۇش خەتكۈچى</string>
   <string name="reading_bookmarks">ئوقۇش خەتكۈچلىرى</string>
+  <string name="reading_bookmarks_description">ھەقىقىي كىتاب خەتكۈچىگە ئوخشاش: ئوقۇغانسېرى يۆتكەڭ.</string>
+  <string name="highlights_description">بەتتە كۆزگە چېلىقىشى ئۈچۈن ئايەتنى بوياڭ.</string>
+  <string name="collections_description">ئايەتلەرنى تېما بويىچە ساقلاڭ، مەسىلەن دۇئالار.</string>
   <string name="highlights">گەۋدىلەندۈرۈشلەر</string>
   <string name="saved_ayahs">ساقلانغان ئايەتلەر</string>
+  <string name="saved_ayahs_all">ھەممىسى</string>
   <string name="highlights_empty">تېخى بۇ رەڭدە گەۋدىلەندۈرۈلگەن ئايەت يوق.</string>
   <string name="collection_empty">بۇ توپلامدا تېخى خەتكۈچ يوق.</string>
-  <string name="expand_collection">يېيىش</string>
-  <string name="collapse_collection">يىغىش</string>
   <plurals name="removed_highlights">
     <item quantity="one">بىر گەۋدىلەندۈرۈش ئۆچۈرۈلدى</item>
     <item quantity="other">%d گەۋدىلەندۈرۈش ئۆچۈرۈلدى</item>

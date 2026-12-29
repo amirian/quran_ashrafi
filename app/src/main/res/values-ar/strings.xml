@@ -271,9 +271,6 @@
   <string name="bookmark_migration_done">عادت المرجعيات</string>
   <string name="bookmark_migration_still_failing">لا يزال عرض المرجعيات متعذرًا</string>
 
-  <!-- bookmarks empty state -->
-  <string name="bookmarks_empty_title">لا توجد مرجعيات بعد</string>
-  <string name="bookmarks_empty_subtitle">اضغط على أيقونة المرجعية لحفظ صفحة، أو اضغط مطولاً على آية لحفظها كمرجعية.</string>
   <string name="reading_bookmark">علامة موضع القراءة</string>
   <string name="reading_bookmarks">علامات موضع القراءة</string>
   <string name="reading_bookmark_movable_education_title">انقل هذه العلامة معك أثناء القراءة</string>
@@ -289,12 +286,14 @@
   <string name="reading_bookmark_cleared_title">أُزيلت العلامة «%1$s»</string>
   <string name="reading_bookmark_was_at">كانت عند %1$s</string>
   <string name="reading_bookmark_dismiss_education">إغلاق</string>
+  <string name="reading_bookmarks_description">مثل فاصل الكتاب: انقل العلامة معك أثناء القراءة.</string>
+  <string name="highlights_description">لوّن الآية لتبرز في الصفحة.</string>
+  <string name="collections_description">احفظ الآيات حسب الموضوع، كالأدعية.</string>
   <string name="highlights">التمييزات</string>
   <string name="saved_ayahs">الآيات المحفوظة</string>
+  <string name="saved_ayahs_all">الكل</string>
   <string name="highlights_empty">لا توجد آيات مميّزة بهذا اللون بعد.</string>
   <string name="collection_empty">لا توجد مرجعيات في هذه المجموعة بعد.</string>
-  <string name="expand_collection">توسيع</string>
-  <string name="collapse_collection">طي</string>
   <plurals name="removed_highlights">
     <item quantity="zero">لم تتم إزالة أي تمييز</item>
     <item quantity="one">تمت إزالة تمييز واحد</item>

@@ -1,7 +1,8 @@
 package com.quran.labs.androidquran.ui.helpers
 
 import android.content.Context
-import android.text.format.DateUtils
+import android.text.BidiFormatter
+import android.text.TextDirectionHeuristics
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import com.quran.data.core.QuranInfo
@@ -15,12 +16,12 @@ import com.quran.data.model.highlight.Highlight
 import com.quran.data.model.highlight.HighlightColor
 import com.quran.labs.androidquran.R
 import com.quran.labs.androidquran.common.ui.core.CollectionNames
-import com.quran.labs.androidquran.common.ui.core.HighlightColors
 import com.quran.labs.androidquran.common.ui.core.ReadingBookmarkSlots
 import com.quran.labs.androidquran.dao.bookmark.AyahMark
 import com.quran.labs.androidquran.data.QuranDisplayData
 import com.quran.labs.androidquran.util.QuranUtils
 import dev.zacsweers.metro.Inject
+import kotlin.time.Instant
 import com.quran.mobile.feature.ayahbookmark.R as AyahBookmarkR
 
 class QuranRowFactory @Inject constructor(
@@ -36,26 +37,36 @@ class QuranRowFactory @Inject constructor(
       .build()
   }
 
-  fun fromCollectionsHeader(context: Context): QuranRow {
+  fun fromSavedAyahsHeader(context: Context, isInUse: Boolean): QuranRow {
     return QuranRow.Builder()
-      .withText(context.getString(AyahBookmarkR.string.ayahbookmark_collections_header))
-      .withType(QuranRow.COLLECTIONS_HEADER)
+      .withText(context.getString(R.string.saved_ayahs))
+      .withMetadata(if (isInUse) null else context.getString(R.string.collections_description))
+      .withType(QuranRow.SAVED_AYAHS_HEADER)
       .build()
   }
 
-  fun fromReadingBookmarkHeader(context: Context, count: Int, canAdd: Boolean = false): QuranRow {
+  fun fromReadingBookmarksHeader(context: Context, canAdd: Boolean, isInUse: Boolean): QuranRow {
     return QuranRow.Builder()
-      .withText(
-        context.resources.getQuantityString(R.plurals.plural_reading_bookmarks, count)
-      )
+      .withText(context.getString(R.string.reading_bookmarks))
+      .withMetadata(if (isInUse) null else context.getString(R.string.reading_bookmarks_description))
       .withType(if (canAdd) QuranRow.READING_BOOKMARKS_HEADER else QuranRow.HEADER)
       .build()
   }
 
-  fun fromCurrentPage(context: Context, page: Int): QuranRow {
+  fun fromReadingBookmarkHeader(context: Context, count: Int): QuranRow {
     return QuranRow.Builder()
-      .withText(quranDisplayData.getAllSuraNamesForPageString(context, page))
-      .withMetadata(quranDisplayData.getPageSubtitle(context, page))
+      .withText(
+        context.resources.getQuantityString(R.plurals.plural_reading_bookmarks, count)
+      )
+      .withType(QuranRow.HEADER)
+      .build()
+  }
+
+  fun fromCurrentPage(context: Context, page: Int, timestamp: Instant): QuranRow {
+    return QuranRow.Builder()
+      .withSuraList(quranDisplayData.getAllSuraNamesForPageString(context, page))
+      .withMetadata(quranDisplayData.getJuzDisplayStringForPage(context, page))
+      .withTime(timestamp)
       .withSura(quranDisplayData.safelyGetSuraOnPage(page))
       .withPage(page)
       .withImageResource(R.drawable.bookmark_currentpage)
@@ -69,15 +80,13 @@ class QuranRowFactory @Inject constructor(
     isOnlyOne: Boolean = false
   ): QuranRow {
     val name = ReadingBookmarkSlots.displayName(context, readingBookmark)
-    val ownName = readingBookmark.name?.takeIf { it.isNotBlank() }
-    val location: String
     val juz: Int
     val builder = when (readingBookmark) {
       is PageReadingBookmark -> {
         val page = readingBookmark.page.takeIf(quranInfo::isValidPage) ?: 1
         juz = quranInfo.getJuzForDisplayFromPage(page)
-        location = quranDisplayData.getAllSuraNamesForPageString(context, page)
         QuranRow.Builder()
+          .withSuraList(quranDisplayData.getAllSuraNamesForPageString(context, page))
           .withType(QuranRow.PAGE_READING_BOOKMARK)
           .withSura(quranDisplayData.safelyGetSuraOnPage(page))
           .withPage(page)
@@ -92,8 +101,8 @@ class QuranRowFactory @Inject constructor(
           readingBookmark.ayah,
           quranInfo.getJuzForDisplayFromPage(page)
         )
-        location = quranDisplayData.getAyahString(readingBookmark.sura, readingBookmark.ayah, context)
         QuranRow.Builder()
+          .withText(quranDisplayData.getAyahString(readingBookmark.sura, readingBookmark.ayah, context))
           .withType(QuranRow.AYAH_READING_BOOKMARK)
           .withSura(readingBookmark.sura)
           .withAyah(readingBookmark.ayah)
@@ -102,7 +111,7 @@ class QuranRowFactory @Inject constructor(
 
       is EmptyReadingBookmark -> {
         val notPlaced = context.getString(AyahBookmarkR.string.readingbookmark_not_placed)
-        val isUnnamed = isOnlyOne && ownName == null
+        val isUnnamed = isOnlyOne && readingBookmark.name.isNullOrBlank()
         return QuranRow.Builder()
           .withText(if (isUnnamed) notPlaced else name)
           .withMetadata(if (isUnnamed) context.getString(R.string.reading_bookmark_tap_to_place) else notPlaced)
@@ -110,40 +119,33 @@ class QuranRowFactory @Inject constructor(
           .withReadingBookmarkType(readingBookmark.slot)
           .withImageResource(R.drawable.ic_bookmark_outline_24)
           .withImageOverlayColorResource(ReadingBookmarkSlots[readingBookmark.slot].colorResourceId)
-          .withImageContentDescription(name)
+          .withImageContentDescription(if (isUnnamed) name else null)
           .build()
       }
     }
 
     val juzDescription =
       context.getString(R.string.juz2_description, QuranUtils.getLocalizedNumber(juz))
-    val details = if (ownName == null) {
-      juzDescription
-    } else {
-      context.getString(R.string.reading_bookmark_details, location, juzDescription)
-    }
+    // so a name in the other direction doesn't turn the whole line around
+    val isRtl = TextDirectionHeuristics.FIRSTSTRONG_LTR.isRtl(juzDescription, 0, juzDescription.length)
+    val wrappedName = BidiFormatter.getInstance(isRtl).unicodeWrap(name)
+    val details = context.getString(R.string.reading_bookmark_details, wrappedName, juzDescription)
     return builder
-      .withText(ownName ?: location)
       .withReadingBookmarkType(readingBookmark.slot)
-      .withMetadata(withRelativeDate(context, details, readingBookmark.timestamp.toEpochMilliseconds()))
+      .withMetadata(details)
+      .withTime(readingBookmark.timestamp)
       .withImageResource(R.drawable.ic_bookmark_filled_24)
       .withImageOverlayColorResource(ReadingBookmarkSlots[readingBookmark.slot].colorResourceId)
-      .withImageContentDescription(name)
       .build()
   }
 
   @JvmOverloads
-  fun fromBookmark(
-    context: Context,
-    bookmark: Bookmark,
-    mark: AyahMark = AyahMark.Bookmark,
-    showRelativeDate: Boolean = false
-  ): QuranRow {
+  fun fromBookmark(context: Context, bookmark: Bookmark, mark: AyahMark = AyahMark.Bookmark): QuranRow {
     val builder = QuranRow.Builder()
 
     if (bookmark.isPageBookmark()) {
       val sura = quranInfo.getSuraNumberFromPage(bookmark.page)
-      builder.withText(quranDisplayData.getAllSuraNamesForPageString(context, bookmark.page))
+      builder.withSuraList(quranDisplayData.getAllSuraNamesForPageString(context, bookmark.page))
         .withMetadata(quranDisplayData.getPageSubtitle(context, bookmark.page))
         .withType(QuranRow.PAGE_BOOKMARK)
         .withBookmark(bookmark)
@@ -165,13 +167,8 @@ class QuranRowFactory @Inject constructor(
       }
 
       builder
-        .withMetadata(
-          if (showRelativeDate) {
-            withRelativeDate(context, metadata, bookmark.timestamp * DateUtils.SECOND_IN_MILLIS)
-          } else {
-            metadata
-          }
-        )
+        .withMetadata(metadata)
+        .withTime(Instant.fromEpochSeconds(bookmark.timestamp))
         .withType(QuranRow.AYAH_BOOKMARK)
         .withBookmark(bookmark)
         .withImageResource(ribbonFor(mark))
@@ -181,11 +178,11 @@ class QuranRowFactory @Inject constructor(
     return builder.build()
   }
 
-  fun fromSavedAyahs(context: Context, count: Int): QuranRow {
+  fun fromAllSavedAyahs(context: Context, count: Int): QuranRow {
     return QuranRow.Builder()
-      .withType(QuranRow.SAVED_AYAHS)
-      .withText(context.getString(R.string.saved_ayahs))
-      .withImageResource(R.drawable.ic_bookmark_filled_24)
+      .withType(QuranRow.ALL_SAVED_AYAHS)
+      .withText(context.getString(R.string.saved_ayahs_all))
+      .withImageResource(R.drawable.ic_bookmarks_24)
       .withImageOverlayColorResource(R.color.unhighlighted_bookmark_color)
       .withItemCount(count)
       .build()
@@ -202,23 +199,18 @@ class QuranRowFactory @Inject constructor(
       .build()
   }
 
-  fun fromHighlightsHeader(context: Context, isCollapsed: Boolean): QuranRow {
-    // no count on this one: each color carries its own, and the five colors never change
+  fun fromHighlightsHeader(context: Context, isInUse: Boolean): QuranRow {
     return QuranRow.Builder()
       .withText(context.getString(R.string.highlights))
+      .withMetadata(if (isInUse) null else context.getString(R.string.highlights_description))
       .withType(QuranRow.HIGHLIGHTS_HEADER)
-      .withCollapsedState(isCollapsed)
       .build()
   }
 
-  fun fromHighlightColor(context: Context, color: HighlightColor, count: Int): QuranRow {
+  fun fromHighlights(counts: Map<HighlightColor, Int>): QuranRow {
     return QuranRow.Builder()
-      .withType(QuranRow.HIGHLIGHT_COLOR)
-      .withText(context.getString(HighlightColors[color].nameResourceId))
-      .withHighlightColor(color)
-      .withImageResource(R.drawable.highlight_color_swatch)
-      .withImageOverlayColorResource(listColorFor(color))
-      .withItemCount(count)
+      .withType(QuranRow.HIGHLIGHTS)
+      .withHighlightCounts(counts)
       .build()
   }
 
@@ -250,22 +242,14 @@ class QuranRowFactory @Inject constructor(
 
     return builder
       .withType(QuranRow.HIGHLIGHTED_AYAH)
-      .withMetadata(withRelativeDate(context, metadata, highlight.timestamp.toEpochMilliseconds()))
+      .withMetadata(metadata)
+      .withTime(highlight.timestamp)
       .withSura(sura)
       .withAyah(ayah)
       .withPage(page)
       .withImageResource(ribbonFor(AyahMark.Highlighted(highlight.color)))
       .withImageOverlayColorResource(ribbonColorFor(AyahMark.Highlighted(highlight.color)))
       .build()
-  }
-
-  private fun withRelativeDate(context: Context, details: String, timeInMillis: Long): String {
-    val date = DateUtils.getRelativeTimeSpanString(
-      timeInMillis,
-      maxOf(System.currentTimeMillis(), timeInMillis + DateUtils.MINUTE_IN_MILLIS),
-      DateUtils.MINUTE_IN_MILLIS
-    )
-    return context.getString(R.string.reading_bookmark_details, details, date)
   }
 
   @DrawableRes
@@ -281,18 +265,7 @@ class QuranRowFactory @Inject constructor(
     return when (mark) {
       AyahMark.Bookmark -> R.color.ayah_bookmark_color
       AyahMark.Unhighlighted -> R.color.unhighlighted_bookmark_color
-      is AyahMark.Highlighted -> listColorFor(mark.color)
-    }
-  }
-
-  @ColorRes
-  private fun listColorFor(highlightColor: HighlightColor): Int {
-    return when (highlightColor) {
-      HighlightColor.YELLOW -> R.color.highlight_list_yellow
-      HighlightColor.GREEN -> R.color.highlight_list_green
-      HighlightColor.BLUE -> R.color.highlight_list_blue
-      HighlightColor.PINK -> R.color.highlight_list_pink
-      HighlightColor.PURPLE -> R.color.highlight_list_purple
+      is AyahMark.Highlighted -> HighlightTypes.listColor(mark.color)
     }
   }
 }

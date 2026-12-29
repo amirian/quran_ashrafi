@@ -14,7 +14,7 @@ class BookmarkUIConverter @Inject constructor(
     return rows.map { rowData ->
       when (rowData) {
         is BookmarkRowData.ReadingBookmarkHeader ->
-          quranRowFactory.fromReadingBookmarkHeader(context, rowData.count, rowData.canAdd)
+          quranRowFactory.fromReadingBookmarksHeader(context, rowData.canAdd, rowData.isInUse)
 
         is BookmarkRowData.ReadingBookmarkItem ->
           quranRowFactory.fromReadingBookmark(context, rowData.readingBookmark, rowData.isOnlyOne)
@@ -28,20 +28,20 @@ class BookmarkUIConverter @Inject constructor(
           } else {
             1
           }
-          quranRowFactory.fromCurrentPage(context, page)
+          quranRowFactory.fromCurrentPage(context, page, rowData.recentPage.timestamp)
         }
 
         is BookmarkRowData.HighlightsHeader ->
-          quranRowFactory.fromHighlightsHeader(context, rowData.isCollapsed)
+          quranRowFactory.fromHighlightsHeader(context, rowData.isInUse)
 
-        is BookmarkRowData.HighlightColorItem ->
-          quranRowFactory.fromHighlightColor(context, rowData.color, rowData.count)
+        is BookmarkRowData.Highlights ->
+          quranRowFactory.fromHighlights(rowData.counts)
 
-        BookmarkRowData.CollectionsHeader ->
-          quranRowFactory.fromCollectionsHeader(context)
+        is BookmarkRowData.SavedAyahsHeader ->
+          quranRowFactory.fromSavedAyahsHeader(context, rowData.isInUse)
 
-        is BookmarkRowData.SavedAyahs ->
-          quranRowFactory.fromSavedAyahs(context, rowData.count)
+        is BookmarkRowData.AllSavedAyahs ->
+          quranRowFactory.fromAllSavedAyahs(context, rowData.count)
 
         is BookmarkRowData.CollectionItem ->
           quranRowFactory.fromCollection(context, rowData.tag, rowData.count)

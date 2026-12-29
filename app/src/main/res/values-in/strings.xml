@@ -300,9 +300,6 @@
   <string name="bookmark_migration_done">Penanda Anda sudah kembali</string>
   <string name="bookmark_migration_still_failing">Masih tidak dapat memuat penanda Anda</string>
 
-  <!-- bookmarks empty state -->
-  <string name="bookmarks_empty_title">Belum ada penanda</string>
-  <string name="bookmarks_empty_subtitle">Ketuk ikon penanda untuk menyimpan halaman, atau tekan lama sebuah ayat untuk menandainya.</string>
   <string name="reading_bookmark_movable_education_title">Pindahkan penanda ini seiring Anda membaca</string>
   <string name="reading_bookmark_movable_education_body">Cara kerjanya seperti pembatas buku: letakkan di tempat lain, dan penanda ini pindah ke sana.</string>
   <string name="reading_bookmark_first_move_tip">Seperti pembatas buku, penanda ini hanya bisa berada di satu tempat. Untuk menyimpan lebih banyak, tekan lama sebuah ayat untuk menambahkannya ke Favorit, menyorotnya, atau menambahkannya ke koleksi.</string>
@@ -318,12 +315,14 @@
   <string name="reading_bookmark_dismiss_education">Tutup</string>
   <string name="reading_bookmark">Penanda bacaan</string>
   <string name="reading_bookmarks">Penanda bacaan</string>
+  <string name="reading_bookmarks_description">Seperti pembatas buku: pindahkan seiring Anda membaca.</string>
+  <string name="highlights_description">Warnai ayat agar menonjol di halaman.</string>
+  <string name="collections_description">Simpan ayat menurut tema, seperti doa.</string>
   <string name="highlights">Sorotan</string>
   <string name="saved_ayahs">Ayat tersimpan</string>
+  <string name="saved_ayahs_all">Semua</string>
   <string name="highlights_empty">Belum ada ayat yang disorot dengan warna ini.</string>
   <string name="collection_empty">Belum ada penanda di koleksi ini.</string>
-  <string name="expand_collection">Luaskan</string>
-  <string name="collapse_collection">Ciutkan</string>
   <plurals name="removed_highlights">
     <item quantity="other">%d sorotan dihapus</item>
   </plurals>

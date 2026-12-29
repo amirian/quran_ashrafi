@@ -287,9 +287,6 @@
   <string name="bookmark_migration_done">A könyvjelzőid visszakerültek</string>
   <string name="bookmark_migration_still_failing">Továbbra sem sikerült betölteni a könyvjelzőidet</string>
 
-  <!-- bookmarks empty state -->
-  <string name="bookmarks_empty_title">Még nincs könyvjelző</string>
-  <string name="bookmarks_empty_subtitle">Koppints a könyvjelző ikonra egy oldal mentéséhez, vagy tartsd lenyomva az áját a könyvjelzőzéshez.</string>
   <string name="reading_bookmark_movable_education_title">Olvasás közben helyezd át ezt a könyvjelzőt</string>
   <string name="reading_bookmark_movable_education_body">Úgy működik, mint egy igazi könyvjelző: ha máshová teszed, oda kerül át.</string>
   <string name="reading_bookmark_first_move_tip">Mint egy igazi könyvjelző, ez is csak egy helyen lehet. Ha többet szeretnél megtartani, tartsd lenyomva az áját, hogy a Kedvencekhez add, kiemeld vagy egy gyűjteménybe tedd.</string>
@@ -305,12 +302,14 @@
   <string name="reading_bookmark_dismiss_education">Elvetés</string>
   <string name="reading_bookmark">Olvasójelző</string>
   <string name="reading_bookmarks">Olvasójelzők</string>
+  <string name="reading_bookmarks_description">Mint egy igazi könyvjelző: olvasás közben helyezd át.</string>
+  <string name="highlights_description">Színezz ki egy áját, hogy kitűnjön az oldalon.</string>
+  <string name="collections_description">Ments el ájákat téma szerint, például duákat.</string>
   <string name="highlights">Kiemelések</string>
   <string name="saved_ayahs">Mentett áják</string>
+  <string name="saved_ayahs_all">Összes</string>
   <string name="highlights_empty">Még nincs ezzel a színnel kiemelt ája.</string>
   <string name="collection_empty">Még nincs könyvjelző ebben a gyűjteményben.</string>
-  <string name="expand_collection">Kibontás</string>
-  <string name="collapse_collection">Összecsukás</string>
   <plurals name="removed_highlights">
     <item quantity="one">Egy kiemelés eltávolítva</item>
     <item quantity="other">%d kiemelés eltávolítva</item>

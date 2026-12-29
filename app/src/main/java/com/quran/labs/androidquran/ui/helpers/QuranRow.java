@@ -8,6 +8,9 @@ import com.quran.data.model.bookmark.ReadingBookmarkType;
 import com.quran.data.model.bookmark.Tag;
 import com.quran.data.model.highlight.HighlightColor;
 
+import java.util.Map;
+import kotlin.time.Instant;
+
 public class QuranRow {
 
   // Row Types
@@ -18,11 +21,11 @@ public class QuranRow {
   public static final int COLLECTION = 4;
   public static final int PAGE_READING_BOOKMARK = 5;
   public static final int AYAH_READING_BOOKMARK = 6;
-  public static final int HIGHLIGHT_COLOR = 7;
+  public static final int HIGHLIGHTS = 7;
   public static final int HIGHLIGHTED_AYAH = 8;
   public static final int HIGHLIGHTS_HEADER = 9;
-  public static final int SAVED_AYAHS = 10;
-  public static final int COLLECTIONS_HEADER = 11;
+  public static final int ALL_SAVED_AYAHS = 10;
+  public static final int SAVED_AYAHS_HEADER = 11;
   public static final int READING_BOOKMARKS_HEADER = 12;
 
   public int sura;
@@ -30,7 +33,9 @@ public class QuranRow {
   public int page;
   public String text;
   public boolean isUthmaniText;
+  public boolean isSuraList;
   public String metadata;
+  public Instant time;
   public int rowType;
   public Integer imageResource;
   public Integer imageFilterColorResource;
@@ -44,14 +49,15 @@ public class QuranRow {
   public Bookmark bookmark;
 
   public Integer itemCount;
-  public boolean isCollapsed;
-  public HighlightColor highlightColor;
+  public Map<HighlightColor, Integer> highlightCounts;
   public ReadingBookmarkType readingBookmarkType;
 
   public static class Builder {
     private String text;
     private boolean isUthmaniText;
+    private boolean isSuraList;
     private String metadata;
+    private Instant time;
     private int sura;
     private int ayah;
     private int page;
@@ -65,8 +71,7 @@ public class QuranRow {
     private String imageContentDescription;
     private Bookmark bookmark;
     private Integer itemCount;
-    private boolean isCollapsed;
-    private HighlightColor highlightColor;
+    private Map<HighlightColor, Integer> highlightCounts;
     private ReadingBookmarkType readingBookmarkType;
 
     public Builder withType(int type) {
@@ -77,17 +82,29 @@ public class QuranRow {
     public Builder withText(String text) {
       this.text = text;
       this.isUthmaniText = false;
+      this.isSuraList = false;
+      return this;
+    }
+
+    public Builder withSuraList(String text) {
+      withText(text);
+      this.isSuraList = true;
       return this;
     }
 
     public Builder withUthmaniText(String text) {
-      this.text = text;
+      withText(text);
       this.isUthmaniText = true;
       return this;
     }
 
     public Builder withMetadata(String metadata) {
       this.metadata = metadata;
+      return this;
+    }
+
+    public Builder withTime(Instant time) {
+      this.time = time;
       return this;
     }
 
@@ -155,13 +172,8 @@ public class QuranRow {
       return this;
     }
 
-    public Builder withCollapsedState(boolean isCollapsed) {
-      this.isCollapsed = isCollapsed;
-      return this;
-    }
-
-    public Builder withHighlightColor(HighlightColor highlightColor) {
-      this.highlightColor = highlightColor;
+    public Builder withHighlightCounts(Map<HighlightColor, Integer> highlightCounts) {
+      this.highlightCounts = highlightCounts;
       return this;
     }
 
@@ -171,25 +183,27 @@ public class QuranRow {
     }
 
     public QuranRow build() {
-      return new QuranRow(text, isUthmaniText, metadata, rowType, sura,
+      return new QuranRow(text, isUthmaniText, isSuraList, metadata, time, rowType, sura,
           ayah, page, imageResource, imageFilterColorResource, imageContentDescription, juzType,
           juzOverlayText, bookmarkId, collection, bookmark, itemCount,
-          isCollapsed, highlightColor, readingBookmarkType);
+          highlightCounts, readingBookmarkType);
     }
   }
 
-  private QuranRow(String text, boolean isUthmaniText, String metadata, int rowType,
+  private QuranRow(String text, boolean isUthmaniText, boolean isSuraList, String metadata, Instant time, int rowType,
       int sura, int ayah, int page, Integer imageResource, Integer filterColorResource,
       String imageContentDescription, Integer juzType, String juzOverlayText, String bookmarkId,
-      Tag collection, Bookmark bookmark, Integer itemCount, boolean isCollapsed,
-      HighlightColor highlightColor, ReadingBookmarkType readingBookmarkType) {
+      Tag collection, Bookmark bookmark, Integer itemCount,
+      Map<HighlightColor, Integer> highlightCounts, ReadingBookmarkType readingBookmarkType) {
     this.text = text;
     this.isUthmaniText = isUthmaniText;
+    this.isSuraList = isSuraList;
     this.rowType = rowType;
     this.sura = sura;
     this.ayah = ayah;
     this.page = page;
     this.metadata = metadata;
+    this.time = time;
     this.imageResource = imageResource;
     this.imageFilterColorResource = filterColorResource;
     this.imageContentDescription = imageContentDescription;
@@ -199,18 +213,13 @@ public class QuranRow {
     this.bookmarkId = bookmarkId;
     this.bookmark = bookmark;
     this.itemCount = itemCount;
-    this.isCollapsed = isCollapsed;
-    this.highlightColor = highlightColor;
+    this.highlightCounts = highlightCounts;
     this.readingBookmarkType = readingBookmarkType;
   }
 
   public boolean isHeader() {
-    return rowType == HEADER || rowType == HIGHLIGHTS_HEADER || rowType == COLLECTIONS_HEADER
+    return rowType == HEADER || rowType == HIGHLIGHTS_HEADER || rowType == SAVED_AYAHS_HEADER
         || rowType == READING_BOOKMARKS_HEADER;
-  }
-
-  public boolean isHighlightsHeader() {
-    return rowType == HIGHLIGHTS_HEADER;
   }
 
   public boolean isEditableCollection() {
@@ -223,10 +232,6 @@ public class QuranRow {
 
   public boolean isReadingBookmark() {
     return rowType == PAGE_READING_BOOKMARK || rowType == AYAH_READING_BOOKMARK;
-  }
-
-  public boolean isHighlightColor() {
-    return rowType == HIGHLIGHT_COLOR;
   }
 
   public boolean isHighlightedAyah() {

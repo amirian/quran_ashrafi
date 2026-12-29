@@ -283,9 +283,6 @@
   <string name="bookmark_migration_done">Бетбелгілеріңіз қайта оралды</string>
   <string name="bookmark_migration_still_failing">Бетбелгілерді әлі де көрсету мүмкін болмады</string>
 
-  <!-- bookmarks empty state -->
-  <string name="bookmarks_empty_title">Әлі бетбелгілер жоқ</string>
-  <string name="bookmarks_empty_subtitle">Бетті сақтау үшін бетбелгі белгішесін түртіңіз немесе аятты бетбелгіге қосу үшін оны басып тұрыңыз.</string>
   <string name="reading_bookmark_movable_education_title">Оқыған сайын бұл бетбелгіні жылжытып отырыңыз</string>
   <string name="reading_bookmark_movable_education_body">Ол нағыз кітап бетбелгісіндей: басқа жерге қойсаңыз, сол жерге жылжиды.</string>
   <string name="reading_bookmark_first_move_tip">Нағыз кітап бетбелгісіндей, ол тек бір жерде бола алады. Көбірек сақтау үшін аятты басып тұрып, оны таңдаулыларға қосыңыз, бөлектеңіз немесе жинаққа қосыңыз.</string>
@@ -301,12 +298,14 @@
   <string name="reading_bookmark_dismiss_education">Жабу</string>
   <string name="reading_bookmark">Оқу бетбелгісі</string>
   <string name="reading_bookmarks">Оқу бетбелгілері</string>
+  <string name="reading_bookmarks_description">Нағыз кітап бетбелгісіндей: оқыған сайын жылжытып отырыңыз.</string>
+  <string name="highlights_description">Бетте көзге түсуі үшін аятты бояңыз.</string>
+  <string name="collections_description">Аяттарды тақырып бойынша сақтаңыз, мысалы, дұғалар.</string>
   <string name="highlights">Бөлектеулер</string>
   <string name="saved_ayahs">Сақталған аяттар</string>
+  <string name="saved_ayahs_all">Барлығы</string>
   <string name="highlights_empty">Бұл түспен бөлектелген аяттар әлі жоқ.</string>
   <string name="collection_empty">Бұл жинақта әлі бетбелгілер жоқ.</string>
-  <string name="expand_collection">Жаю</string>
-  <string name="collapse_collection">Жию</string>
   <plurals name="removed_highlights">
     <item quantity="one">Бір бөлектеу жойылды</item>
     <item quantity="other">%d бөлектеу жойылды</item>
