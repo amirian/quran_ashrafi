@@ -1183,8 +1183,7 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
     (bookmarkItem.actionView as PageBookmarkWrapper).bind(
       provider = this,
       label = bookmarkItem.title.toString(),
-      targets = currentPageFlow.map { currentPageTarget() },
-      onShowOthers = ::showReadingBookmarkSheet
+      targets = currentPageFlow.map { currentPageTarget() }
     )
     return true
   }
@@ -1696,7 +1695,7 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
     return ReadingBookmarkTarget.Page(page, otherPage)
   }
 
-  private fun showReadingBookmarkSheet(target: ReadingBookmarkTarget) {
+  override fun showReadingBookmarkSheet(target: ReadingBookmarkTarget) {
     showSheet(ReadingBookmarkSheetWrapper(this, target, onDismissed = ::dismissSheet))
   }
 

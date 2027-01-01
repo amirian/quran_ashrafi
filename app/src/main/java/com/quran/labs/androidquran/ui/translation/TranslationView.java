@@ -45,6 +45,8 @@ public class TranslationView extends FrameLayout implements View.OnClickListener
   private final LinearLayoutManager layoutManager;
   private PageController pageController;
   private SpacerDecoration spacerDecoration;
+  @Nullable private OnTopMovedListener onTopMovedListener;
+  private int topSafeOffset;
 
   // the row to keep still while the verses reload, until the new rows are laid out
   @Nullable private TranslationViewRow anchorRow;
@@ -84,13 +86,25 @@ public class TranslationView extends FrameLayout implements View.OnClickListener
           pressedAyah = null;
         }
       }
+
+      @Override
+      public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+        super.onScrolled(recyclerView, dx, dy);
+        reportTop();
+      }
     });
+    // a jump can move the rows without a scroll event
+    translationRecycler.addOnLayoutChangeListener(
+        (v, l, t, r, b, oldL, oldT, oldR, oldB) -> reportTop());
 
     Insetter.builder()
         .setOnApplyInsetsListener((view, insets, initialState) -> {
           final DisplayCutoutCompat cutout = insets.getDisplayCutout();
           if (cutout != null) {
-            final int topSafeOffset = cutout.getSafeInsetTop();
+            if (topSafeOffset != cutout.getSafeInsetTop()) {
+              topSafeOffset = cutout.getSafeInsetTop();
+              requestLayout();
+            }
             final int bottomSafeOffset = cutout.getSafeInsetBottom();
             final int horizontalSafeOffset =
                 Math.max(cutout.getSafeInsetLeft(), cutout.getSafeInsetRight());
@@ -108,6 +122,26 @@ public class TranslationView extends FrameLayout implements View.OnClickListener
           }
         })
         .applyToView(this);
+  }
+
+  private void reportTop() {
+    if (onTopMovedListener != null) {
+      final View first = layoutManager.findViewByPosition(0);
+      onTopMovedListener.onTopMoved(first == null ? getHeight() : -layoutManager.getDecoratedTop(first));
+    }
+  }
+
+  public interface OnTopMovedListener {
+    /** {@code distance} is how far the page's top is scrolled out of view. */
+    void onTopMoved(int distance);
+  }
+
+  public void setOnTopMovedListener(@Nullable OnTopMovedListener listener) {
+    onTopMovedListener = listener;
+  }
+
+  public int getTopSafeOffset() {
+    return topSafeOffset;
   }
 
   public void setPageController(PageController controller) {
